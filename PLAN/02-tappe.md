@@ -1,6 +1,6 @@
 # Tappe
 
-Ultima modifica: 2026-11-09
+Ultima modifica: 2026-12-15
 
 | # | Tappa | Stato |
 |---|---|---|
@@ -48,5 +48,15 @@ Ultima modifica: 2026-11-09
 | 33 | [Meteore: nuovo gioco arcade nello spazio](51-tappa-33-meteore.md) | ☑ completata |
 | 34 | [Invasione: navetta più in alto sul telefono](52-tappa-34-invasione-fascia-dito.md) | ☑ completata |
 | 35 | [Puzzle scorrevole: nuovo gioco di logica](53-tappa-35-puzzle-scorrevole.md) | ☑ completata |
+| 36 | [Lingue: fondamenta, selettore e home](54-tappa-36-lingue-fondamenta.md) | ☐ da fare |
+| 37 | [Lingue: parti comuni dei giochi](55-tappa-37-lingue-parti-comuni.md) | ☐ da fare |
+| 38 | [Lingue: classici e logica](56-tappa-38-lingue-classici-logica.md) | ☐ da fare |
+| 39 | [Lingue: mazzo italiano](57-tappa-39-lingue-mazzo-italiano.md) | ☐ da fare |
+| 40 | [Lingue: mazzo francese](58-tappa-40-lingue-mazzo-francese.md) | ☐ da fare |
+| 41 | [Lingue: solitari](59-tappa-41-lingue-solitari.md) | ☐ da fare |
+| 42 | [Lingue: arcade](60-tappa-42-lingue-arcade.md) | ☐ da fare |
+| 43 | [Lingue: da tavolo](61-tappa-43-lingue-da-tavolo.md) | ☐ da fare |
+| 44 | [Lingue: giochi di parole con una lista per lingua](62-tappa-44-lingue-parole.md) | ☐ da fare |
+| 45 | [Lingue: controllo finale e APK](63-tappa-45-lingue-controllo-finale.md) | ☐ da fare |
 
 Legenda: ☐ da fare · ◐ in corso · ☑ completata · ✗ annullata
