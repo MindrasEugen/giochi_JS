@@ -134,6 +134,27 @@ select {
   background-position: right var(--spazio-3) center;
   cursor: pointer;
 }
+/* Selettore della lingua condiviso tra home e giochi. */
+.selettore-lingua {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spazio-1);
+  flex-shrink: 0;
+}
+/* Etichetta con icona allineata al menu. */
+.selettore-lingua__etichetta {
+  cursor: pointer;
+  font-size: .85rem;
+  line-height: 1;
+}
+/* Menu compatto che conserva la freccia e l'area tattile comuni. */
+.selettore-lingua__menu {
+  width: auto;
+  padding-left: var(--spazio-2);
+  padding-right: calc(var(--spazio-2) * 2 + 12px);
+  background-position: right var(--spazio-2) center;
+  font-size: .85rem;
+}
 /* pannello richiudibile (per esempio le regole) */
 .pannello {
   background-color: var(--colore-superficie);

@@ -1,9 +1,20 @@
 /* La raccolta: sezioni riconoscibili e navigazione per categoria. */
 .pagina-home { --contenitore-max: 1240px; }
 .intestazione { padding-top: 24px; }
+/* Barra della home con marchio e selettore affiancati. */
+.intestazione__barra { display: flex; align-items: center; justify-content: space-between; gap: var(--spazio-2); }
 .marchio { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; }
 .marchio__simbolo { color: var(--colore-primario); font-size: 2.2rem; line-height: 1; }
 .marchio__nota { margin-left: auto; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--colore-testo-tenue); }
+/* Sul telefono la nota resta sotto il nome, accanto al simbolo. */
+.intestazione__barra .marchio { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spazio-2); row-gap: 0; min-width: 0; }
+.intestazione__barra .marchio__simbolo { grid-row: span 2; }
+.intestazione__barra .marchio__nota { margin-left: 0; }
+/* Da 600px la nota torna sulla stessa riga e si sposta a destra. */
+@media (min-width: 600px) {
+  .intestazione__barra .marchio { display: flex; flex: 1; }
+  .intestazione__barra .marchio__nota { margin-left: auto; }
+}
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; padding-block: 64px 48px; }
 .sopratitolo { margin: 0 0 14px; color: var(--colore-primario-chiaro); font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .15em; }
 .hero h1 { margin: 0; font-size: clamp(2.6rem, 5.7vw, 4.8rem); line-height: 1.04; letter-spacing: -.065em; }
@@ -16,6 +27,12 @@
 .tessera-decorativa { position: absolute; box-shadow: 0 18px 35px #18382b20; border-radius: 20px; }
 .tessera-decorativa--scacchi { left: 4%; top: 38px; display: grid; place-content: center; width: 190px; height: 235px; background: #254e3b; color: #f5efda; font-size: 7rem; line-height: 1; text-align: center; transform: rotate(-13deg); }
 .tessera-decorativa--scacchi span { font-size: .62rem; letter-spacing: .02em; margin-top: 20px; }
+/* Su telefono la carta con l'asso copre il lato destro della tessera: la scritta va a capo prima (circa 64px). */
+.tessera-decorativa--scacchi span { max-width: 64px; line-height: 1.3; }
+/* Da 600px la scritta riprende la larghezza e l'interlinea originali. */
+@media (min-width: 600px) {
+  .tessera-decorativa--scacchi span { max-width: none; line-height: 1; }
+}
 .tessera-decorativa--carte { right: 14%; top: 12px; display: flex; flex-direction: column; justify-content: space-between; width: 157px; height: 220px; padding: 15px; background: #fffdfa; border: 1px solid #e2ddcf; color: #b2493e; transform: rotate(12deg); }
 .tessera-decorativa--carte span { font: 600 1.35rem/1 Georgia, serif; }
 .tessera-decorativa--carte span:last-child { align-self: flex-end; transform: rotate(180deg); }

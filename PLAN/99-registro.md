@@ -94,3 +94,4 @@ Ultima modifica: 2026-11-03
 - 2026-11-09 - Tappa 35: elenco automatico delle immagini del puzzle (`pnpm immagini`, anche dentro `build` e `sync`), ADR 0016, APK rigenerato.
 - 2026-11-09 - Tappe 34 e 35 completate: prova sul telefono di Invasione e del Puzzle scorrevole passata («tutto okay»).
 - 2026-12-15 - Piano delle lingue (Tappe 36–45): selettore con italiano, inglese, francese, rumeno e tedesco; scelte dell'utente su liste di parole per lingua, nomi dei giochi e posizione del selettore.
+- 2026-12-15 - Tappa 36: `js/lingua.js`, testi comuni e della home in 5 lingue, controllo delle chiavi in `pnpm check`, selettore nella home (CSS di Codex in due giri), ADR 0017.

@@ -71,8 +71,10 @@ assert.equal(banco.document.querySelector('#nome_banco').textContent, 'Banco: Se
 console.log('OK sette e mezzo: cambio nomi a mano conclusa, scambio banco e cambio modalita');
 
 // Per il ridisegno della home serve il DOM condiviso: textContent svuota i figli.
+// Prima i file delle lingue (Tappa 36), come nell'index.html
+const caricaHome = ambienteHome => ['js/lingua.js', 'js/testi-comuni.js', 'testi-home.js', 'home.js'].forEach(f => ambienteHome.carica(f));
 const home = require('./dom-minimo.js').ambiente();
-home.carica('home.js');
+caricaHome(home);
 assert.equal(home.esegui("creaScheda(GIOCHI.find(g => g.cartella === 'ludo')).children[3].children[0].textContent"), '1\u20134 giocatori');
 console.log('OK home: Ludo mostra fino a quattro giocatori');
 
@@ -101,6 +103,24 @@ assert.equal(home.document.querySelector('#cerca').value, '');
 assert.equal(sezioniHome().length, 8);
 assert.equal(home.document.querySelector('#nessun-risultato').hidden, true);
 console.log('OK home: 52 giochi in 8 sezioni, ancore valide, ricerca categoria e accenti, nessun risultato e ripristino');
+
+// Home in un'altra lingua: testi tradotti, ricerca anche con il nome italiano, plurali del rumeno
+const homeInglese = require('./dom-minimo.js').ambiente();
+homeInglese.dati.set('lingua', 'en');
+caricaHome(homeInglese);
+const sezioniInglese = () => homeInglese.document.querySelector('#categorie').children;
+assert.equal(homeInglese.document.querySelector('#stato-ricerca').textContent, '52 games, 8 ways to have fun.');
+homeInglese.esegui("disegnaHome('tris')");
+assert.equal(sezioniInglese()[0].children[1].children[0].children[1].textContent, 'Tic-tac-toe');
+assert.equal(homeInglese.document.querySelector('#stato-ricerca').textContent, '1 game found for “tris”');
+const homeRumeno = require('./dom-minimo.js').ambiente();
+homeRumeno.dati.set('lingua', 'ro');
+caricaHome(homeRumeno);
+assert.equal(homeRumeno.document.querySelector('#stato-ricerca').textContent, '52 de jocuri, 8 feluri de a te distra.');
+assert.equal(homeRumeno.document.querySelector('#parola-giochi').textContent, 'de jocuri');
+homeRumeno.esegui("disegnaHome('pasențe')");
+assert.equal(homeRumeno.document.querySelector('#stato-ricerca').textContent, '10 jocuri găsite pentru „pasențe”');
+console.log('OK home in inglese e rumeno: testi, ricerca con il nome italiano, plurali');
 
 const finestre = ambiente();
 const sfondo = new Elemento();

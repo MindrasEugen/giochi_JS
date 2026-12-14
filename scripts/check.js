@@ -22,6 +22,9 @@ for (const file of files) esegui(['--check', file]);
 const test = files.filter(file => /^test-.*\.js$/.test(path.basename(file)));
 if (!process.argv.includes('--syntax-only')) {
     for (const file of test) { console.log(path.relative(radice, file)); esegui([file]); }
+    // Traduzioni (Tappa 36): ogni chiave italiana presente nelle altre lingue
+    console.log('scripts/check-lingue.js');
+    esegui([path.join(__dirname, 'check-lingue.js')]);
 }
 console.log(`${files.length} file JavaScript; ${test.length} suite disponibili; ${falliti} controlli falliti.`);
 process.exitCode = falliti ? 1 : 0;

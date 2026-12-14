@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giochi di una volta</title>
+  <title data-t="home.marchio">Giochi di una volta</title>
   <link rel="stylesheet" href="./css/comune.css">
   <link rel="stylesheet" href="./css/home.css">
 </head>
 <body class="pagina-home">
-  <a class="salta-contenuto" href="#raccolta">Vai ai giochi</a>
+  <a class="salta-contenuto" href="#raccolta" data-t="home.salta">Vai ai giochi</a>
   <header class="contenitore intestazione">
-    <div class="marchio"><span class="marchio__simbolo" aria-hidden="true">✳</span> Giochi di una volta <span class="marchio__nota">La tua sala giochi</span></div>
+    <div class="intestazione__barra">
+      <div class="marchio"><span class="marchio__simbolo" aria-hidden="true">✳</span> <span data-t="home.marchio">Giochi di una volta</span> <span class="marchio__nota" data-t="home.marchioNota">La tua sala giochi</span></div>
+      <div data-selettore-lingua></div>
+    </div>
     <div class="hero">
       <div class="hero__testo">
-        <p class="sopratitolo">Una pausa. Una nuova sfida.</p>
-        <h1>Il bello di<br>mettersi in gioco.</h1>
-        <p class="presentazione">Carte, rompicapi e grandi classici. Scegli il tuo prossimo gioco, da solo o in compagnia.</p>
-        <a class="pulsante hero__invito" href="#raccolta">Esplora i giochi <span aria-hidden="true">↗</span></a>
-        <p class="hero__dettagli"><span><strong id="totale-giochi">52</strong> giochi</span><span>Senza pubblicità</span></p>
+        <p class="sopratitolo" data-t="home.sopratitolo">Una pausa. Una nuova sfida.</p>
+        <h1 data-t-html="home.titolo">Il bello di<br>mettersi in gioco.</h1>
+        <p class="presentazione" data-t="home.presentazione">Carte, rompicapi e grandi classici. Scegli il tuo prossimo gioco, da solo o in compagnia.</p>
+        <a class="pulsante hero__invito" href="#raccolta"><span data-t="home.esplora">Esplora i giochi</span> <span aria-hidden="true">↗</span></a>
+        <p class="hero__dettagli"><span><strong id="totale-giochi">52</strong> <span id="parola-giochi">giochi</span></span><span data-t="home.senzaPubblicita">Senza pubblicità</span></p>
       </div>
       <div class="hero__illustrazione" aria-hidden="true">
-        <div class="tessera-decorativa tessera-decorativa--scacchi">♞<span>La prossima mossa è tua.</span></div>
+        <div class="tessera-decorativa tessera-decorativa--scacchi">♞<span data-t="home.tesseraScacchi">La prossima mossa è tua.</span></div>
         <div class="tessera-decorativa tessera-decorativa--carte"><span>A<br>♥</span><b>♥</b><span>A<br>♥</span></div>
         <div class="tessera-decorativa tessera-decorativa--numero">2048</div>
         <span class="hero__stella">✳</span>
@@ -29,22 +32,26 @@
   </header>
   <main class="contenitore raccolta" id="raccolta" tabindex="-1">
     <div class="raccolta__testata">
-      <div><p class="sopratitolo">Trova il tuo preferito</p><h2>Che voglia di giocare hai?</h2></div>
+      <div><p class="sopratitolo" data-t="home.raccoltaSopra">Trova il tuo preferito</p><h2 data-t="home.raccoltaTitolo">Che voglia di giocare hai?</h2></div>
       <div class="ricerca">
-        <label for="cerca" class="nascosto-visivamente">Cerca un gioco</label>
-        <input id="cerca" type="search" placeholder="Cerca tra i giochi…" autocomplete="off" aria-controls="categorie" aria-describedby="stato-ricerca">
+        <label for="cerca" class="nascosto-visivamente" data-t="home.cercaEtichetta">Cerca un gioco</label>
+        <input id="cerca" type="search" placeholder="Cerca tra i giochi…" data-t-placeholder="home.cercaSegnaposto" autocomplete="off" aria-controls="categorie" aria-describedby="stato-ricerca">
       </div>
     </div>
-    <nav class="navigazione-categorie" aria-label="Sezioni dei giochi" id="navigazione-categorie"></nav>
+    <nav class="navigazione-categorie" aria-label="Sezioni dei giochi" data-t-aria-label="home.navigazione" id="navigazione-categorie"></nav>
     <p id="stato-ricerca" class="stato-ricerca" role="status" aria-live="polite" aria-atomic="true"></p>
     <div id="categorie"></div>
-    <div id="nessun-risultato" class="nessun-risultato" hidden><span aria-hidden="true">⌕</span><h2>Nessun gioco trovato</h2><p>Prova un altro nome oppure torna alla raccolta completa.</p><button type="button" class="pulsante pulsante--secondario" id="azzera-ricerca">Mostra tutti i giochi</button></div>
+    <div id="nessun-risultato" class="nessun-risultato" hidden><span aria-hidden="true">⌕</span><h2 data-t="home.nessunoTitolo">Nessun gioco trovato</h2><p data-t="home.nessunoTesto">Prova un altro nome oppure torna alla raccolta completa.</p><button type="button" class="pulsante pulsante--secondario" id="azzera-ricerca" data-t="home.mostraTutti">Mostra tutti i giochi</button></div>
     <noscript><p class="pannello">Per visualizzare la raccolta e giocare, attiva JavaScript nel browser.</p></noscript>
   </main>
   <footer class="contenitore footer-home">
-    <p><strong>✳ Giochi di una volta</strong><br>Un piccolo spazio per il piacere di giocare.</p>
-    <a href="#raccolta">Torna alla raccolta <span aria-hidden="true">↑</span></a>
+    <p><strong>✳ <span data-t="home.marchio">Giochi di una volta</span></strong><br><span data-t="home.footerTesto">Un piccolo spazio per il piacere di giocare.</span></p>
+    <a href="#raccolta"><span data-t="home.tornaRaccolta">Torna alla raccolta</span> <span aria-hidden="true">↑</span></a>
   </footer>
+  <!-- Lingue (Tappa 36): prima il meccanismo, poi i testi, poi la pagina -->
+  <script src="./js/lingua.js"></script>
+  <script src="./js/testi-comuni.js"></script>
+  <script src="./testi-home.js"></script>
   <script src="./home.js"></script>
 </body>
 </html>

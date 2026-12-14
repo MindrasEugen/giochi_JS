@@ -26,6 +26,14 @@ Blackjack (in due uno dei giocatori fa il banco, a turno) e Guerra usano il mazz
 
 Per aggiungere un'immagine basta copiarla in `puzzle_scorrevole/immagini/` (SVG, PNG, JPG o WebP, meglio quadrata) e avviare `pnpm immagini`: lo script `scripts/elenco-immagini.js` riscrive l'elenco in `puzzle_scorrevole/immagini.js` (il browser non può leggere il contenuto di una cartella). Il nome mostrato sotto l'anteprima è il `<title>` dell'SVG oppure, se manca, il nome del file (`13-faro-nella-tempesta.svg` → «Faro nella tempesta»). L'elenco si aggiorna da solo anche con `pnpm build` e `pnpm sync`; se ci si dimentica, `node scripts/check.js` lo segnala.
 
+## Lingue
+
+La raccolta è in italiano, inglese, francese, rumeno e tedesco ([ADR 0017](ADR/0017-lingue-della-raccolta.md)); la traduzione dei giochi procede per tappe (dalla Tappa 36). Alla prima apertura si usa la lingua del browser o del telefono, se è una delle cinque; la scelta fatta con il selettore 🌐 resta salvata.
+
+- `js/lingua.js`: il meccanismo (`Lingua.t`, `Lingua.plurale`, attributi `data-t` nell'HTML), caricato per primo in ogni pagina.
+- `js/testi-comuni.js`: nomi dei giochi e testi comuni; `testi-home.js`: la home; `<gioco>/testi.js`: i testi di un gioco.
+- Per aggiungere un testo: scrivere la chiave in tutte e cinque le lingue dello stesso file. `node scripts/check.js` segnala le chiavi mancanti.
+
 ## App Android
 
 L'app «Giochi di una volta» (`it.giochijs.app`) contiene gli stessi giochi del sito, a schermo intero e in verticale, con il tasto indietro di Android e i campi degli arcade grandi quanto lo schermo. Le scelte sono negli [ADR 0012 e 0013](ADR/README.md).
@@ -70,7 +78,7 @@ I test delle pagine usano un DOM minimo senza librerie (`scripts/dom-minimo.js`)
 - `css/`: stili e componenti comuni.
 - `pezzi_scacco/`: i 12 PNG forniti dall'utente, usati su scacchiera, promozioni e pezzi catturati.
 - `android/`, `capacitor.config.json`, `package.json`: progetto dell'app Android (Capacitor); `www/` è la copia generata da `pnpm build` e non è nel repository.
-- `scripts/`: controlli (`check.js`), copia per l'app (`build-www.js`), icona dell'app (`icona-app.svg`, `genera-icone.mjs`).
+- `scripts/`: controlli (`check.js`, `check-lingue.js`), copia per l'app (`build-www.js`), icona dell'app (`icona-app.svg`, `genera-icone.mjs`).
 - `ADR/`: decisioni tecniche.
 - `PLAN/`: stato e tappe di sviluppo.
 - `audit/`: rapporti storici; la data identifica lo stato esaminato.

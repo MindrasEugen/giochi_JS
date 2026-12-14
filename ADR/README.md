@@ -20,6 +20,7 @@ Le decisioni prese nel progetto Giochi JS. Ogni file descrive una decisione: **c
 | [0014](0014-aiutante-comune-dei-solitari.md) | Aiutante comune dei solitari con ricerca in avanti (suggerimento e «nessuna mossa utile») | 2026-11-06 | Tappa 32 |
 | [0015](0015-puzzle-scorrevole-suggerimento-e-immagini.md) | Puzzle scorrevole: suggerimento a ricerca (esatto sul 3×3) e immagini in SVG | 2026-11-09 | Tappa 35 |
 | [0016](0016-elenco-automatico-immagini-puzzle.md) | Elenco automatico delle immagini del Puzzle scorrevole (`pnpm immagini`) | 2026-11-09 | Tappa 35 |
+| [0017](0017-lingue-della-raccolta.md) | Lingue della raccolta: testi in file JavaScript, scelta salvata, ricarica al cambio | 2026-12-15 | Tappa 36 |
 
 ## Decisioni sostituite
 
