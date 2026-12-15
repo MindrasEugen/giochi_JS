@@ -80,7 +80,7 @@ for (const telefono of [true, false]) {
     let fuochi = 0;
     a.$('#laTuaLettera').focus = () => { fuochi++; };
     a.esegui(GIOCATORI_FINTI + `const Tavola = { telefono: () => ${telefono} };`);
-    a.carica('il_impiccato/doc/lista_parole.js');
+    a.carica('il_impiccato/doc/lista_parole-it.js');
     a.carica('il_impiccato/main.js');
     a.esegui("avviaPartita('casa')");
     a.$('#tastiera').children[0].listeners.click();

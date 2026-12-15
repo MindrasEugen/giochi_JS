@@ -16,6 +16,9 @@
 //   <div data-selettore-lingua></div>                 -> qui compare il menu delle lingue
 //   Non mettere data-t su elementi che il JavaScript del gioco riscrive: Lingua.avvia() li riporterebbe al testo fisso.
 //
+// Liste di parole per lingua (Tappa 44): <script>Lingua.caricaPerLingua('./parole')</script> mette nella pagina
+// lo script ./parole-<lingua>.js della lingua scelta, nel punto in cui si trova, prima degli script che seguono.
+//
 // Avvio: Lingua.avvia() traduce l'HTML e crea i selettori. La chiama js/tavola.js prima di leggere il titolo della
 // pagina (Tappa 37); nelle pagine senza tavola parte da sola quando l'HTML è pronto. Chiamarla due volte non fa nulla.
 //
@@ -185,6 +188,13 @@ const Lingua = (() => {
         return menu;
     }
 
+    // Lista della lingua scelta (Tappa 44): document.write la mette mentre la pagina si carica, quindi è pronta
+    // prima degli script che seguono nell'HTML, come un <script src> scritto a mano. Va chiamata solo così,
+    // in un <script> della pagina: dopo il caricamento document.write cancellerebbe la pagina.
+    function caricaPerLingua(percorso) {
+        document.write(`<script src="${percorso}-${attuale}.js"><\/script>`);
+    }
+
     // Da chiamare dopo aver registrato i testi della pagina: traduce l'HTML e crea i selettori
     let avviato = false;
     function avvia() {
@@ -205,6 +215,7 @@ const Lingua = (() => {
         creaSelettore,
         cambia,
         avvia,
+        caricaPerLingua,
         testi,
         set primaDiCambiare(funzione) { primaDiCambiare = funzione; }
     };

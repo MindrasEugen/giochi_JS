@@ -14,15 +14,15 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>L'impiccato</h1>
-            <p class="sottotitolo" data-pannello>Scopri la parola segreta prima di fare 6 errori.</p>
+            <h1 data-pannello data-t="il_impiccato.titolo">L'impiccato</h1>
+            <p class="sottotitolo" data-pannello data-t="il_impiccato.sottotitolo">Scopri la parola segreta prima di fare 6 errori.</p>
             <div class="barra-modalita" data-pannello>
-                <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+                <label for="modalitaGioco" class="nascosto-visivamente" data-t="tavolo.pagina.modalita">Modalità</label>
                 <select id="modalitaGioco">
-                    <option value="uno">1 giocatore</option>
-                    <option value="due">2 giocatori</option>
+                    <option value="uno" data-t="il_impiccato.unGiocatore">1 giocatore</option>
+                    <option value="due" data-t="tavolo.pagina.dueGiocatori">2 giocatori</option>
                 </select>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="tavolo.pagina.nomi">Nomi</button>
             </div>
             <div class="punteggi-due" id="punteggiDue" hidden>
                 <span class="punteggi-due__giocatore"><span class="punteggi-due__nome" id="nomeG1">Giocatore 1</span> <span class="punteggi-due__punti" id="puntiG1">0</span></span>
@@ -32,13 +32,13 @@
 
             <div class="tabellone">
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Vite</span>
+                    <span class="segnapunti__nome" data-t="il_impiccato.vite">Vite</span>
                     <span class="vite" id="vite" aria-hidden="true">
                         <span class="vita"></span><span class="vita"></span><span class="vita"></span><span class="vita"></span><span class="vita"></span><span class="vita"></span>
                     </span>
                 </div>
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Errori</span>
+                    <span class="segnapunti__nome" data-t="il_impiccato.errori">Errori</span>
                     <span class="segnapunti__punti" id="contaErrori">0/6</span>
                 </div>
             </div>
@@ -50,37 +50,37 @@
             <div class="contenitore_tastiera_disegno">
                 <div id="tastiera"></div>
                 <div class="riquadro-disegno">
-                    <img id="disegno" src="./pic/stato-0.png" alt="Disegno dell'impiccato">
+                    <img id="disegno" src="./pic/stato-0.png" alt="Disegno dell'impiccato" data-t-alt="il_impiccato.disegno">
                 </div>
             </div>
 
             <div class="form">
                 <form id="lettera">
-                    <label for="laTuaLettera">Oppure scrivi una lettera</label>
+                    <label for="laTuaLettera" data-t="il_impiccato.oppure">Oppure scrivi una lettera</label>
                     <input type="text" id="laTuaLettera" required maxlength="1" pattern="[a-zA-Z]">
-                    <button type="submit" id="prova" class="pulsante">Prova</button>
+                    <button type="submit" id="prova" class="pulsante" data-t="il_impiccato.prova">Prova</button>
                 </form>
             </div>
             <p class="lettereUsate"></p>
-            <button type="button" id="nuovaPartita" class="pulsante pulsante--secondario">Nuova Partita</button>
+            <button type="button" id="nuovaPartita" class="pulsante pulsante--secondario">Nuova partita</button>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole del gioco</summary>
+                <summary data-t="tavolo.pagina.regole">Regole del gioco</summary>
                 <ol>
-                    <li>Il computer sceglie una parola segreta e mostra un trattino per ogni lettera.</li>
-                    <li>Inserisci una lettera alla volta e premi “Prova”.</li>
-                    <li>Se la lettera è presente, viene mostrata in tutte le posizioni in cui compare.</li>
-                    <li>Se la lettera non è presente, commetti un errore.</li>
-                    <li>Puoi commettere al massimo 6 errori: al sesto perdi la partita e viene rivelata la parola.</li>
-                    <li>Una lettera già provata non viene conteggiata di nuovo e non costa errori.</li>
-                    <li>Vinci se scopri tutta la parola prima di esaurire gli errori disponibili.</li>
-                    <li>Premi “Nuova partita” per ricominciare con una nuova parola.</li>
+                    <li data-t="il_impiccato.regola1">Il computer sceglie una parola segreta e mostra un trattino per ogni lettera.</li>
+                    <li data-t="il_impiccato.regola2">Inserisci una lettera alla volta e premi “Prova”.</li>
+                    <li data-t="il_impiccato.regola3">Se la lettera è presente, viene mostrata in tutte le posizioni in cui compare.</li>
+                    <li data-t="il_impiccato.regola4">Se la lettera non è presente, commetti un errore.</li>
+                    <li data-t="il_impiccato.regola5">Puoi commettere al massimo 6 errori: al sesto perdi la partita e viene rivelata la parola.</li>
+                    <li data-t="il_impiccato.regola6">Una lettera già provata non viene conteggiata di nuovo e non costa errori.</li>
+                    <li data-t="il_impiccato.regola7">Vinci se scopri tutta la parola prima di esaurire gli errori disponibili.</li>
+                    <li data-t="il_impiccato.regola8">Premi “Nuova partita” per ricominciare con una nuova parola.</li>
                 </ol>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="../js/giocatori.js"></script>
-        <script src="./doc/lista_parole.js"></script>
+        <script>Lingua.caricaPerLingua('./doc/lista_parole');</script>
         <script src="./main.js"></script>
         <script src="../js/indietro.js"></script>
     </body>

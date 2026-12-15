@@ -1,0 +1,66 @@
+// Deutscher Wortschatz für Fünf Buchstaben (Tappa 44), für das Spiel von Hand geschrieben: kein Download, kein externer Dienst.
+// PAROLE_CINQUE: häufige Wörter, die das geheime Wort sein können (und als Versuch gelten).
+// PAROLE_CINQUE_EXTRA: weitere Wörter, die nur als Versuch gelten (Mehrzahl, Verbformen, seltenere Wörter).
+// Kleingeschrieben, ohne ß. Umlaute zählen wie der Grundbuchstabe (ä wie a); am Ende steht das Wort richtig geschrieben.
+// Kein vollständiges Wörterbuch: Manche echten Wörter werden vielleicht nicht angenommen.
+const PAROLE_CINQUE = [
+    "abend", "acker", "adler", "alarm", "alter", "ampel", "angst", "anker", "apfel", "armee",
+    "atlas", "audio", "bauch", "bauer", "beere", "besen", "biene", "birne", "bitte", "blatt",
+    "blitz", "blume", "boden", "bogen", "bohne", "brett", "brief", "bruch", "brust", "bühne",
+    "busch", "chaos", "dampf", "dauer", "decke", "deich", "dicht", "draht", "drama", "dreck",
+    "durst", "eimer", "eisen", "engel", "enkel", "ernte", "essen", "fabel", "faden", "fahne",
+    "falke", "farbe", "faser", "feder", "feier", "feind", "felge", "ferne", "feuer", "fisch",
+    "fleck", "fluss", "folge", "forst", "frage", "front", "frost", "fuchs", "gabel", "geige",
+    "geist", "glanz", "glück", "gnade", "grund", "gurke", "hafen", "hafer", "hagel", "haken",
+    "halle", "harfe", "haupt", "hecke", "heide", "herde", "hilfe", "hitze", "hobel", "höhle",
+    "honig", "hotel", "hügel", "hütte", "insel", "jacke", "jäger", "kabel", "kamel", "kamin",
+    "kampf", "kanne", "kante", "kappe", "karte", "kasse", "katze", "kegel", "kerze", "kette",
+    "kiste", "klang", "kleid", "knopf", "kohle", "kraft", "krebs", "kreis", "krieg", "krone",
+    "kugel", "kunst", "kurve", "lager", "lampe", "lanze", "laune", "leben", "leder", "lehre",
+    "leine", "licht", "liebe", "linie", "liste", "lunge", "macht", "magen", "maler", "markt",
+    "maske", "mauer", "menge", "messe", "miete", "milch", "mitte", "moral", "motor", "mühle",
+    "musik", "nabel", "nacht", "nadel", "nagel", "narbe", "nebel", "nudel", "onkel", "opfer",
+    "orden", "paket", "panne", "pause", "perle", "pfahl", "pferd", "pfote", "pilot", "pizza",
+    "platz", "preis", "probe", "puppe", "quark", "radio", "rasen", "rauch", "raupe", "recht",
+    "regal", "regen", "reihe", "reise", "rinde", "rolle", "ruder", "runde", "sache", "sahne",
+    "salat", "salbe", "samen", "sauce", "schaf", "schal", "schuh", "seele", "segel", "seife",
+    "seite", "socke", "sohle", "sonne", "sorge", "spatz", "speck", "spiel", "sport", "stadt",
+    "stahl", "stall", "stamm", "staub", "stein", "stern", "stiel", "stirn", "stock", "stoff",
+    "strom", "stube", "stück", "stuhl", "suppe", "tafel", "tanne", "tante", "tasse", "teich",
+    "tiger", "tinte", "tisch", "titel", "torte", "traum", "treue", "trost", "tulpe", "übung",
+    "vater", "vogel", "waage", "wache", "waffe", "wagen", "wange", "wanne", "watte", "welle",
+    "wiese", "wille", "winde", "wolke", "wolle", "wunde", "wurst", "zange", "zebra", "zeile",
+    "zunge", "zweig", "zwerg"
+];
+const PAROLE_CINQUE_EXTRA = [
+    "achse", "adern", "affen", "alles", "alten", "ärger", "asche", "augen", "bälle", "bänke",
+    "bären", "bauen", "bäume", "beide", "beine", "berge", "birke", "blase", "blick", "blieb",
+    "blind", "blond", "bluse", "boote", "borke", "böser", "brand", "braun", "braut", "breit",
+    "bring", "brise", "bucht", "bügel", "dabei", "dachs", "damit", "danke", "darum", "degen",
+    "denke", "diebe", "diese", "dinge", "dosen", "duell", "dünne", "durch", "eiche", "eilen",
+    "eilig", "einer", "einig", "enden", "erbse", "etwas", "fahre", "fahrt", "falte", "fange",
+    "fasan", "feige", "finde", "flach", "flöte", "fluch", "förde", "forme", "fremd", "gaben",
+    "geben", "gebet", "gehen", "geier", "genau", "gerne", "geste", "glatt", "glied", "gnome",
+    "gramm", "grill", "grube", "grüne", "gülle", "haare", "haben", "hallo", "harte", "häsin",
+    "hebel", "hefte", "helme", "heute", "hinab", "hirte", "hören", "hosen", "hufen", "hunde",
+    "imker", "immer", "jeder", "jetzt", "jubel", "juwel", "kalte", "kanal", "kater", "kaufe",
+    "kerne", "kleie", "klein", "klima", "knabe", "knall", "komma", "komme", "krank", "kranz",
+    "kraut", "kreuz", "kuppe", "kurze", "küste", "lachs", "laden", "laien", "lamas", "lange",
+    "lasso", "latte", "läufe", "laute", "leere", "legen", "lehne", "leise", "lerne", "lesen",
+    "leute", "linse", "lippe", "locke", "lösen", "lotse", "luchs", "lupen", "mähne", "malen",
+    "mango", "mappe", "marke", "matte", "meine", "meise", "melde", "miene", "milbe", "mixer",
+    "mönch", "moose", "motte", "mulde", "münze", "mütze", "neben", "nelke", "nicht", "nimmt",
+    "nüsse", "oasen", "ochse", "offen", "olive", "orgel", "otter", "paare", "palme", "papst",
+    "party", "pegel", "pfeil", "pinie", "pinne", "pokal", "räder", "rampe", "ranke", "rasch",
+    "raten", "reben", "regel", "reich", "rente", "riese", "rinne", "risse", "robbe", "rosen",
+    "rufen", "ruine", "rumpf", "säbel", "säcke", "sagen", "sanft", "sätze", "säule", "sauna",
+    "schon", "sechs", "sehen", "seine", "senke", "setze", "sicht", "singe", "sippe", "skala",
+    "sonde", "spalt", "speer", "sporn", "staat", "stark", "steil", "stich", "stift", "still",
+    "stolz", "sturm", "sumpf", "tanzt", "taube", "teile", "tempo", "texte", "thron", "tiere",
+    "toast", "tonne", "trage", "träne", "trick", "trieb", "truhe", "tuben", "türen", "uhren",
+    "umweg", "union", "unten", "vasen", "verse", "viele", "villa", "waden", "waise", "walze",
+    "waren", "wärme", "weber", "weich", "weite", "wenig", "wespe", "wilde", "wippe", "witwe",
+    "witze", "woche", "würde", "zacke", "zähne", "zecke", "zehen", "ziege", "zinne", "zitat",
+    "zwang", "zwölf"
+];
+if (typeof module !== 'undefined') module.exports = { PAROLE_CINQUE, PAROLE_CINQUE_EXTRA };

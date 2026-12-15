@@ -5,6 +5,7 @@ let parolaSegreta = listaParole[Math.floor(Math.random() * listaParole.length)];
 let numeroErrori = 0;
 let lettereScoperte = [];
 let lettereUsate = [];
+// Tastiera a schermo: sempre le 26 lettere base; una lettera scopre anche le sue versioni accentate (Tappa 44)
 const alfabeto = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
 const disegni = [
     './pic/stato-0.png',
@@ -25,6 +26,8 @@ const messaggi = document.querySelector('.messaggi');
 const lettereInserite = document.querySelector('.lettereUsate');
 const prova = document.querySelector('#prova');
 const nuovaPartita = document.querySelector('#nuovaPartita');
+// il testo del pulsante lo scrive sempre il codice (cambia in «Prossimo round» in due): niente data-t nell'HTML
+nuovaPartita.textContent = Lingua.t('il_impiccato.nuovaPartita');
 const tastiera = document.querySelector('#tastiera');
 const disegno = document.querySelector('#disegno');
 const vite = document.querySelectorAll('.vita');
@@ -75,7 +78,7 @@ function preparaParola() {
 
 // Per i lettori di schermo la parola viene letta come "c _ _ a"
 function aggiornaDescrizioneParola() {
-    parolaVisualizzata.setAttribute('aria-label', `Parola: ${lettereScoperte.join(' ')}`);
+    parolaVisualizzata.setAttribute('aria-label', Lingua.t('il_impiccato.parola', { lettere: lettereScoperte.join(' ') }));
 }
 
 function scopriTessera(indice, classe) {
@@ -109,16 +112,18 @@ function provaLettera(letteraScelta) {
 
     if (lettereUsate.includes(letteraScelta)) {
         messaggi.className = 'messaggi messaggio--avviso';
-        messaggi.textContent = `Lettera già usata`;
+        messaggi.textContent = Lingua.t('il_impiccato.giaUsata');
         return
     } else {
         lettereUsate.push(letteraScelta);
-        lettereInserite.textContent = `Lettere provate: ${lettereUsate.join(', ')}`;
+        lettereInserite.textContent = Lingua.t('il_impiccato.provate', { lettere: lettereUsate.join(', ') });
         messaggi.className = 'messaggi';
         messaggi.textContent = '';
     }
 
-    const presente = parolaSegreta.includes(letteraScelta);
+    // la lettera base scopre anche quelle accentate: «e» trova é, è, ê; «s» trova ș; «a» trova ä, ă, â
+    const uguale = i => pulisciParola(parolaSegreta[i]) === letteraScelta;
+    const presente = [...parolaSegreta].some((_, i) => uguale(i));
 
     // il tasto diventa verde se la lettera c'è, rosso se non c'è
     const tasti = tastiera.querySelectorAll('button');
@@ -131,15 +136,15 @@ function provaLettera(letteraScelta) {
 
     if (presente) {
         for (let i = 0; i < parolaSegreta.length; i++) {
-            if (parolaSegreta[i] === letteraScelta) {
-                lettereScoperte[i] = letteraScelta;
+            if (uguale(i)) {
+                lettereScoperte[i] = parolaSegreta[i];
                 scopriTessera(i, 'tessera--scoperta');
             }
         };
         aggiornaDescrizioneParola();
         errore.textContent = '';
     } else {
-        errore.textContent = `La lettera non è presente nella parola. Errori: ${++numeroErrori}/6`;
+        errore.textContent = Lingua.t('il_impiccato.assente', { n: ++numeroErrori });
         disegno.src = disegni[numeroErrori];
     }
     aggiornaVite();
@@ -147,12 +152,13 @@ function provaLettera(letteraScelta) {
 
     if (!lettereScoperte.includes('_')) {
         messaggi.className = 'messaggi messaggio--successo';
-        messaggi.textContent = dueGiocatori ? `${nomi[1 - chiSceglie]} ha indovinato la parola!` : 'Hai indovinato la parola!';
+        messaggi.textContent = dueGiocatori ? Lingua.t('il_impiccato.indovinataDa', { nome: nomi[1 - chiSceglie] }) : Lingua.t('il_impiccato.indovinata');
         bloccaPartita();
         fineRound(true);
     } else if (numeroErrori >= 6) {
         messaggi.className = 'messaggi messaggio--errore';
-        messaggi.innerHTML = `Hai perso! La parola segreta era:
+        // la parola viene dalla lista del gioco o è stata pulita da pulisciParola (solo lettere): niente HTML
+        messaggi.innerHTML = `${Lingua.t('il_impiccato.perso')}
         <strong>${parolaSegreta}</strong>`
         // mostra le lettere che mancavano, in un altro colore
         for (let i = 0; i < parolaSegreta.length; i++) {
@@ -172,7 +178,8 @@ aggiornaVite();
 
 lettera.addEventListener('submit', (event) => {
     event.preventDefault();
-    const tentativo = laTuaLettera.value.toLowerCase();
+    // una lettera accentata scritta a mano (é, ș) conta come la sua lettera base
+    const tentativo = pulisciParola(laTuaLettera.value).slice(0, 1);
     laTuaLettera.value = '';
     fuocoAlCampo();
     provaLettera(tentativo);
@@ -214,10 +221,10 @@ function pulisciParola(testo) {
 function controllaParola(testo) {
     const parola = pulisciParola(testo);
     if (!/^[a-z]+$/.test(parola)) {
-        return 'Usa solo lettere, senza spazi, numeri o apostrofi.';
+        return Lingua.t('il_impiccato.soloLettere');
     }
     if (parola.length < 3 || parola.length > 12) {
-        return 'La parola deve avere da 3 a 12 lettere.';
+        return Lingua.t('il_impiccato.lunghezza');
     }
     return '';
 }
@@ -233,15 +240,15 @@ function aggiornaPunteggi() {
 async function avviaRoundDue() {
     const indovina = 1 - chiSceglie;
     bloccaPartita();
-    turnoDue.textContent = `${nomi[chiSceglie]} sceglie la parola…`;
+    turnoDue.textContent = Lingua.t('il_impiccato.sceglie', { nome: nomi[chiSceglie] });
     const parola = await Giocatori.chiediSegreto({
-        titolo: `${nomi[chiSceglie]}, scegli la parola`,
-        testo: `${nomi[indovina]} non deve guardare lo schermo.`,
-        etichetta: 'Parola segreta (da 3 a 12 lettere)',
+        titolo: Lingua.t('il_impiccato.titoloSegreto', { nome: nomi[chiSceglie] }),
+        testo: Lingua.t('il_impiccato.nonGuardare', { nome: nomi[indovina] }),
+        etichetta: Lingua.t('il_impiccato.etichettaSegreto'),
         controlla: controllaParola
     });
-    await Giocatori.passaDispositivo(nomi[indovina], `Passa il dispositivo a ${nomi[indovina]}: deve indovinare la parola scelta da ${nomi[chiSceglie]}.`);
-    turnoDue.textContent = `Indovina: ${nomi[indovina]} · Parola scelta da: ${nomi[chiSceglie]}`;
+    await Giocatori.passaDispositivo(nomi[indovina], Lingua.t('il_impiccato.passa', { indovina: nomi[indovina], sceglie: nomi[chiSceglie] }));
+    turnoDue.textContent = Lingua.t('il_impiccato.turno', { indovina: nomi[indovina], sceglie: nomi[chiSceglie] });
     avviaPartita(pulisciParola(parola));
 }
 
@@ -254,8 +261,8 @@ function fineRound(indovinata) {
     punti[vincitore]++;
     aggiornaPunteggi();
     chiSceglie = 1 - chiSceglie;
-    turnoDue.textContent = `Punto a ${nomi[vincitore]}. Nel prossimo round sceglie la parola ${nomi[chiSceglie]}.`;
-    nuovaPartita.textContent = 'Prossimo round';
+    turnoDue.textContent = Lingua.t('il_impiccato.punto', { vincitore: nomi[vincitore], sceglie: nomi[chiSceglie] });
+    nuovaPartita.textContent = Lingua.t('il_impiccato.prossimoRound');
 }
 
 function impostaModalita(due) {
@@ -264,7 +271,7 @@ function impostaModalita(due) {
     chiSceglie = 0;
     punteggiDue.hidden = !due;
     turnoDue.hidden = !due;
-    nuovaPartita.textContent = due ? 'Prossimo round' : 'Nuova Partita';
+    nuovaPartita.textContent = Lingua.t(due ? 'il_impiccato.prossimoRound' : 'il_impiccato.nuovaPartita');
     aggiornaPunteggi();
     if (due) {
         avviaRoundDue();

@@ -22,6 +22,7 @@ Le decisioni prese nel progetto Giochi JS. Ogni file descrive una decisione: **c
 | [0016](0016-elenco-automatico-immagini-puzzle.md) | Elenco automatico delle immagini del Puzzle scorrevole (`pnpm immagini`) | 2026-11-09 | Tappa 35 |
 | [0017](0017-lingue-della-raccolta.md) | Lingue della raccolta: testi in file JavaScript, scelta salvata, ricarica al cambio | 2026-12-15 | Tappa 36 |
 | [0018](0018-frasi-con-tu-come-soggetto.md) | Frasi con «Tu» come soggetto: variante `.tu` scelta da Lingua | 2026-12-15 | Tappa 39 |
+| [0019](0019-liste-di-parole-per-lingua.md) | Liste di parole per lingua, caricate solo per la lingua scelta | 2026-12-15 | Tappa 44 |
 
 ## Decisioni sostituite
 

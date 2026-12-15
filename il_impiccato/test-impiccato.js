@@ -5,7 +5,7 @@ const { ambiente, GIOCATORI_FINTI, attendi } = require('../scripts/dom-minimo.js
 function nuovaPagina() {
     const a = ambiente();
     a.esegui(GIOCATORI_FINTI);
-    a.carica('il_impiccato/doc/lista_parole.js');
+    a.carica('il_impiccato/doc/lista_parole-it.js');
     a.carica('il_impiccato/main.js');
     a.tessere = () => a.$('.parolaVisualizzata').children.map(t => t.textContent || '_').join('');
     return a;

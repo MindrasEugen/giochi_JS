@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const C = require('./funzioni'), parole = require('./parole'), dizionario = new Set(parole);
+const C = require('./funzioni'), parole = require('./parole-it').PAROLE_CINQUE, dizionario = new Set(parole);
 assert.ok(parole.length > 158);
 assert.equal(dizionario.size, parole.length);
 assert.ok(parole.every(p => /^[a-z]{5}$/.test(p)));

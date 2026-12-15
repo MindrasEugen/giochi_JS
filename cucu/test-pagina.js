@@ -26,8 +26,8 @@ const scoperte = el => el.children.flatMap(p => p.children).filter(n => n.src !=
             } else if (a.timer.length) a.svuotaTimer(1);
             await attendi();
         }
-        assert.match(a.$('#messaggi').textContent, /Vince/);
-        assert.match(a.$('#risultati').children[1].textContent, /^Vince .* dopo \d+ mani\.$/);
+        assert.match(a.$('#messaggi').textContent, /Vince|Hai vinto/); // se vince «Tu» la frase è «Hai vinto!» (variante .tu, ADR 0018)
+        assert.match(a.$('#risultati').children[1].textContent, /^(Vince .* dopo|Hai vinto dopo) \d+ man[oi]\.$/);
         assert.equal(a.$('#posti').children.length, Number(modalita.split('-')[1]));
         console.log(`OK pagina Cucù ${modalita}: partita completa, solo la propria carta visibile nel proprio turno`);
     }

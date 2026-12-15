@@ -1,6 +1,6 @@
 // Vocabolario locale curato per il gioco: parole comuni, plurali e forme flesse.
 // Include le 158 parole di cinque lettere della raccolta originale dell'impiccato.
-// Non e un dizionario esaustivo. Nessun download o servizio esterno.
+// Non è un dizionario esaustivo. Nessun download o servizio esterno.
 const PAROLE_CINQUE = [
     "abate",
     "abeti",
@@ -1379,4 +1379,6 @@ const PAROLE_CINQUE = [
     "zuppa",
     "zuppe"
 ];
-if (typeof module !== 'undefined') module.exports = PAROLE_CINQUE;
+// Nessuna parola accettata solo come tentativo: in italiano tutte le parole possono essere quella segreta
+const PAROLE_CINQUE_EXTRA = [];
+if (typeof module !== 'undefined') module.exports = { PAROLE_CINQUE, PAROLE_CINQUE_EXTRA };

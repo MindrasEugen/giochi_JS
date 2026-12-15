@@ -57,7 +57,7 @@ Ultima modifica: 2026-12-15
 | 41 | [Lingue: solitari](59-tappa-41-lingue-solitari.md) | ☑ completata |
 | 42 | [Lingue: arcade](60-tappa-42-lingue-arcade.md) | ☑ completata |
 | 43 | [Lingue: da tavolo](61-tappa-43-lingue-da-tavolo.md) | ☑ completata |
-| 44 | [Lingue: giochi di parole con una lista per lingua](62-tappa-44-lingue-parole.md) | ☐ da fare |
-| 45 | [Lingue: controllo finale e APK](63-tappa-45-lingue-controllo-finale.md) | ☐ da fare |
+| 44 | [Lingue: giochi di parole con una lista per lingua](62-tappa-44-lingue-parole.md) | ☑ completata |
+| 45 | [Lingue: controllo finale e APK](63-tappa-45-lingue-controllo-finale.md) | ◐ in corso |
 
 Legenda: ☐ da fare · ◐ in corso · ☑ completata · ✗ annullata

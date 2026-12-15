@@ -33,7 +33,8 @@ async function verifica() {
         }
     });
     const esegui = codice => vm.runInContext(codice, c);
-    for (const file of ['parole.js', 'funzioni.js', 'main.js']) esegui(fs.readFileSync(path.join(__dirname, file), 'utf8'));
+    // come nella pagina (Tappa 44): lingue e testi, poi la lista italiana (la lingua predefinita nei test)
+    for (const file of ['../js/lingua.js', '../js/testi-comuni.js', 'testi.js', 'parole-it.js', 'funzioni.js', 'main.js']) esegui(fs.readFileSync(path.join(__dirname, file), 'utf8'));
     const input = nodi.get('#parola'), form = nodi.get('#modulo'), nuova = nodi.get('#nuovaPartita');
     const svuota = async () => { await Promise.resolve(); await Promise.resolve(); };
     const prova = parola => { input.value = parola; form.emetti('submit'); };
