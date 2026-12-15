@@ -1090,3 +1090,58 @@ Lingua.aggiungi({
         'ramino.haAperto': 'hat ausgelegt'
     }
 });
+
+// Tappa 41: parti fisse delle pagine dei solitari (pulsanti, riepilogo, regole uguali in più giochi).
+// I testi propri di ogni solitario sono in <gioco>/testi.js.
+Lingua.aggiungi({
+    it: {
+        'solitario.pagina.tempoMosse': 'Tempo e mosse',
+        'solitario.pagina.risultato': 'Risultato',
+        'solitario.pagina.annulla': 'Annulla',
+        'solitario.pagina.suggerimento': 'Suggerimento',
+        'solitario.pagina.completa': 'Completa',
+        'solitario.pagina.comeSiGioca': 'Come si gioca: trascina le carte con il mouse o con il dito, oppure tocca una carta e poi la pila dove vuoi metterla. Due tocchi (o doppio clic) mandano la carta alla base. Annulla torna indietro di una mossa (anche più volte).',
+        'solitario.pagina.bloccato': 'Bloccato? Il pulsante Suggerimento illumina per qualche secondo una mossa utile. Quando non ci sono più mosse utili, il gioco te lo dice: puoi annullare qualche mossa o iniziare una nuova partita.',
+        'solitario.pagina.wikipediaInglese': 'Wikipedia (in inglese)'
+    },
+    en: {
+        'solitario.pagina.tempoMosse': 'Time and moves',
+        'solitario.pagina.risultato': 'Result',
+        'solitario.pagina.annulla': 'Undo',
+        'solitario.pagina.suggerimento': 'Hint',
+        'solitario.pagina.completa': 'Finish',
+        'solitario.pagina.comeSiGioca': 'How to play: drag the cards with the mouse or your finger, or tap a card and then the pile where you want to put it. Two taps (or a double click) send the card to the foundation. Undo takes back one move (as many times as you like).',
+        'solitario.pagina.bloccato': 'Stuck? The Hint button highlights a useful move for a few seconds. When there are no useful moves left, the game tells you: you can undo a few moves or start a new game.',
+        'solitario.pagina.wikipediaInglese': 'Wikipedia'
+    },
+    fr: {
+        'solitario.pagina.tempoMosse': 'Temps et coups',
+        'solitario.pagina.risultato': 'Résultat',
+        'solitario.pagina.annulla': 'Annuler',
+        'solitario.pagina.suggerimento': 'Indice',
+        'solitario.pagina.completa': 'Terminer',
+        'solitario.pagina.comeSiGioca': 'Comment jouer : fais glisser les cartes avec la souris ou le doigt, ou touche une carte puis la pile où tu veux la poser. Deux touches (ou un double clic) envoient la carte sur la fondation. Annuler revient d’un coup en arrière (autant de fois que tu veux).',
+        'solitario.pagina.bloccato': 'Bloqué ? Le bouton Indice éclaire pendant quelques secondes un coup utile. Quand il n’y a plus de coup utile, le jeu te le dit : tu peux annuler quelques coups ou commencer une nouvelle partie.',
+        'solitario.pagina.wikipediaInglese': 'Wikipédia (en anglais)'
+    },
+    ro: {
+        'solitario.pagina.tempoMosse': 'Timp și mutări',
+        'solitario.pagina.risultato': 'Rezultat',
+        'solitario.pagina.annulla': 'Anulează',
+        'solitario.pagina.suggerimento': 'Indiciu',
+        'solitario.pagina.completa': 'Termină',
+        'solitario.pagina.comeSiGioca': 'Cum se joacă: trage cărțile cu mouse-ul sau cu degetul, ori atinge o carte și apoi teancul unde vrei s-o pui. Două atingeri (sau dublu clic) trimit cartea la bază. Anulează întoarce o mutare înapoi (de câte ori vrei).',
+        'solitario.pagina.bloccato': 'Te-ai blocat? Butonul Indiciu luminează câteva secunde o mutare utilă. Când nu mai sunt mutări utile, jocul îți spune: poți anula câteva mutări sau poți începe o partidă nouă.',
+        'solitario.pagina.wikipediaInglese': 'Wikipedia (în engleză)'
+    },
+    de: {
+        'solitario.pagina.tempoMosse': 'Zeit und Züge',
+        'solitario.pagina.risultato': 'Ergebnis',
+        'solitario.pagina.annulla': 'Rückgängig',
+        'solitario.pagina.suggerimento': 'Tipp',
+        'solitario.pagina.completa': 'Fertig',
+        'solitario.pagina.comeSiGioca': 'So wird gespielt: Zieh die Karten mit der Maus oder dem Finger, oder tippe eine Karte an und dann den Stapel, auf den sie soll. Zweimal tippen (oder Doppelklick) legt die Karte auf die Ablage. Rückgängig nimmt einen Zug zurück (beliebig oft).',
+        'solitario.pagina.bloccato': 'Kommst du nicht weiter? Der Knopf Tipp hebt ein paar Sekunden lang einen sinnvollen Zug hervor. Wenn es keinen sinnvollen Zug mehr gibt, sagt es dir das Spiel: Du kannst ein paar Züge zurücknehmen oder ein neues Spiel beginnen.',
+        'solitario.pagina.wikipediaInglese': 'Wikipedia (auf Englisch)'
+    }
+});

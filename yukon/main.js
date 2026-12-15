@@ -1,5 +1,5 @@
-// Yukon: regole in yukon/funzioni.js, pagina comune in js/solitario-pagina.js.
+// Yukon: regole in yukon/funzioni.js, pagina comune in js/solitario-pagina.js, testi in yukon/testi.js.
 SolitarioPagina.avvia({
     motore: Yukon,
-    dettaglio: s => `Carte sulle basi: ${Yukon.BASI.reduce((n, b) => n + s.pile[b].length, 0)} di 52`
+    dettaglio: s => Lingua.t('yukon.dettaglio', { basi: Yukon.BASI.reduce((n, b) => n + s.pile[b].length, 0) })
 });

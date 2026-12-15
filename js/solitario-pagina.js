@@ -113,7 +113,8 @@ const SolitarioPagina = (() => {
         function esegui(azione, testo) {
             if (finita) return false;
             const prima = structuredClone(stato);
-            if (!azione()) { if (stato.errore) scrivi(stato.errore); return false; }
+            // config.errori: messaggi del motore (in italiano per i test) -> chiave della traduzione (Tappa 41)
+            if (!azione()) { if (stato.errore) scrivi(config.errori?.[stato.errore] ? Lingua.t(config.errori[stato.errore]) : stato.errore); return false; }
             storia.push(prima); if (storia.length > 300) storia.shift();
             if (!inizio) { inizio = Date.now(); cronometro = setInterval(aggiornaRiepilogo, 1000); }
             selezione = null; togliEvidenza(); disegna(); scrivi(testo || '');

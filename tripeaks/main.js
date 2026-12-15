@@ -1,7 +1,7 @@
-// TriPeaks: regole in tripeaks/funzioni.js, pagina comune in js/solitario-pagina.js.
+// TriPeaks: regole in tripeaks/funzioni.js, pagina comune in js/solitario-pagina.js, testi in tripeaks/testi.js.
 SolitarioPagina.avvia({
     motore: TriPeaks,
-    dettaglio: s => `Carte nei picchi: ${TriPeaks.rimaste(s)} · nel mazzo: ${s.pile.mazzo.length} · serie migliore: ${s.migliorSerie}`,
-    punteggio: s => `Restano ${TriPeaks.rimaste(s)} carte nei picchi`,
-    benvenuto: 'Tocca una carta libera per mandarla sulla base, oppure tocca il mazzo.'
+    dettaglio: s => Lingua.t('tripeaks.dettaglio', { picchi: TriPeaks.rimaste(s), mazzo: s.pile.mazzo.length, serie: s.migliorSerie }),
+    punteggio: s => Lingua.plurale(TriPeaks.rimaste(s), 'tripeaks.punteggio'),
+    benvenuto: Lingua.t('tripeaks.benvenuto')
 });

@@ -54,7 +54,7 @@ Ultima modifica: 2026-12-15
 | 38 | [Lingue: classici e logica](56-tappa-38-lingue-classici-logica.md) | ☑ completata |
 | 39 | [Lingue: mazzo italiano](57-tappa-39-lingue-mazzo-italiano.md) | ☑ completata |
 | 40 | [Lingue: mazzo francese](58-tappa-40-lingue-mazzo-francese.md) | ☑ completata |
-| 41 | [Lingue: solitari](59-tappa-41-lingue-solitari.md) | ☐ da fare |
+| 41 | [Lingue: solitari](59-tappa-41-lingue-solitari.md) | ☑ completata |
 | 42 | [Lingue: arcade](60-tappa-42-lingue-arcade.md) | ☐ da fare |
 | 43 | [Lingue: da tavolo](61-tappa-43-lingue-da-tavolo.md) | ☐ da fare |
 | 44 | [Lingue: giochi di parole con una lista per lingua](62-tappa-44-lingue-parole.md) | ☐ da fare |
