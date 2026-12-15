@@ -2,13 +2,14 @@
 (() => {
     const nomiCarte = carte => carte.map(c => Mazzo.nome(c)).join(', ');
     function annunci(stato, { nome }) {
-        return stato.annunci.map(a => `${nome(a.giocatore)} bussa: ${a.tipo} (${nomiCarte(a.carte)}), ${a.scope} scope.`).join(' ');
+        // Testi nella lingua scelta (cirulla/testi.js); decino e bàrsega restano nomi propri
+        return stato.annunci.map(a => Lingua.plurale(a.scope, 'cirulla.bussa', { nome: nome(a.giocatore), tipo: a.tipo, carte: nomiCarte(a.carte) })).join(' ');
     }
     CarteItalianePagina.avvia({
         motore: Cirulla,
         descriviInizio: (stato, aiuti) => {
             const testi = [];
-            if (stato.iniziale) testi.push(`In tavola ${stato.iniziale.somma}: ${aiuti.nome(stato.iniziale.giocatore)}, il mazziere, raccoglie e fa ${stato.iniziale.scope} ${stato.iniziale.scope === 1 ? 'scopa' : 'scope'}.`);
+            if (stato.iniziale) testi.push(Lingua.plurale(stato.iniziale.scope, 'cirulla.iniziale', { somma: stato.iniziale.somma, nome: aiuti.nome(stato.iniziale.giocatore) }));
             testi.push(annunci(stato, aiuti));
             return testi.filter(Boolean).join(' ');
         },

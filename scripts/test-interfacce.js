@@ -63,6 +63,7 @@ for (const gioco of ['campo_minato', 'sudoku']) {
 const banco = ambiente();
 banco.carica('js/mazzo.js');
 banco.esegui("const Carte = { crea: () => document.createElement('img') }; let barra; const Giocatori = { leggiNomi: () => ['Uno', 'Due'], collegaBarra: b => { barra = b; } };");
+banco.carica('sette_e_mezzo/testi.js');
 banco.carica('sette_e_mezzo/main.js');
 banco.esegui("barra.suCambioModalita(true); fineMano('banco', 'Fine'); barra.suCambioNomi(['Primo', 'Secondo']);");
 assert.equal(banco.document.querySelector('#nome_banco').textContent, 'Banco: Secondo');

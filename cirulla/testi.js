@@ -1,0 +1,78 @@
+// Testi propri della Cirulla nelle 5 lingue (Tappa 39); le parti comuni sono in js/testi-carte.js. Le chiavi senza elemento nell'HTML le usa main.js.
+Lingua.aggiungi({
+    it: {
+        'cirulla.occhiello': 'Mazzo italiano / Cirulla',
+        'cirulla.titolo': 'Quindici, matta e bussate.',
+        'cirulla.sottotitolo': 'La Scopa genovese: si prende anche facendo quindici, l’asso spazza il tavolo e una mano fortunata vale subito delle scope.',
+        'cirulla.tavolo': 'Tavolo di Cirulla',
+        'cirulla.regola1': 'Tre carte a testa a ogni giro e quattro in tavola all’inizio. Se le quattro carte in tavola sommano 15 il mazziere (il secondo giocatore) le prende e fa una scopa; con 30 fa due scope. Con due assi in tavola, senza 15 o 30, si ridistribuisce.',
+        'cirulla.regola2': 'Prese: la carta uguale, oppure carte che sommano il valore della carta giocata (la carta uguale ha la precedenza), oppure carte che insieme alla carta giocata fanno 15. Se si può prendere, prendere è obbligatorio.',
+        'cirulla.regola3': 'Asso piglia tutto: un asso giocato quando in tavola non ci sono assi prende tutte le carte e vale scopa. Con un asso in tavola prende quell’asso oppure fa 15. Su tavolo vuoto resta in tavola.',
+        'cirulla.regola4': 'La matta è il 7 di coppe: vale quello che serve per una bussata in mano o per arrivare a 15 o 30 con le carte iniziali in tavola; per il resto vale 7.',
+        'cirulla.regola5': 'Bussate, dichiarate da sole appena si ricevono le carte (e mostrate all’avversario): tre carte uguali (decino) valgono 10 scope; carte che sommano meno di 10 (bàrsega) valgono 3 scope.',
+        'cirulla.regola6': 'Punti: scope, carte (più di 20), denari (più di 5), settebello, primiera, grande (fante, cavallo e re di denari: 5 punti) e piccola (asso, 2 e 3 di denari: 3 punti, più uno per ogni denaro successivo fino al 7). Niente scopa sull’ultima carta; i resti vanno a chi ha preso per ultimo.',
+        'cirulla.regola7': 'Variante adottata: una sola smazzata (la partita completa si gioca a 51), bussate dichiarate in automatico e senza il tris di assi, due o tre da 13 scope.',
+        'cirulla.bussa': { one: '{nome} bussa: {tipo} ({carte}), {n} scopa.', other: '{nome} bussa: {tipo} ({carte}), {n} scope.' },
+        'cirulla.iniziale': { one: 'In tavola {somma}: {nome}, il mazziere, raccoglie e fa {n} scopa.', other: 'In tavola {somma}: {nome}, il mazziere, raccoglie e fa {n} scope.' }
+    },
+    en: {
+        'cirulla.occhiello': 'Italian deck / Cirulla',
+        'cirulla.titolo': 'Fifteen, wild card and knocks.',
+        'cirulla.sottotitolo': 'Scopa from Genoa: you can also capture by making fifteen, the ace sweeps the table and a lucky hand is worth sweeps straight away.',
+        'cirulla.tavolo': 'Cirulla table',
+        'cirulla.regola1': 'Three cards each per round and four on the table at the start. If the four table cards add up to 15, the dealer (the second player) takes them and scores a sweep; with 30, two sweeps. With two aces on the table, and no 15 or 30, the cards are dealt again.',
+        'cirulla.regola2': 'Captures: the matching card, or cards adding up to the value of the card played (the matching card comes first), or cards that make 15 together with the card played. If you can capture, you must.',
+        'cirulla.regola3': 'The ace takes all: an ace played when there are no aces on the table takes every card and counts as a sweep. With an ace on the table it takes that ace or makes 15. On an empty table it stays there.',
+        'cirulla.regola4': 'The wild card (matta) is the 7 of cups: it is worth whatever is needed for a knock in your hand or to reach 15 or 30 with the first table cards; otherwise it is worth 7.',
+        'cirulla.regola5': 'Knocks, declared automatically as soon as the cards are dealt (and shown to the opponent): three equal cards (decino) are worth 10 sweeps; cards adding up to less than 10 (bàrsega) are worth 3 sweeps.',
+        'cirulla.regola6': 'Points: sweeps, cards (more than 20), coins (more than 5), seven of coins, primiera, grande (jack, knight and king of coins: 5 points) and piccola (ace, 2 and 3 of coins: 3 points, plus one for each following coin up to the 7). No sweep on the last card; leftovers go to whoever captured last.',
+        'cirulla.regola7': 'Variant used: a single hand (a full match is played to 51), knocks declared automatically and without the 13-sweep set of aces, twos or threes.',
+        'cirulla.bussa': { one: '{nome} knocks: {tipo} ({carte}), {n} sweep.', other: '{nome} knocks: {tipo} ({carte}), {n} sweeps.' },
+        'cirulla.iniziale': { one: '{somma} on the table: {nome}, the dealer, collects and scores {n} sweep.', other: '{somma} on the table: {nome}, the dealer, collects and scores {n} sweeps.' }
+    },
+    fr: {
+        'cirulla.occhiello': 'Jeu italien / Cirulla',
+        'cirulla.titolo': 'Quinze, carte folle et annonces.',
+        'cirulla.sottotitolo': 'La Scopa de Gênes\u00a0: on prend aussi en faisant quinze, l’as balaie la table et une main chanceuse vaut tout de suite des scopas.',
+        'cirulla.tavolo': 'Table de Cirulla',
+        'cirulla.regola1': 'Trois cartes chacun à chaque tour et quatre sur la table au début. Si les quatre cartes de la table font 15, le donneur (le second joueur) les prend et fait une scopa\u00a0; avec 30, deux scopas. Avec deux as sur la table, sans 15 ni 30, on redistribue.',
+        'cirulla.regola2': 'Prises\u00a0: la carte égale, ou des cartes dont la somme fait la valeur de la carte jouée (la carte égale a la priorité), ou des cartes qui font 15 avec la carte jouée. Si on peut prendre, prendre est obligatoire.',
+        'cirulla.regola3': 'L’as prend tout\u00a0: un as joué quand il n’y a pas d’as sur la table prend toutes les cartes et vaut une scopa. Avec un as sur la table, il prend cet as ou fait 15. Sur une table vide, il y reste.',
+        'cirulla.regola4': 'La carte folle (matta) est le 7 de coupes\u00a0: elle vaut ce qu’il faut pour une annonce en main ou pour arriver à 15 ou 30 avec les premières cartes de la table\u00a0; sinon elle vaut 7.',
+        'cirulla.regola5': 'Annonces, déclarées toutes seules dès que les cartes sont données (et montrées à l’adversaire)\u00a0: trois cartes égales (decino) valent 10 scopas\u00a0; des cartes dont la somme fait moins de 10 (bàrsega) valent 3 scopas.',
+        'cirulla.regola6': 'Points\u00a0: scopas, cartes (plus de 20), deniers (plus de 5), settebello, primiera, grande (valet, cavalier et roi de deniers\u00a0: 5 points) et piccola (as, 2 et 3 de deniers\u00a0: 3 points, plus un pour chaque denier suivant jusqu’au 7). Pas de scopa sur la dernière carte\u00a0; les restes vont à celui qui a pris en dernier.',
+        'cirulla.regola7': 'Variante adoptée\u00a0: une seule donne (la partie complète se joue en 51), annonces déclarées automatiquement et sans le brelan d’as, de deux ou de trois à 13 scopas.',
+        'cirulla.bussa': { one: '{nome} annonce\u00a0: {tipo} ({carte}), {n} scopa.', other: '{nome} annonce\u00a0: {tipo} ({carte}), {n} scopas.' },
+        'cirulla.iniziale': { one: '{somma} sur la table\u00a0: {nome}, le donneur, ramasse et fait {n} scopa.', other: '{somma} sur la table\u00a0: {nome}, le donneur, ramasse et fait {n} scopas.' }
+    },
+    ro: {
+        'cirulla.occhiello': 'Pachet italian / Cirulla',
+        'cirulla.titolo': 'Cincisprezece, joker și anunțuri.',
+        'cirulla.sottotitolo': 'Scopa din Genova: se ia și făcând cincisprezece, asul mătură masa și o mână norocoasă valorează imediat scope.',
+        'cirulla.tavolo': 'Masa de Cirulla',
+        'cirulla.regola1': 'Trei cărți fiecare la fiecare tură și patru pe masă la început. Dacă cele patru cărți de pe masă adună 15, cel care împarte (al doilea jucător) le ia și face o scopa; cu 30 face două scope. Cu doi ași pe masă, fără 15 sau 30, se împarte din nou.',
+        'cirulla.regola2': 'Luări: cartea egală, sau cărți care adună valoarea cărții jucate (cartea egală are prioritate), sau cărți care împreună cu cartea jucată fac 15. Dacă se poate lua, luarea e obligatorie.',
+        'cirulla.regola3': 'Asul ia tot: un as jucat când pe masă nu sunt ași ia toate cărțile și valorează o scopa. Cu un as pe masă ia acel as sau face 15. Pe masa goală rămâne acolo.',
+        'cirulla.regola4': 'Jokerul (matta) este 7 de cupe: valorează cât trebuie pentru un anunț în mână sau ca să ajungi la 15 sau 30 cu primele cărți de pe masă; în rest valorează 7.',
+        'cirulla.regola5': 'Anunțuri, declarate singure imediat ce se primesc cărțile (și arătate adversarului): trei cărți egale (decino) valorează 10 scope; cărți care adună mai puțin de 10 (bàrsega) valorează 3 scope.',
+        'cirulla.regola6': 'Puncte: scope, cărți (peste 20), monede (peste 5), settebello, primiera, grande (valetul, calul și regele de monede: 5 puncte) și piccola (asul, 2 și 3 de monede: 3 puncte, plus unul pentru fiecare monedă următoare până la 7). Fără scopa pe ultima carte; resturile merg la cine a luat ultimul.',
+        'cirulla.regola7': 'Varianta aleasă: o singură mână (partida completă se joacă până la 51), anunțuri declarate automat și fără tripla de ași, doiari sau treiari de 13 scope.',
+        'cirulla.bussa': { one: '{nome} anunță: {tipo} ({carte}), {n} scopa.', few: '{nome} anunță: {tipo} ({carte}), {n} scope.', other: '{nome} anunță: {tipo} ({carte}), {n} de scope.' },
+        'cirulla.iniziale': { one: 'Pe masă {somma}: {nome}, cel care împarte, strânge și face {n} scopa.', few: 'Pe masă {somma}: {nome}, cel care împarte, strânge și face {n} scope.', other: 'Pe masă {somma}: {nome}, cel care împarte, strânge și face {n} de scope.' }
+    },
+    de: {
+        'cirulla.occhiello': 'Italienisches Blatt / Cirulla',
+        'cirulla.titolo': 'Fünfzehn, Joker und Ansagen.',
+        'cirulla.sottotitolo': 'Die Scopa aus Genua: Man nimmt auch mit fünfzehn, das Ass räumt den Tisch ab und eine glückliche Hand bringt sofort Scopas.',
+        'cirulla.tavolo': 'Cirulla-Tisch',
+        'cirulla.regola1': 'Drei Karten pro Runde für jeden und zu Beginn vier auf dem Tisch. Ergeben die vier Tischkarten 15, nimmt sie der Geber (der zweite Spieler) und macht eine Scopa; bei 30 zwei Scopas. Liegen zwei Asse auf dem Tisch, ohne 15 oder 30, wird neu gegeben.',
+        'cirulla.regola2': 'Stiche: die gleiche Karte, oder Karten, deren Summe den Wert der gespielten Karte ergibt (die gleiche Karte hat Vorrang), oder Karten, die zusammen mit der gespielten Karte 15 ergeben. Wer nehmen kann, muss nehmen.',
+        'cirulla.regola3': 'Das Ass nimmt alles: Ein Ass, das gespielt wird, wenn kein Ass auf dem Tisch liegt, nimmt alle Karten und zählt als Scopa. Liegt ein Ass auf dem Tisch, nimmt es dieses Ass oder macht 15. Auf einem leeren Tisch bleibt es liegen.',
+        'cirulla.regola4': 'Der Joker (Matta) ist die Kelch-Sieben: Er zählt so viel, wie für eine Ansage auf der Hand oder für 15 oder 30 mit den ersten Tischkarten nötig ist; sonst zählt er 7.',
+        'cirulla.regola5': 'Ansagen, automatisch gemacht, sobald die Karten verteilt sind (und dem Gegner gezeigt): drei gleiche Karten (Decino) zählen 10 Scopas; Karten mit einer Summe unter 10 (Bàrsega) zählen 3 Scopas.',
+        'cirulla.regola6': 'Punkte: Scopas, Karten (mehr als 20), Münzen (mehr als 5), Settebello, Primiera, Grande (Bube, Reiter und König der Münzen: 5 Punkte) und Piccola (Ass, 2 und 3 der Münzen: 3 Punkte, plus einen für jede folgende Münzkarte bis zur 7). Keine Scopa mit der letzten Karte; der Rest geht an den, der zuletzt genommen hat.',
+        'cirulla.regola7': 'Gewählte Variante: eine einzige Runde (die ganze Partie geht bis 51), Ansagen automatisch und ohne den Drilling aus Assen, Zweien oder Dreien für 13 Scopas.',
+        'cirulla.bussa': { one: '{nome} sagt an: {tipo} ({carte}), {n} Scopa.', other: '{nome} sagt an: {tipo} ({carte}), {n} Scopas.' },
+        'cirulla.iniziale': { one: '{somma} auf dem Tisch: {nome}, der Geber, sammelt ein und macht {n} Scopa.', other: '{somma} auf dem Tisch: {nome}, der Geber, sammelt ein und macht {n} Scopas.' }
+    }
+});

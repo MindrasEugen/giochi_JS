@@ -14,28 +14,37 @@
     const numero = () => Number(select.value.split('-')[1]);
     const umani = () => due() ? [0, 1] : [0];
     const umano = g => umani().includes(g);
-    const nome = g => due() ? (g < 2 ? nomi[g] : `PC ${g - 1}`) : (g === 0 ? 'Tu' : `PC ${g}`);
-    const cuori = v => v > 0 ? '♥'.repeat(v) : 'eliminato';
+    // Testi nella lingua scelta (cucu/testi.js, Tappa 39); funzioni.js resta in italiano per i test
+    const t = (chiave, valori) => Lingua.t(`cucu.${chiave}`, valori);
+    const pc = n => Lingua.t('italiane.pc', { n });
+    const nome = g => due() ? (g < 2 ? nomi[g] : pc(g - 1)) : (g === 0 ? Lingua.t('giocatori.tu') : pc(g));
+    const cuori = v => v > 0 ? '♥'.repeat(v) : t('eliminato');
+    function etichettaMossa(s, m) {
+        if (m.prossima) return t('prossima');
+        if (m.tieni) return t('tengo');
+        if (m.mazzo) return t('cambioMazzo');
+        return t('cambioCon', { nome: nome(Cucu.successivo(s, s.turno)) });
+    }
     function scrivi(testo) { messaggi.textContent = testo; }
     function descrivi(u) {
         if (!u) return '';
-        const conTe = g => !due() && g === 0 ? 'te' : nome(g);
+        const conTe = g => !due() && g === 0 ? t('te') : nome(g);
         switch (u.tipo) {
-            case 'tiene': return `${nome(u.giocatore)} tiene la carta.`;
-            case 'cambio': return `${nome(u.giocatore)} scambia la carta con ${conTe(u.altro)}.`;
-            case 'cucu': return `${nome(u.giocatore)} vuole cambiare, ma ${nome(u.altro)} ha il re: cucù!`;
-            case 'mazzo': return `${nome(u.giocatore)} cambia con il mazzo.`;
-            case 'cucuMazzo': return `${nome(u.giocatore)} pesca un re dal mazzo: cucù, tiene la sua carta.`;
+            case 'tiene': return t('tiene', { nome: nome(u.giocatore) });
+            case 'cambio': return t('cambio', { nome: nome(u.giocatore), altro: conTe(u.altro) });
+            case 'cucu': return !due() && u.altro === 0 ? t('cucuTe', { nome: nome(u.giocatore) }) : t('cucu', { nome: nome(u.giocatore), altro: nome(u.altro) });
+            case 'mazzo': return t('mazzo', { nome: nome(u.giocatore) });
+            case 'cucuMazzo': return t('cucuMazzo', { nome: nome(u.giocatore) });
             default: return '';
         }
     }
     function disegna() {
         const fine = stato.fase === 'fine';
-        document.querySelector('#nomeP0').textContent = 'Mano';
+        document.querySelector('#nomeP0').textContent = t('mano');
         document.querySelector('#puntiP0').textContent = stato.mano;
-        document.querySelector('#nomeP1').textContent = 'Giocatori in gioco';
+        document.querySelector('#nomeP1').textContent = t('inGioco');
         document.querySelector('#puntiP1').textContent = Cucu.vivi(stato).length;
-        document.querySelector('#tipoPunti').textContent = `Mazziere: ${nome(stato.mazziere)}`;
+        document.querySelector('#tipoPunti').textContent = t('mazziere', { nome: nome(stato.mazziere) });
         posti.textContent = '';
         for (let g = 0; g < stato.numero; g++) {
             const posto = document.createElement('div');
@@ -44,9 +53,9 @@
             if (!fine && g === stato.turno && !stato.finita) posto.classList.add('posto--turno');
             if (fine && stato.persi.includes(g)) posto.classList.add('posto--perde');
             const titolo = document.createElement('p'); titolo.className = 'posto__nome';
-            titolo.textContent = `${nome(g)}${g === stato.mazziere ? ' · mazziere' : ''}`;
+            titolo.textContent = g === stato.mazziere ? t('postoMazziere', { nome: nome(g) }) : nome(g);
             const vite = document.createElement('p'); vite.className = 'posto__vite';
-            vite.textContent = cuori(stato.vite[g]); vite.setAttribute('aria-label', stato.vite[g] > 0 ? `${stato.vite[g]} vite` : 'eliminato');
+            vite.textContent = cuori(stato.vite[g]); vite.setAttribute('aria-label', stato.vite[g] > 0 ? Lingua.plurale(stato.vite[g], 'cucu.vite') : t('eliminato'));
             posto.append(titolo, vite);
             const carta = stato.carte[g];
             if (carta) posto.appendChild(Carte.crea(carta, { coperta: !(fine || (g === vista && umano(g) && !coperto)) }));
@@ -59,12 +68,12 @@
         // Colonne delle carte al centro sul telefono (come js/carte-italiane-pagina.js): fino a 5 su una riga, oltre su due
         const n = tavolo.children.length;
         tavolo.style.setProperty('--colonne', String(n <= 5 ? Math.max(n, 1) : Math.ceil(n / 2)));
-        document.querySelector('#tavoloVuoto').textContent = centro.length ? '' : `Carte nel mazzo: ${stato.mazzo.length}`;
+        document.querySelector('#tavoloVuoto').textContent = centro.length ? '' : t('carteMazzo', { n: stato.mazzo.length });
         opzioni.textContent = '';
         const attivo = !occupato && !coperto && !stato.finita && (fine ? true : umano(stato.turno));
         if (attivo) Cucu.mosseLegali(stato).forEach(m => {
             const bottone = document.createElement('button'); bottone.type = 'button'; bottone.className = 'pulsante pulsante--secondario scelta-presa';
-            bottone.textContent = Cucu.etichettaMossa(stato, m, nome);
+            bottone.textContent = etichettaMossa(stato, m);
             bottone.addEventListener('click', () => applica(m));
             opzioni.appendChild(bottone);
         });
@@ -72,8 +81,8 @@
         const risultati = document.querySelector('#risultati');
         risultati.hidden = !stato.finita; risultati.textContent = '';
         if (stato.finita) {
-            const h = document.createElement('h2'); h.textContent = 'Fine della partita';
-            const p = document.createElement('p'); p.textContent = `Vince ${nome(stato.vincitore)} dopo ${stato.mano} mani.`;
+            const h = document.createElement('h2'); h.textContent = t('fine');
+            const p = document.createElement('p'); p.textContent = Lingua.plurale(stato.mano, 'cucu.vinceDopo', { nome: nome(stato.vincitore) });
             risultati.append(h, p);
         }
     }
@@ -88,10 +97,11 @@
         timer = setTimeout(() => { timer = null; const dopo = () => { if (corrente === versione) azione(); }; typeof Tavola !== 'undefined' ? Tavola.quandoChiuso(dopo) : dopo(); }, attesa);
     }
     function testoFine() {
-        if (stato.finita) return `Vince ${nome(stato.vincitore)}!`;
-        if (!stato.persi.length) return 'Carte uguali per tutti: mano nulla, nessuno perde vite.';
+        if (stato.finita) return t('vince', { nome: nome(stato.vincitore) });
+        if (!stato.persi.length) return t('nulla');
         const bassa = Mazzo.nome(stato.carte[stato.persi[0]]);
-        return `Carta più bassa: ${bassa}. ${stato.persi.map(nome).join(', ')} ${stato.persi.length > 1 ? 'perdono' : 'perde'} una vita.`;
+        if (!due() && stato.persi.length === 1 && stato.persi[0] === 0) return t('perdiTu', { carta: bassa });
+        return t(stato.persi.length > 1 ? 'perdonoPiu' : 'perdeUno', { carta: bassa, nomi: stato.persi.map(nome).join(', ') });
     }
     async function prepara() {
         const corrente = versione;
@@ -113,9 +123,9 @@
             }
             vista = g; coperto = false; occupato = false; disegna();
             const mia = Mazzo.nome(stato.carte[g]);
-            scrivi(`${cronaca} ${due() ? `${nome(g)}, hai` : 'Hai'} ${mia}: tieni o cambi?`.trim());
+            scrivi(`${cronaca} ${due() ? t('haiDue', { nome: nome(g), carta: mia }) : t('hai', { carta: mia })}`.trim());
         } else {
-            disegna(); scrivi(`${cronaca} ${nome(g)} sta decidendo…`.trim());
+            disegna(); scrivi(`${cronaca} ${t('decide', { nome: nome(g) })}`.trim());
             pianifica(() => applica(Cucu.mossaPC(stato)));
         }
     }

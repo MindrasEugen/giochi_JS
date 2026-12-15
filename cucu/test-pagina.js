@@ -21,7 +21,7 @@ const scoperte = el => el.children.flatMap(p => p.children).filter(n => n.src !=
                 assert.equal(scoperte(a.$('#posti')).length, 1, `${modalita}: solo la propria carta è scoperta`);
                 bottoni[passi % 2].listeners.click();
             } else if (etichette.includes('Mano successiva')) {
-                assert.match(a.$('#messaggi').textContent, /perde|perdono|nulla/);
+                assert.match(a.$('#messaggi').textContent, /perde|perdono|Perdi|nulla/);
                 bottoni[0].listeners.click();
             } else if (a.timer.length) a.svuotaTimer(1);
             await attendi();

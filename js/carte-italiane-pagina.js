@@ -63,7 +63,7 @@ const CarteItalianePagina = (() => {
                 const zona = document.createElement('div'); zona.className = 'avversario-carte';
                 // Sul telefono si vede un solo dorso con nome e numero di carte; il bordo indica chi sta giocando
                 if (i === stato.turno && !stato.finita && !stato.presaCompleta) zona.classList.add('avversario-carte--turno');
-                const titolo = document.createElement('span'); titolo.textContent = `${nome(i)} · ${carte.length} carte`;
+                const titolo = document.createElement('span'); titolo.textContent = Lingua.plurale(carte.length, 'italiane.pagina.avversarioCarte', { nome: nome(i) });
                 zona.appendChild(titolo);
                 carte.forEach(c => zona.appendChild(Carte.crea(c, { coperta: true })));
                 avversari.appendChild(zona);

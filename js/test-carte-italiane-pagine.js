@@ -33,7 +33,7 @@ async function verifica(cartella) {
     });
     const esegui = codice => vm.runInContext(codice, contesto);
     function carica(f) { esegui(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')); }
-    for (const f of ['js/lingua.js', 'js/testi-comuni.js', 'js/testi-carte.js', 'js/mazzo.js', 'js/carte.js', 'js/prese-italiane.js', 'js/carte-italiane-pagina.js', `${cartella}/funzioni.js`]) carica(f);
+    for (const f of ['js/lingua.js', 'js/testi-comuni.js', 'js/testi-carte.js', 'js/mazzo.js', 'js/carte.js', 'js/prese-italiane.js', 'js/carte-italiane-pagina.js', `${cartella}/testi.js`, `${cartella}/funzioni.js`]) carica(f);
     esegui(`const originale = CarteItalianePagina.avvia;
         CarteItalianePagina.avvia = config => {
             globalThis.config = config; const crea = config.motore.crea;
@@ -91,7 +91,7 @@ async function verifica(cartella) {
             else passoTimer();
         }
         assert.equal(nodi.get('#risultati').hidden, false);
-        assert.match(nodi.get('#messaggi').textContent, /Vince|pareggio/);
+        assert.match(nodi.get('#messaggi').textContent, /Vince|Hai vinto|pareggio/);
         assert.equal(stato().catturate.flat().length, 40);
         assert.equal(immagini(nodi.get('#mano')).length, 0);
     }

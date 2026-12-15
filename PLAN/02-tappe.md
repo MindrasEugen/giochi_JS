@@ -52,7 +52,7 @@ Ultima modifica: 2026-12-15
 | 37 | [Lingue: parti comuni dei giochi](55-tappa-37-lingue-parti-comuni.md) | ☑ completata |
 | 37.1 | [Verifica minuziosa, incongruenze e APK](64-tappa-37-1-verifica-e-apk.md) | ☑ completata |
 | 38 | [Lingue: classici e logica](56-tappa-38-lingue-classici-logica.md) | ☑ completata |
-| 39 | [Lingue: mazzo italiano](57-tappa-39-lingue-mazzo-italiano.md) | ☐ da fare |
+| 39 | [Lingue: mazzo italiano](57-tappa-39-lingue-mazzo-italiano.md) | ☑ completata |
 | 40 | [Lingue: mazzo francese](58-tappa-40-lingue-mazzo-francese.md) | ☐ da fare |
 | 41 | [Lingue: solitari](59-tappa-41-lingue-solitari.md) | ☐ da fare |
 | 42 | [Lingue: arcade](60-tappa-42-lingue-arcade.md) | ☐ da fare |

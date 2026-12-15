@@ -6,6 +6,7 @@
 //   Lingua.t('chiave', { nome: 'Anna' })   -> testo nella lingua scelta, con {nome} sostituito
 //   Lingua.plurale(3, 'chiave')            -> forma giusta per il numero (vedi sotto)
 //   Lingua.numero(1005)                    -> numero scritto come si usa nella lingua scelta
+//   Chiave 'x.tu' accanto a 'x': si usa quando {nome} o {chi} è il «Tu» del giocatore (vedi variante)
 //
 // Nell'HTML:
 //   <h1 data-t="chiave">Testo italiano</h1>           -> textContent tradotto
@@ -85,7 +86,17 @@ const Lingua = (() => {
         return testo.replace(/\{(\w+)\}/g, (intero, nome) => (nome in valori ? String(valori[nome]) : intero));
     }
 
+    // Frasi con il giocatore come soggetto (Tappa 39): se {nome} o {chi} è «Tu» (chiave giocatori.tu) e c'è la
+    // variante <chiave>.tu, si usa quella, così si legge «Hai preso la presa» invece di «Tu prende la presa».
+    function variante(chiave, valori) {
+        const tu = `${chiave}.tu`;
+        if (!valori || !(tu in testi.it) || !('giocatori.tu' in testi.it)) return chiave;
+        const io = cerca('giocatori.tu');
+        return valori.nome === io || valori.chi === io ? tu : chiave;
+    }
+
     function t(chiave, valori) {
+        chiave = variante(chiave, valori);
         const testo = cerca(chiave);
         if (typeof testo !== 'string') {
             avvisa(`la chiave ${chiave} ha più forme: usa Lingua.plurale`);
@@ -103,7 +114,7 @@ const Lingua = (() => {
     //   ro:          { one: '{n} joc', few: '{n} jocuri', other: '{n} de jocuri' }
     // {n} diventa il numero già scritto nella lingua scelta.
     function plurale(n, chiave, valori = {}) {
-        const forme = cerca(chiave);
+        const forme = cerca(variante(chiave, valori));
         const completi = { ...valori, n: numero(n) };
         if (typeof forme === 'string') return sostituisci(forme, completi);
         const categoria = new Intl.PluralRules(attuale).select(n);

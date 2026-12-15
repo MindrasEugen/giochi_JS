@@ -14,42 +14,52 @@
     const due = () => select.value.startsWith('due');
     const numero = () => Number(select.value.split('-')[1]);
     const umano = g => (due() ? [0, 1] : [0]).includes(g);
-    const nome = g => due() ? (g < 2 ? nomi[g] : `PC ${g - 1}`) : (g === 0 ? 'Tu' : `PC ${g}`);
-    const fiches = n => `${n} ${n === 1 ? 'fiche' : 'fiches'}`;
+    // Testi nella lingua scelta (mercante/testi.js, Tappa 39); funzioni.js resta in italiano per i test
+    const t = (chiave, valori) => Lingua.t(`mercante.${chiave}`, valori);
+    const pc = n => Lingua.t('italiane.pc', { n });
+    const nome = g => due() ? (g < 2 ? nomi[g] : pc(g - 1)) : (g === 0 ? Lingua.t('giocatori.tu') : pc(g));
+    const fiches = n => Lingua.plurale(n, 'mercante.fiches');
+    function etichettaMossa(s, m) {
+        if (m.passa) return t('passo');
+        if (m.offri) return t('offro', { fiches: fiches(m.offri) });
+        if (m.estrai) return t('estraiUna');
+        return t(s.premiRivelati.length === s.premi.length - 1 ? 'primoPremio' : 'premioSuccessivo');
+    }
     function scrivi(testo) { messaggi.textContent = testo; }
     function descrivi(u) {
         if (!u) return '';
         switch (u.tipo) {
-            case 'offerta': return `${nome(u.giocatore)} offre ${fiches(u.prezzo)}.`;
-            case 'passa': return `${nome(u.giocatore)} passa.`;
-            case 'venduta': return `Lotto venduto a ${nome(u.giocatore)} per ${fiches(u.prezzo)}.`;
-            case 'invenduta': return 'Nessuna offerta: il lotto resta invenduto.';
-            case 'estratta': return `Estratta: ${Mazzo.nome(u.carta)}.${u.giocatore >= 0 ? ` ${nome(u.giocatore)} perde la sua carta.` : ''}`;
-            case 'premio': return `${u.posizione}° premio: ${Mazzo.nome(u.carta)}. ${u.giocatore >= 0 ? `Vince ${nome(u.giocatore)}: ${fiches(u.importo)}!` : `Nessuno ha questa carta: ${fiches(u.importo)} al banco.`}`;
+            case 'offerta': return t('offre', { nome: nome(u.giocatore), fiches: fiches(u.prezzo) });
+            case 'passa': return t('passa', { nome: nome(u.giocatore) });
+            case 'venduta': return t('venduto', { nome: nome(u.giocatore), fiches: fiches(u.prezzo) });
+            case 'invenduta': return t('invenduto');
+            case 'estratta': return t('estratta', { carta: Mazzo.nome(u.carta) }) + (u.giocatore >= 0 ? ` ${t('perde', { nome: nome(u.giocatore) })}` : '');
+            case 'premio': return `${t('premio', { posizione: u.posizione, carta: Mazzo.nome(u.carta) })} ${u.giocatore >= 0
+                ? t('vincePremio', { nome: nome(u.giocatore), fiches: fiches(u.importo) }) : t('nessunoPremio', { fiches: fiches(u.importo) })}`;
             default: return '';
         }
     }
     function disegna() {
         const s = stato;
-        document.querySelector('#nomeP0').textContent = 'Piatto';
+        document.querySelector('#nomeP0').textContent = t('piatto');
         document.querySelector('#puntiP0').textContent = s.piatto;
-        document.querySelector('#nomeP1').textContent = s.fase === 'asta' ? 'Lotto' : s.fase === 'estrazione' ? 'Carte da estrarre' : 'Premi scoperti';
+        document.querySelector('#nomeP1').textContent = t(s.fase === 'asta' ? 'lotto' : s.fase === 'estrazione' ? 'daEstrarre' : 'premiScoperti');
         document.querySelector('#puntiP1').textContent = s.fase === 'asta' ? `${s.lotto + 1}/${s.lotti.length}`
             : s.fase === 'estrazione' ? s.estrazione.length : `${s.premiRivelati.length}/${s.premi.length}`;
         document.querySelector('#tipoPunti').textContent = s.fase === 'asta'
-            ? (s.offerta ? `Offerta migliore: ${nome(s.offerta.giocatore)}, ${fiches(s.offerta.prezzo)}` : 'Nessuna offerta per questo lotto')
-            : `Premi: ${s.quote.map((q, i) => `${i + 1}° ${q}%`).join(' · ')}`;
+            ? (s.offerta ? t('migliore', { nome: nome(s.offerta.giocatore), fiches: fiches(s.offerta.prezzo) }) : t('nessunaOfferta'))
+            : t('premi', { elenco: s.quote.map((q, i) => t('quota', { posizione: i + 1, percento: q })).join(' · ') });
         // Al centro: il lotto in vendita, l'ultima carta estratta oppure le carte premio
         tavolo.textContent = '';
         let vuoto = '';
         if (s.fase === 'asta') Mercante.lottoInAsta(s).forEach(c => tavolo.appendChild(Carte.crea(c)));
         else if (s.fase === 'estrazione') {
-            if (s.ultimo?.tipo === 'estratta') tavolo.appendChild(Carte.crea(s.ultimo.carta)); else vuoto = 'Asta finita: si comincia a estrarre.';
+            if (s.ultimo?.tipo === 'estratta') tavolo.appendChild(Carte.crea(s.ultimo.carta)); else vuoto = t('astaFinita');
             s.premi.forEach(c => tavolo.appendChild(Carte.crea(c, { coperta: true })));
         } else s.premi.forEach((c, i) => {
             const figura = document.createElement('figure'), didascalia = document.createElement('figcaption');
             const scoperto = s.premiRivelati.some(p => p.posizione === i + 1);
-            didascalia.textContent = `${i + 1}° premio`;
+            didascalia.textContent = t('numeroPremio', { posizione: i + 1 });
             figura.append(Carte.crea(c, { coperta: !scoperto }), didascalia); tavolo.appendChild(figura);
         });
         // Colonne delle carte al centro sul telefono (come js/carte-italiane-pagina.js): fino a 5 su una riga, oltre su due
@@ -66,14 +76,14 @@
             const soldi = document.createElement('p'); soldi.className = 'posto__vite'; soldi.textContent = fiches(s.fiches[g]);
             const carte = document.createElement('div'); carte.className = 'posto__carte';
             s.possedute[g].forEach(c => carte.appendChild(Carte.crea(c)));
-            if (!s.possedute[g].length) { const nessuna = document.createElement('span'); nessuna.textContent = 'nessuna carta'; carte.appendChild(nessuna); }
+            if (!s.possedute[g].length) { const nessuna = document.createElement('span'); nessuna.textContent = t('nessunaCarta'); carte.appendChild(nessuna); }
             posto.append(titolo, soldi, carte); posti.appendChild(posto);
         }
         opzioni.textContent = '';
         const turnoUmano = s.fase === 'asta' ? umano(s.turno) : true;
         if (!s.finita && turnoUmano && !inAutomatico) Mercante.mosseLegali(s).forEach(m => {
             const bottone = document.createElement('button'); bottone.type = 'button'; bottone.className = 'pulsante pulsante--secondario scelta-presa';
-            bottone.textContent = (due() && s.fase === 'asta' ? `${nome(s.turno)}: ` : '') + Mercante.etichettaMossa(s, m);
+            bottone.textContent = (due() && s.fase === 'asta' ? `${nome(s.turno)}: ` : '') + etichettaMossa(s, m);
             bottone.addEventListener('click', () => applica(m));
             opzioni.appendChild(bottone);
         });
@@ -83,10 +93,10 @@
         risultati.hidden = !s.finita; risultati.textContent = '';
         if (s.finita) {
             const r = Mercante.risultato(s), h = document.createElement('h2'), elenco = document.createElement('ol');
-            h.textContent = 'Classifica finale';
-            r.ordine.forEach(g => { const li = document.createElement('li'); li.textContent = `${nome(g)}: ${fiches(s.fiches[g])}${s.vincite[g] ? ` (premi vinti: ${s.vincite[g]})` : ''}`; elenco.appendChild(li); });
+            h.textContent = t('classifica');
+            r.ordine.forEach(g => { const li = document.createElement('li'); li.textContent = t(s.vincite[g] ? 'rigaPremi' : 'riga', { nome: nome(g), fiches: fiches(s.fiches[g]), premi: s.vincite[g] }); elenco.appendChild(li); });
             risultati.append(h, elenco);
-            if (r.alBanco) { const p = document.createElement('p'); p.textContent = `Al banco: ${fiches(r.alBanco)}.`; risultati.appendChild(p); }
+            if (r.alBanco) { const p = document.createElement('p'); p.textContent = t('alBanco', { fiches: fiches(r.alBanco) }); risultati.appendChild(p); }
         }
     }
     function applica(mossa) {
@@ -105,17 +115,18 @@
         if (s.finita) {
             inAutomatico = false; disegna();
             const r = Mercante.risultato(s);
-            scrivi(`${cronaca} ${r.vincitori.length > 1 ? `Pareggio tra ${r.vincitori.map(nome).join(' e ')}` : `Vince ${nome(r.vincitori[0])}`} con ${fiches(s.fiches[r.vincitori[0]])}!`);
+            const premio = fiches(s.fiches[r.vincitori[0]]);
+            scrivi(`${cronaca} ${r.vincitori.length > 1 ? t('pareggio', { nomi: r.vincitori.map(nome).join(t('e')), fiches: premio }) : t('vince', { nome: nome(r.vincitori[0]), fiches: premio })}`);
             return;
         }
         if (s.fase === 'asta') {
             const lotto = Mercante.lottoInAsta(s).map(c => Mazzo.nome(c)).join(', ');
-            if (umano(s.turno)) scrivi(`${cronaca} In vendita: ${lotto}. ${due() ? `Tocca a ${nome(s.turno)}.` : 'Rilanci o passi?'}`.trim());
-            else { scrivi(`${cronaca} ${nome(s.turno)} sta pensando…`.trim()); pianifica(() => applica(Mercante.mossaPC(s))); }
+            if (umano(s.turno)) scrivi(`${cronaca} ${t('inVendita', { lotto })} ${due() ? t('tocca', { nome: nome(s.turno) }) : t('rilanci')}`.trim());
+            else { scrivi(`${cronaca} ${t('pensa', { nome: nome(s.turno) })}`.trim()); pianifica(() => applica(Mercante.mossaPC(s))); }
             return;
         }
         if (inAutomatico) { scrivi(cronaca); pianifica(() => applica(Mercante.mosseLegali(s)[0]), s.fase === 'premi' ? 1500 : 450); return; }
-        scrivi(`${cronaca} ${s.fase === 'estrazione' ? 'Estrai la prossima carta.' : 'Scopri i premi.'}`.trim());
+        scrivi(`${cronaca} ${t(s.fase === 'estrazione' ? 'estraiProssima' : 'scopriPremi')}`.trim());
     }
     function nuovaPartita() {
         clearTimeout(timer); timer = null; versione++; inAutomatico = false;

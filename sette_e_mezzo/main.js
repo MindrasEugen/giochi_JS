@@ -28,6 +28,10 @@ let nomi = Giocatori.leggiNomi();
 let chiBanco = 1;          // indice del giocatore che fa il banco in questa mano
 let maniVinte = [0, 0];
 
+// Testi e numeri nella lingua scelta (sette_e_mezzo/testi.js, Tappa 39): 7,5 in italiano, 7.5 in inglese
+const t = (chiave, valori) => Lingua.t(`sette_e_mezzo.${chiave}`, valori);
+const num = n => Lingua.numero(n);
+
 function chiGioca() {
     return 1 - chiBanco;
 }
@@ -62,18 +66,18 @@ function pescaCarta(riquadro) {
 
 function giocatorePesca() {
     puntiGiocatore += pescaCarta(carteGiocatore);
-    punteggioG.textContent = puntiGiocatore.toLocaleString('it-IT');
+    punteggioG.textContent = num(puntiGiocatore);
     if (puntiGiocatore > 7.5) {
-        fineMano('banco', dueGiocatori ? `${nomi[chiGioca()]} ha sballato! Vince il banco (${nomi[chiBanco]}).` : 'Hai sballato! Vince il banco.');
+        fineMano('banco', dueGiocatori ? t('sballatoDue', { giocatore: nomi[chiGioca()], banco: nomi[chiBanco] }) : t('sballato'));
     }
 }
 
 // A 2 giocatori il banco pesca quando vuole: si ferma con "Stai" o se sballa
 function bancoPescaUmano() {
     puntiBanco += pescaCarta(carteBanco);
-    punteggioB.textContent = puntiBanco.toLocaleString('it-IT');
+    punteggioB.textContent = num(puntiBanco);
     if (puntiBanco > 7.5) {
-        fineMano('giocatore', `Il banco (${nomi[chiBanco]}) ha sballato! Vince ${nomi[chiGioca()]}.`);
+        fineMano('giocatore', t('bancoSballaDue', { banco: nomi[chiBanco], giocatore: nomi[chiGioca()] }));
     }
 }
 
@@ -87,12 +91,12 @@ function bancoPescaComputer() {
     }
     if (puntiBanco < puntiGiocatore) {
         puntiBanco += pescaCarta(carteBanco);
-        punteggioB.textContent = puntiBanco.toLocaleString('it-IT');
+        punteggioB.textContent = num(puntiBanco);
         timerBanco = setTimeout(bancoPescaComputer, 1000);
     } else if (puntiBanco > 7.5) {
-        fineMano('giocatore', 'Il banco ha sballato, vince il giocatore!');
+        fineMano('giocatore', t('bancoSballa'));
     } else {
-        fineMano('banco', 'Vince il banco!');
+        fineMano('banco', t('vinceBanco'));
     }
 }
 
@@ -104,20 +108,20 @@ function staiClic() {
         turnoBanco = true;
         impostaTurno('banco');
         if (dueGiocatori) {
-            turnoDue.textContent = `Tocca al banco: ${nomi[chiBanco]}`;
-            mostraMessaggio(`${nomi[chiGioca()]} sta con ${puntiGiocatore.toLocaleString('it-IT')}. Ora pesca il banco.`, '');
+            turnoDue.textContent = t('toccaBanco', { banco: nomi[chiBanco] });
+            mostraMessaggio(t('staCon', { giocatore: nomi[chiGioca()], punti: num(puntiGiocatore) }), '');
         } else {
             stai.disabled = true;
             pesca.disabled = true;
-            mostraMessaggio('Il banco sta giocando...', 'attesa');
+            mostraMessaggio(t('bancoGioca'), 'attesa');
             timerBanco = setTimeout(bancoPescaComputer, 1000);
         }
         return;
     }
     if (puntiGiocatore > puntiBanco) {
-        fineMano('giocatore', `Vince ${nomi[chiGioca()]}: ${puntiGiocatore.toLocaleString('it-IT')} contro ${puntiBanco.toLocaleString('it-IT')}.`);
+        fineMano('giocatore', t('vinceGiocatore', { giocatore: nomi[chiGioca()], punti: num(puntiGiocatore), altri: num(puntiBanco) }));
     } else {
-        fineMano('banco', `Vince il banco (${nomi[chiBanco]}): ${puntiBanco.toLocaleString('it-IT')} contro ${puntiGiocatore.toLocaleString('it-IT')}.`);
+        fineMano('banco', t('vinceBancoDue', { banco: nomi[chiBanco], punti: num(puntiBanco), altri: num(puntiGiocatore) }));
     }
 }
 
@@ -140,8 +144,8 @@ function fineMano(vincitore, testo) {
     if (dueGiocatori) {
         maniVinte[vinceGiocatore ? chiGioca() : chiBanco]++;
         aggiornaPunteggi();
-        turnoDue.textContent = `Nella prossima mano fa il banco ${nomi[1 - chiBanco]}`;
-        nuovaPartita.textContent = 'Prossima mano';
+        turnoDue.textContent = t('prossimoBanco', { nome: nomi[1 - chiBanco] });
+        nuovaPartita.textContent = t('prossimaMano');
     }
 }
 
@@ -153,8 +157,8 @@ function aggiornaPunteggi() {
 }
 
 function aggiornaTitoli() {
-    titoloGiocatore.textContent = dueGiocatori ? nomi[chiGioca()] : 'Giocatore';
-    titoloBanco.textContent = dueGiocatori ? `Banco: ${nomi[chiBanco]}` : 'Banco';
+    titoloGiocatore.textContent = dueGiocatori ? nomi[chiGioca()] : t('giocatore');
+    titoloBanco.textContent = dueGiocatori ? t('bancoDi', { nome: nomi[chiBanco] }) : t('banco');
 }
 
 function iniziaMano() {
@@ -176,7 +180,7 @@ function iniziaMano() {
     pesca.disabled = false;
     aggiornaTitoli();
     if (dueGiocatori) {
-        turnoDue.textContent = `Tocca a ${nomi[chiGioca()]} (il banco è ${nomi[chiBanco]})`;
+        turnoDue.textContent = t('toccaA', { giocatore: nomi[chiGioca()], banco: nomi[chiBanco] });
     }
     giocatorePesca();
 }
@@ -195,7 +199,7 @@ Giocatori.collegaBarra({
         chiBanco = 1;
         manoFinita = false;
         maniVinte = [0, 0];
-        nuovaPartita.textContent = due ? 'Prossima mano' : 'Nuova Partita';
+        nuovaPartita.textContent = t(due ? 'prossimaMano' : 'nuovaPartita');
         aggiornaPunteggi();
         iniziaMano();
     },
