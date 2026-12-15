@@ -53,7 +53,7 @@ const GIOCHI = [
     { cartella: 'meteore', categoria: 'arcade', emoji: '☄️', dueGiocatori: false },
     { cartella: 'sasso_carta_forbici', categoria: 'classici', emoji: '✊', dueGiocatori: true },
     { cartella: 'indovina_il_numero', categoria: 'classici', emoji: '🔢', dueGiocatori: true },
-    { cartella: 'sette_e_mezzo', categoria: 'italiano', emoji: '🃏', dueGiocatori: true },
+    { cartella: 'sette_e_mezzo', categoria: 'italiano', emoji: '🃏', dueGiocatori: true, giocatori: 'banco' },
     { cartella: 'forza_4', categoria: 'logica', emoji: '🔴', dueGiocatori: true },
     { cartella: 'memory', categoria: 'logica', emoji: '🧠', dueGiocatori: true },
     { cartella: 'campo_minato', categoria: 'logica', emoji: '💣', dueGiocatori: false },

@@ -97,3 +97,4 @@ Ultima modifica: 2026-11-03
 - 2026-12-15 - Tappa 36: `js/lingua.js`, testi comuni e della home in 5 lingue, controllo delle chiavi in `pnpm check`, selettore nella home (CSS di Codex in due giri), ADR 0017.
 - 2026-12-15 - Avviata la Tappa 37; aggiunta la Tappa 37.1 (verifica minuziosa, incongruenze come i «tre livelli» di Mattoncini, APK) su richiesta dell'utente.
 - 2026-12-15 - Tappa 37: parti comuni dei giochi in 5 lingue (`js/testi-carte.js`, 330 chiavi), selettore e link tradotto in tutte le 52 pagine, CSS di Codex in un giro; prova in Chrome di 52 pagine × 5 lingue × 2 larghezze senza segnalazioni.
+- 2026-12-15 - Tappa 37.1: 52 descrizioni della home confrontate con il codice, 4 corrette in 5 lingue (Mattoncini, Memory, Cambio colore, Sette e mezzo); traduzioni controllate; 520 caricamenti in Chrome senza segnalazioni; audit; APK di debug pronto.
