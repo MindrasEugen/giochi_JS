@@ -86,7 +86,7 @@ function bancoPescaComputer() {
     // Con il pannello della tavola aperto (js/tavola.js) il banco aspetta; una nuova mano nel frattempo annulla l'attesa
     if (typeof Tavola !== 'undefined' && Tavola.aperto()) {
         const segno = timerBanco = {};
-        Tavola.quandoChiuso(() => { if (timerBanco === segno) bancoPescaComputer(); });
+        Tavola.dopoPannello(bancoPescaComputer, () => timerBanco === segno);
         return;
     }
     if (puntiBanco < puntiGiocatore) {

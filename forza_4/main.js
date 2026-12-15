@@ -23,9 +23,8 @@ let timerPC;
 // Mentre il pannello del telefono (js/tavola.js) è aperto il computer aspetta; una nuova partita annulla l'attesa
 let partita = 0;
 function dopoPannello(fn) {
-    const questa = partita;
-    const esegui = () => { if (questa === partita) fn(); };
-    if (typeof Tavola !== 'undefined') Tavola.quandoChiuso(esegui); else esegui();
+    const questa = partita, valida = () => questa === partita;
+    if (typeof Tavola !== 'undefined') Tavola.dopoPannello(fn, valida); else if (valida()) fn();
 }
 let punti = { R: 0, G: 0 };
 let dueGiocatori = false;

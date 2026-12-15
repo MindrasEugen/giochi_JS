@@ -127,6 +127,24 @@ const Tavola = (() => {
         document.addEventListener('tavola:chiusa', () => quandoChiuso(fn), { once: true });
     }
 
+    // Come quandoChiuso, ma fn parte solo se valida() è ancora vera alla chiusura del pannello (Tappa 46): per
+    // esempio «è ancora la stessa partita». Così una mossa del computer rimasta in attesa non finisce in una partita
+    // nuova iniziata dal pannello. Tutti i giochi con il computer usano questa, con il proprio controllo.
+    function dopoPannello(fn, valida = () => true) {
+        quandoChiuso(() => { if (valida()) fn(); });
+    }
+
+    // Cronometro dei giochi di logica (Tappa 46): con il pannello aperto si ferma, alla chiusura riparte.
+    // attivo(): il cronometro sta andando; ferma() e riprendi(): le funzioni del gioco.
+    // Restituisce una funzione da chiamare a ogni nuova partita: il cronometro non riparte più da solo alla chiusura
+    // del pannello, ma solo alla prima mossa della partita nuova.
+    function pausaCronometro({ attivo, ferma, riprendi }) {
+        let fermato = false;
+        document.addEventListener('tavola:aperta', () => { if (attivo()) { ferma(); fermato = true; } });
+        document.addEventListener('tavola:chiusa', () => { if (fermato) { fermato = false; riprendi(); } });
+        return () => { fermato = false; };
+    }
+
     // Una casella nel pannello, ricordata nel browser. suCambio viene chiamata subito con il valore attuale.
     function opzione({ chiave, etichetta, predefinito = false, suCambio }) {
         let valore = leggi(chiave, predefinito);
@@ -188,7 +206,7 @@ const Tavola = (() => {
         });
     }
 
-    return { avvia, apri, chiudi, opzione, quandoChiuso, telefono, aperto: () => aperto };
+    return { avvia, apri, chiudi, opzione, quandoChiuso, dopoPannello, pausaCronometro, telefono, aperto: () => aperto };
 })();
 
 // Si avvia da sola: gli script dei giochi vengono dopo e trovano già il pannello pronto per le opzioni

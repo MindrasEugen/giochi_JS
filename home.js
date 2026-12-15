@@ -79,7 +79,7 @@ function etichettaGiocatori(gioco) {
 
 // Toglie gli accenti e mette in minuscolo, così "piu" trova anche "più"
 function normalizza(testo) {
-    return testo.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return testo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 function creaScheda(gioco) {

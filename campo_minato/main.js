@@ -61,9 +61,10 @@ function fermaTempo() {
 }
 
 // Con il pannello del telefono aperto (js/tavola.js) il tempo si ferma e riparte alla chiusura
-let tempoInPausa = false;
-document.addEventListener('tavola:aperta', () => { if (timer !== null) { fermaTempo(); tempoInPausa = true; } });
-document.addEventListener('tavola:chiusa', () => { if (tempoInPausa) { tempoInPausa = false; avviaTempo(); } });
+// annullaPausaTempo() si chiama a ogni nuova partita
+const annullaPausaTempo = typeof Tavola !== 'undefined'
+    ? Tavola.pausaCronometro({ attivo: () => timer !== null, ferma: fermaTempo, riprendi: avviaTempo })
+    : () => {};
 
 function aggiornaTabellone() {
     document.querySelector('#mineRimaste').textContent = stato.mine - bandiereMesse(stato);
@@ -179,7 +180,7 @@ function fineVittoria() {
 
 function iniziaPartita() {
     fermaTempo();
-    tempoInPausa = false;
+    annullaPausaTempo();
     secondi = 0;
     const livello = LIVELLI[selectLivello.value];
     stato = crea(livello.righe, livello.colonne, livello.mine);

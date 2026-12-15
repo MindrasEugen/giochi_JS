@@ -106,8 +106,9 @@
     }
     function pianifica(azione, attesa = 700) {
         const corrente = versione;
-        // Con il pannello della tavola aperto (js/tavola.js) i PC aspettano
-        timer = setTimeout(() => { timer = null; const dopo = () => { if (corrente === versione) azione(); }; typeof Tavola !== 'undefined' ? Tavola.quandoChiuso(dopo) : dopo(); }, attesa);
+        // Con il pannello della tavola aperto (js/tavola.js) i PC aspettano; una nuova partita annulla l'attesa
+        const valida = () => corrente === versione;
+        timer = setTimeout(() => { timer = null; typeof Tavola !== 'undefined' ? Tavola.dopoPannello(azione, valida) : valida() && azione(); }, attesa);
     }
     function prepara() {
         const s = stato;

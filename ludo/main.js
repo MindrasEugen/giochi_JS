@@ -18,9 +18,8 @@ let timer;
 // Mentre il pannello del telefono (js/tavola.js) è aperto il computer aspetta; una nuova partita annulla l'attesa
 let partita = 0;
 function dopoPannello(fn) {
-    const questa = partita;
-    const esegui = () => { if (questa === partita) fn(); };
-    if (typeof Tavola !== 'undefined') Tavola.quandoChiuso(esegui); else esegui();
+    const questa = partita, valida = () => questa === partita;
+    if (typeof Tavola !== 'undefined') Tavola.dopoPannello(fn, valida); else if (valida()) fn();
 }
 
 // Tabellone 15 × 15: ogni cella sa che cosa rappresenta

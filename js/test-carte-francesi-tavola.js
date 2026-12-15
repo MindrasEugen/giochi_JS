@@ -8,6 +8,7 @@ const TAVOLA_FINTA = `
     const Tavola = {
         telefono: () => telefonoFinto, aperto: () => pannelloAperto,
         quandoChiuso: f => { if (pannelloAperto) inAttesa.push(f); else f(); },
+        dopoPannello: (f, valida = () => true) => { const g = () => { if (valida()) f(); }; if (pannelloAperto) inAttesa.push(g); else g(); },
         opzione: o => { opzioni[o.chiave] = o; o.suCambio(false); return () => false; }
     };
     const chiudiPannello = () => { pannelloAperto = false; inAttesa.splice(0).forEach(f => f()); };`;

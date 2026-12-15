@@ -41,7 +41,8 @@ const CarteItalianePagina = (() => {
         const aiuti = { nome, etichetta, due };
         function scrivi(testo) { messaggi.textContent = testo; }
         // Con il pannello della tavola aperto (js/tavola.js) i PC aspettano
-        const dopoPannello = fn => (typeof Tavola !== 'undefined' ? Tavola.quandoChiuso(fn) : fn());
+        // Mentre il pannello del telefono è aperto i PC aspettano; valida() annulla l'attesa se la partita è cambiata
+        const dopoPannello = (fn, valida) => (typeof Tavola !== 'undefined' ? Tavola.dopoPannello(fn, valida) : valida() && fn());
         // Colonne per mano e tavolo sul telefono: fino a 5 carte su una riga, oltre su due righe
         const colonne = n => String(n <= 5 ? Math.max(n, 1) : Math.ceil(n / 2));
         function etichettaMossa(m) { return (config.etichettaMossa || motore.etichettaMossa)(stato, m); }
@@ -174,7 +175,7 @@ const CarteItalianePagina = (() => {
         }
         function pianifica(azione, attesa = 650) {
             const corrente = versione;
-            timer = setTimeout(() => { timer = null; dopoPannello(() => { if (corrente === versione) azione(); }); }, attesa);
+            timer = setTimeout(() => { timer = null; dopoPannello(azione, () => corrente === versione); }, attesa);
         }
         async function preparaTurno() {
             const corrente = versione;

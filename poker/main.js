@@ -80,10 +80,11 @@
         prepara();
     }
     // Mentre il pannello (js/tavola.js) è aperto il PC aspetta
-    const dopoPannello = fn => (typeof Tavola !== 'undefined' ? Tavola.quandoChiuso(fn) : fn());
+    // Mentre il pannello del telefono è aperto i PC aspettano; valida() annulla l'attesa se la partita è cambiata
+    const dopoPannello = (fn, valida) => (typeof Tavola !== 'undefined' ? Tavola.dopoPannello(fn, valida) : valida() && fn());
     function pianifica(azione, attesa = 900) {
         const corrente = versione;
-        timer = setTimeout(() => { timer = null; dopoPannello(() => { if (corrente === versione) azione(); }); }, attesa);
+        timer = setTimeout(() => { timer = null; dopoPannello(azione, () => corrente === versione); }, attesa);
     }
     async function prepara() {
         const corrente = versione, s = stato;

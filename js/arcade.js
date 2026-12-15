@@ -39,6 +39,9 @@ const Arcade = (() => {
         let accumulato = 0;
         let inPausa = false;
         let fermo = false;
+        // In pausa il campo non cambia: si disegna una volta sola (dopo pausa() o ridisegna()) e non 60 volte
+        // al secondo, così sul telefono la pausa e la schermata di fine partita non consumano batteria (Tappa 46)
+        let daDisegnare = true;
 
         function fotogramma(adesso) {
             if (fermo) {
@@ -56,7 +59,10 @@ const Arcade = (() => {
                 accumulato = resto;
             }
             ultimo = adesso;
-            disegna();
+            if (!inPausa || daDisegnare) {
+                daDisegnare = false;
+                disegna();
+            }
             requestAnimationFrame(fotogramma);
         }
         requestAnimationFrame(fotogramma);
@@ -70,9 +76,12 @@ const Arcade = (() => {
         document.addEventListener('visibilitychange', suCambioScheda);
 
         return {
-            pausa() { inPausa = true; },
+            // pausa() fa anche ridisegnare una volta: chi la chiama prima di cambiare il campo (nuova partita) lo vede subito
+            pausa() { inPausa = true; daDisegnare = true; },
             riprendi() { inPausa = false; ultimo = null; accumulato = 0; },
-            alterna() { inPausa = !inPausa; return inPausa; },
+            alterna() { inPausa = !inPausa; daDisegnare = true; return inPausa; },
+            // Da chiamare se il campo cambia mentre il gioco è in pausa
+            ridisegna() { daDisegnare = true; },
             inPausa() { return inPausa; },
             ferma() {
                 fermo = true;

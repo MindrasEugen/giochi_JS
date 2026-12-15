@@ -27,7 +27,8 @@ async function verifica(cartella) {
     const contesto = vm.createContext({ document,
         setTimeout: f => { timer.set(++idTimer, f); return idTimer; }, clearTimeout: id => timer.delete(id),
         // Pannello della tavola finto (js/tavola.js): aperto, le azioni aspettano la chiusura
-        Tavola: { aperto: () => pannelloAperto, quandoChiuso: f => { if (pannelloAperto) inAttesa.push(f); else f(); } },
+        Tavola: { aperto: () => pannelloAperto, quandoChiuso: f => { if (pannelloAperto) inAttesa.push(f); else f(); },
+        dopoPannello: (f, valida = () => true) => { const g = () => { if (valida()) f(); }; if (pannelloAperto) inAttesa.push(g); else g(); } },
         Giocatori: { leggiNomi: () => ['Uno', 'Due'], collegaBarra: b => { barra = b; },
             passaDispositivo: nome => new Promise(resolve => passaggi.push({ nome, resolve })) }
     });

@@ -32,7 +32,8 @@
     // Sul telefono le carte scoperte diventano semplificate (valore e seme grandi): un'opzione del pannello riporta le immagini
     let immagini = false;
     const semplici = () => !immagini && typeof Tavola !== 'undefined' && Tavola.telefono();
-    const dopoPannello = fn => (typeof Tavola !== 'undefined' ? Tavola.quandoChiuso(fn) : fn());
+    // Mentre il pannello del telefono è aperto i PC aspettano; valida() annulla l'attesa se la partita è cambiata
+    const dopoPannello = (fn, valida) => (typeof Tavola !== 'undefined' ? Tavola.dopoPannello(fn, valida) : valida() && fn());
     function carta(c, opzioniCarta = {}) {
         if (!c.jolly && !opzioniCarta.coperta && semplici()) return Carte.semplice(c);
         if (!c.jolly || opzioniCarta.coperta) return Carte.crea(c, opzioniCarta);
@@ -156,7 +157,7 @@
     }
     function pianifica(azione, attesa = 900) {
         const corrente = versione;
-        timer = setTimeout(() => { timer = null; dopoPannello(() => { if (corrente === versione) azione(); }); }, attesa);
+        timer = setTimeout(() => { timer = null; dopoPannello(azione, () => corrente === versione); }, attesa);
     }
     async function prepara() {
         const corrente = versione, s = stato;

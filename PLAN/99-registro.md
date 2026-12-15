@@ -1,6 +1,6 @@
 # Registro
 
-Ultima modifica: 2026-11-03
+Ultima modifica: 2026-12-15
 
 - 2026-11-03 — Audit iniziale del progetto, creati `PLAN/` (6 tappe), `ADR/` (0001–0005) e `audit/`. In attesa del via dell'utente.
 - 2026-11-03 — Piano approvato dall'utente. Tappa 1 completata: `git init` sul ramo `main`, `.gitignore`, primo commit.
@@ -106,3 +106,5 @@ Ultima modifica: 2026-11-03
 - 2026-12-15 - Tappa 43: 6 giochi da tavolo tradotti (notazione degli scacchi nelle lettere di ogni lingua); corretto il test del Mercante che falliva a volte quando vinceva «Tu».
 - 2026-12-15 - Tappa 44: Cinque lettere e Impiccato con una lista di parole per lingua (scritte da Claude), caricata solo per la lingua scelta (ADR 0019); accenti ignorati nel confronto e mostrati a fine partita; tastiera AZERTY/QWERTZ.
 - 2026-12-15 - Tappa 45: controllo finale delle lingue (265 caricamenti senza problemi), audit finale, virgolette tedesche e «fondation» francese corrette, nuovo APK di debug. Tutte le tappe del piano completate.
+- 2026-12-15 - Code review dell'intero progetto (audit/2026-12-15-progetto-completo-audit.md): nessun errore grave, 1 punto medio (build-www copia anche i file nascosti o non in git) e 4 bassi, nessuna correzione fatta.
+- 2026-12-15 - Tappa 46: corretti i punti della code review (APK solo con i file conosciuti da git, ADR 0020; arcade senza disegni in pausa; Tavola.dopoPannello e Tavola.pausaCronometro al posto delle copie; ricerca della home leggibile); campo password della parola segreta lasciato per scelta; nuovo APK.

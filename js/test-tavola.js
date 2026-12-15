@@ -137,6 +137,35 @@ q.barra.querySelectorAll('button')[1].emetti('click'); q.pannello.emetti('keydow
 assert.deepEqual(fatti, ['subito', 'dopo'], 'una sola volta');
 console.log('OK azioni rimandate alla chiusura del pannello');
 
+// dopoPannello (Tappa 46): alla chiusura l'azione parte solo se valida() è ancora vera
+let partitaProva = 1;
+const mosse = [];
+const valida = (questa => () => questa === partitaProva)(partitaProva);
+q.Tavola.dopoPannello(() => mosse.push('subito'), valida);
+q.barra.querySelectorAll('button')[1].emetti('click');
+q.Tavola.dopoPannello(() => mosse.push('vecchia partita'), valida);
+q.Tavola.dopoPannello(() => mosse.push('senza controllo'));
+partitaProva = 2; // nuova partita iniziata dal pannello
+q.pannello.emetti('keydown', { key: 'Escape' });
+assert.deepEqual(mosse, ['subito', 'senza controllo'], 'la mossa della partita vecchia non parte');
+console.log('OK mossa in attesa annullata da una nuova partita');
+
+// pausaCronometro (Tappa 46): fermo con il pannello aperto, riparte alla chiusura, ma non dopo una nuova partita
+let cronometro = true;
+const tempi = [];
+const annulla = q.Tavola.pausaCronometro({ attivo: () => cronometro, ferma: () => { cronometro = false; tempi.push('ferma'); },
+    riprendi: () => { cronometro = true; tempi.push('riprendi'); } });
+q.barra.querySelectorAll('button')[1].emetti('click');
+q.pannello.emetti('keydown', { key: 'Escape' });
+assert.deepEqual(tempi, ['ferma', 'riprendi']);
+q.barra.querySelectorAll('button')[1].emetti('click');
+annulla(); // nuova partita con il pannello aperto: il tempo ripartirà alla prima mossa
+q.pannello.emetti('keydown', { key: 'Escape' });
+assert.deepEqual(tempi, ['ferma', 'riprendi', 'ferma'], 'dopo una nuova partita il cronometro non riparte da solo');
+q.barra.querySelectorAll('button')[1].emetti('click'); q.pannello.emetti('keydown', { key: 'Escape' });
+assert.deepEqual(tempi, ['ferma', 'riprendi', 'ferma'], 'cronometro fermo: il pannello non lo tocca');
+console.log('OK cronometro in pausa con il pannello');
+
 // Il telefono ruotato o la finestra allargata: tutto torna al suo posto e il pannello si chiude
 q.barra.querySelectorAll('button')[0].emetti('click');
 assert.equal(q.Tavola.telefono(), true);

@@ -22,3 +22,24 @@ prossimo(10040); assert.equal(aggiornamenti, 2);
 const prima = disegni; vm.runInContext('ciclo.ferma()', contesto); prossimo(10060);
 assert.equal(disegni, prima); assert.equal(eventi.has('visibilitychange'), false);
 console.log('OK Arcade: pausa durante aggiornamento, ripresa senza recupero, scheda nascosta e arresto');
+
+// Tappa 46: in pausa si disegna una volta sola (dopo pausa() o ridisegna()), in gioco a ogni fotogramma
+{
+    let disegniPausa = 0, prossimo2;
+    const c = vm.createContext({
+        document: { hidden: false, addEventListener: () => {}, removeEventListener: () => {} },
+        requestAnimationFrame: f => { prossimo2 = f; }
+    });
+    vm.runInContext(fs.readFileSync(require.resolve('./arcade'), 'utf8'), c);
+    c.aggiorna = () => {}; c.disegna = () => { disegniPausa++; };
+    vm.runInContext('const ciclo = Arcade.avvia({ aggiorna, disegna }); ciclo.pausa();', c);
+    for (let t = 0; t <= 1000; t += 16) prossimo2(t);
+    assert.equal(disegniPausa, 1, 'in pausa: un solo disegno');
+    vm.runInContext('ciclo.ridisegna()', c); prossimo2(1016); prossimo2(1032);
+    assert.equal(disegniPausa, 2, 'ridisegna(): un disegno in più');
+    vm.runInContext('ciclo.riprendi()', c); prossimo2(1048); prossimo2(1064); prossimo2(1080);
+    assert.equal(disegniPausa, 5, 'in gioco: un disegno per fotogramma');
+    vm.runInContext('ciclo.pausa()', c); prossimo2(1096); prossimo2(1112);
+    assert.equal(disegniPausa, 6, 'la pausa mostra subito l\'ultimo stato, poi basta');
+    console.log('OK Arcade: in pausa il campo si disegna una volta sola');
+}

@@ -189,9 +189,10 @@ function fermaTempo() {
 }
 
 // Con il pannello del telefono aperto (js/tavola.js) il tempo si ferma e riparte alla chiusura
-let tempoInPausa = false;
-document.addEventListener('tavola:aperta', () => { if (timer !== null) { fermaTempo(); tempoInPausa = true; } });
-document.addEventListener('tavola:chiusa', () => { if (tempoInPausa) { tempoInPausa = false; avviaTempo(); } });
+// annullaPausaTempo() si chiama a ogni nuova partita
+const annullaPausaTempo = typeof Tavola !== 'undefined'
+    ? Tavola.pausaCronometro({ attivo: () => timer !== null, ferma: fermaTempo, riprendi: avviaTempo })
+    : () => {};
 
 function fine() {
     finita = true;
@@ -213,7 +214,7 @@ function iniziaPartita() {
     storia = [];
     sbagliateMostrate = new Set();
     selezionata = null;
-    tempoInPausa = false;
+    annullaPausaTempo();
     secondi = 0;
     finita = false;
     messaggi.textContent = '';
