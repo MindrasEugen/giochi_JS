@@ -16,7 +16,7 @@ Lingua.aggiungi({
         'blocchi.posa': 'Posa',
         'blocchi.regola1': 'Riempi una riga senza lasciare spazi: la riga sparisce. Ogni 10 righe aumenta il livello.',
         'blocchi.regola2': 'Sul campo: scorri a destra o a sinistra per spostare il pezzo di una colonna alla volta, tocca per ruotarlo, scorri in giù per farlo cadere. Un tocco sul campo avvia o riprende la partita. Con la tastiera: frecce sinistra/destra per spostare, su per ruotare, giù per accelerare e Spazio per posare subito. Da soli funzionano anche WASD e F.',
-        'blocchi.regola3': 'L\'ombra mostra dove cadrà il pezzo; in basso vedi il prossimo. Un sacco contiene tutte e sette le forme prima di ricominciare.',
+        'blocchi.regola3': 'L’ombra mostra dove cadrà il pezzo; in basso vedi il prossimo. Un sacco contiene tutte e sette le forme prima di ricominciare.',
         'blocchi.regola4': 'In due, campo sinistro con WASD e F, destro con frecce e Spazio; sul telefono ognuno usa i gesti nella metà dello schermo del suo campo. La sequenza dei pezzi è identica: vince chi non riempie il proprio campo.',
         'blocchi.istruzioni': 'Frecce per muovere e ruotare, Spazio per posare. In due: WASD e F a sinistra, frecce e Spazio a destra.',
         'blocchi.istruzioniGesti': 'Scorri a destra e a sinistra per spostare il pezzo, tocca per ruotarlo, scorri in giù per farlo cadere. In due: ognuno nel suo campo.',

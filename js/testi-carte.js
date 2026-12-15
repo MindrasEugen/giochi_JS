@@ -715,11 +715,11 @@ Lingua.aggiungi({
         'italiane.pagina.regolaSmazzata': 'Una smazzata usa tutte le 40 carte del mazzo. Premi Nuova smazzata per rimescolare e azzerare il punteggio.',
         'italiane.pagina.regolaControPC': 'Contro il PC vedi soltanto la tua mano. In due, passa il dispositivo quando compare la finestra: le carte restano coperte finché chi deve giocare non è pronto.',
         'italiane.pagina.scopa1': 'Tre carte a testa e quattro sul tavolo. Quando entrambe le mani sono vuote si distribuiscono altre tre carte, fino a esaurire il mazzo.',
-        'italiane.pagina.scopa2': "Una carta prende una carta di pari valore oppure più carte la cui somma è uguale. Se sul tavolo c'è una carta di pari valore devi prendere quella. Fante vale 8, cavallo 9 e re 10.",
+        'italiane.pagina.scopa2': "Una carta prende una carta di pari valore oppure più carte la cui somma è uguale. Se sul tavolo c’è una carta di pari valore devi prendere quella. Fante vale 8, cavallo 9 e re 10.",
         'italiane.pagina.scopa3': 'Se ci sono più prese possibili, scegli con gli appositi pulsanti. Se esiste una presa non puoi scartare la carta senza prendere.',
-        'italiane.pagina.scopa4': "Svuotare il tavolo vale una scopa, tranne con l'ultima carta dell'intera smazzata. Le carte rimaste vanno all'ultimo che ha preso, senza altre scope.",
+        'italiane.pagina.scopa4': "Svuotare il tavolo vale una scopa, tranne con l’ultima carta dell’intera smazzata. Le carte rimaste vanno all’ultimo che ha preso, senza altre scope.",
         'italiane.pagina.scopa5': 'Un punto per ogni scopa, per il settebello, per la maggioranza di carte e di denari e per la primiera. Le parità non assegnano il punto.',
-        'italiane.pagina.scopa6': "Primiera: una carta per seme, scegliendo la migliore. Il 7 vale 21, il 6 vale 18, l'asso 16, il 5/4/3/2 valgono 15/14/13/12; le figure 10. Senza tutti e quattro i semi la primiera vale zero.",
+        'italiane.pagina.scopa6': "Primiera: una carta per seme, scegliendo la migliore. Il 7 vale 21, il 6 vale 18, l’asso 16, il 5/4/3/2 valgono 15/14/13/12; le figure 10. Senza tutti e quattro i semi la primiera vale zero.",
         'italiane.pagina.avversarioCarte': { one: '{nome} · {n} carta', other: '{nome} · {n} carte' }
     },
     en: {
@@ -953,13 +953,13 @@ Lingua.aggiungi({
 Lingua.aggiungi({
     it: {
         'ramino.pagina.puntiPenalita': 'Punti di penalità',
-        'ramino.pagina.carteAvversario': 'Carte dell\'avversario',
+        'ramino.pagina.carteAvversario': 'Carte dell’avversario',
         'ramino.pagina.tallone': 'Tallone',
         'ramino.pagina.ultimoScarto': 'Ultimo scarto',
         'ramino.pagina.scarto': 'Scarto',
         'ramino.pagina.combinazioniTavolo': 'Combinazioni sul tavolo',
         'ramino.pagina.tavoloVuoto': 'Nessuna combinazione sul tavolo',
-        'ramino.pagina.preparate': 'Combinazioni preparate per l\'apertura',
+        'ramino.pagina.preparate': 'Combinazioni preparate per l’apertura',
         'ramino.pagina.azioni': 'Azioni',
         'ramino.pagina.regolaCombinazioni': 'Due mazzi francesi con 4 jolly (108 carte), due giocatori. Combinazioni: <strong>scala</strong> (almeno 3 carte consecutive dello stesso seme; l’asso va prima del 2 o dopo il re, mai in mezzo) e <strong>tris</strong> (3 o 4 carte dello stesso valore e di semi diversi). Al massimo un jolly per combinazione: sostituisce la carta che manca.',
         'ramino.pagina.regolaGiocare': 'Per giocare: tocca le carte della mano per selezionarle, poi usa i pulsanti. Per attaccare seleziona una carta e tocca la combinazione sul tavolo.'

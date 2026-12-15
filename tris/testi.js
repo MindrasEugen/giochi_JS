@@ -9,7 +9,7 @@ Lingua.aggiungi({
         'tris.punteggio': 'Punteggio',
         'tris.azzera': 'Azzera il Punteggio',
         'tris.regola1': 'Si gioca in due sulla stessa griglia di 9 caselle, oppure da soli contro il computer (modalità Un giocatore)',
-        'tris.regola2': 'Un giocatore usa il simbolo X, l\'altro il simbolo O',
+        'tris.regola2': 'Un giocatore usa il simbolo X, l’altro il simbolo O',
         'tris.regola3': 'Contro il computer tu giochi con X e il computer con O. La difficoltà si sceglie solo in questa modalità: Facile (mosse a caso), Media (il computer chiude il suo tris e blocca il tuo) o Impossibile (il computer gioca in modo perfetto: al massimo puoi pareggiare)',
         'tris.regola4': 'X comincia, poi i giocatori si alternano',
         'tris.regola5': 'A ogni turno, il giocatore inserisce il proprio simbolo in una casella libera',

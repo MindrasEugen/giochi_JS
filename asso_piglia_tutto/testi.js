@@ -5,9 +5,9 @@ Lingua.aggiungi({
         'asso_piglia_tutto.titolo': 'Un asso cambia il tavolo.',
         'asso_piglia_tutto.sottotitolo': 'Le prese della Scopa, con un asso capace di raccogliere tutto. Scegli il momento giusto.',
         'asso_piglia_tutto.tavolo': 'Tavolo di Asso piglia tutto',
-        'asso_piglia_tutto.regola1': 'Si applicano le regole e i punti della Scopa, con la seguente variante dell\'asso.',
-        'asso_piglia_tutto.regola2': 'Se sul tavolo c\'è un altro asso, il tuo asso prende soltanto un asso. Se non ce ne sono, prende tutto il tavolo. A tavolo vuoto l\'asso viene posato senza presa.',
-        'asso_piglia_tutto.regola3': 'Nella variante adottata anche svuotare il tavolo con l\'asso vale una scopa, salvo l\'ultima giocata della smazzata.'
+        'asso_piglia_tutto.regola1': 'Si applicano le regole e i punti della Scopa, con la seguente variante dell’asso.',
+        'asso_piglia_tutto.regola2': 'Se sul tavolo c’è un altro asso, il tuo asso prende soltanto un asso. Se non ce ne sono, prende tutto il tavolo. A tavolo vuoto l’asso viene posato senza presa.',
+        'asso_piglia_tutto.regola3': 'Nella variante adottata anche svuotare il tavolo con l’asso vale una scopa, salvo l’ultima giocata della smazzata.'
     },
     en: {
         'asso_piglia_tutto.occhiello': 'Italian deck / Asso piglia tutto',

@@ -3,12 +3,12 @@
 // Parti comuni: chiavi tavolo.pagina.* (modalità, 2 giocatori, nomi, regole) in js/testi-comuni.js.
 Lingua.aggiungi({
     it: {
-        'il_impiccato.titolo': 'L\'impiccato',
+        'il_impiccato.titolo': 'L’impiccato',
         'il_impiccato.sottotitolo': 'Scopri la parola segreta prima di fare 6 errori.',
         'il_impiccato.unGiocatore': '1 giocatore',
         'il_impiccato.vite': 'Vite',
         'il_impiccato.errori': 'Errori',
-        'il_impiccato.disegno': 'Disegno dell\'impiccato',
+        'il_impiccato.disegno': 'Disegno dell’impiccato',
         'il_impiccato.oppure': 'Oppure scrivi una lettera',
         'il_impiccato.prova': 'Prova',
         'il_impiccato.regola1': 'Il computer sceglie una parola segreta e mostra un trattino per ogni lettera.',

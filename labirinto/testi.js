@@ -10,7 +10,7 @@ Lingua.aggiungi({
         'labirinto.regola1': 'Scorri il dito sul campo nella direzione in cui vuoi andare, oppure usa frecce, WASD o pulsanti (sul telefono si mostrano dal menu ⋯). Un tocco sul campo avvia o riprende la partita. La svolta richiesta viene eseguita appena il corridoio lo permette.',
         'labirinto.regola2': 'Raccogli tutte le luci per vincere. Ogni luce vale 10 punti.',
         'labirinto.regola3': 'I tre cristalli grandi danno 40 punti extra e sette secondi di energia: i guardiani si allontanano e puoi rimandarli alla base per 100 punti.',
-        'labirinto.regola4': 'Hai tre vite. Dopo essere stato raggiunto riparti dall\'ingresso con due secondi di protezione; le luci raccolte restano tue.',
+        'labirinto.regola4': 'Hai tre vite. Dopo essere stato raggiunto riparti dall’ingresso con due secondi di protezione; le luci raccolte restano tue.',
         'labirinto.istruzioni': 'Frecce, WASD o pulsanti per esplorare. Raccogli le luci; i cristalli grandi allontanano i guardiani per 7 secondi.',
         'labirinto.istruzioniGesti': 'Scorri il dito sul campo per cambiare strada. Raccogli le luci; i cristalli grandi allontanano i guardiani per 7 secondi.',
         'labirinto.energia': 'Energia {n} s',

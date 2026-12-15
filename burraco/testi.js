@@ -6,7 +6,7 @@ Lingua.aggiungi({
         'burraco.sottotitolo': 'Scale e carte uguali con jolly e pinelle: prendi il pozzetto, fai almeno un burraco e chiudi per primo.',
         'burraco.punti': 'Punti',
         'burraco.tavolo': 'Tavolo del Burraco',
-        'burraco.combinazioniAltro': 'Combinazioni dell\'avversario',
+        'burraco.combinazioniAltro': 'Combinazioni dell’avversario',
         'burraco.ultimiScarti': 'Ultimi scarti',
         'burraco.tueCombinazioni': 'Le tue combinazioni',
         'burraco.conteggio': 'Conteggio della mano',

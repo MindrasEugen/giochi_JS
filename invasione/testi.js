@@ -3,7 +3,7 @@
 Lingua.aggiungi({
     it: {
         'invasione.occhiello': 'Sala arcade / Invasione',
-        'invasione.titolo': 'Difendi l\'ultimo avamposto.',
+        'invasione.titolo': 'Difendi l’ultimo avamposto.',
         'invasione.sottotitolo': 'Droni in avvicinamento, scudi che cedono e un varco da tenere aperto. Quanto resisti?',
         'invasione.campo': 'Campo di Invasione. Comandi descritti nelle regole.',
         'invasione.avamposto': 'Avamposto',
@@ -14,7 +14,7 @@ Lingua.aggiungi({
         'invasione.regola4': 'Hai tre vite e una breve protezione dopo ogni colpo. Se un drone raggiunge la base, la difesa termina.',
         'invasione.istruzioni': 'Frecce o A/D per muovere. Tieni Spazio o Fuoco per sparare. Gli scudi assorbono anche i tuoi colpi.',
         'invasione.istruzioniGesti': 'Trascina il dito per muovere la navetta: finché il dito resta sul campo, spara da sola. Gli scudi assorbono anche i tuoi colpi.',
-        'invasione.esito': { one: 'Difesa conclusa all\'ondata {ondata}: {n} punto.', other: 'Difesa conclusa all\'ondata {ondata}: {n} punti.' }
+        'invasione.esito': { one: 'Difesa conclusa all’ondata {ondata}: {n} punto.', other: 'Difesa conclusa all’ondata {ondata}: {n} punti.' }
     },
     en: {
         'invasione.occhiello': 'Arcade / Invasion',

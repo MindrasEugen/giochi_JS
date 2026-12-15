@@ -44,7 +44,7 @@ Lingua.aggiungi({
         'briscola_chiamata.briscolaA': 'Briscola a {seme}',
         'briscola_chiamata.chiamoDue': 'Chiamo il due a {punti}',
         'briscola_chiamata.chiamo': 'Chiamo {carta}',
-        'briscola_chiamata.nome1': 'l\'asso',
+        'briscola_chiamata.nome1': 'l’asso',
         'briscola_chiamata.nome3': 'il tre',
         'briscola_chiamata.nome10': 'il re',
         'briscola_chiamata.nome9': 'il cavallo',

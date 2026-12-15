@@ -104,3 +104,18 @@ console.log('OK lingua: data-t, data-t-html, attributi e lang della pagina');
     assert.equal(prova.ricaricata(), true);
 }
 console.log('OK lingua: cambio salvato con ricarica, annullabile dal gioco');
+
+// Tappa 47: se il browser non salva la scelta, niente ricarica e un messaggio che spiega perché
+for (const guasto of ['eccezione', 'silenzioso']) {
+    const prova = carica({ salvata: 'it' });
+    const messaggi = [];
+    prova.contesto.localStorage.setItem = guasto === 'eccezione'
+        ? () => { throw new Error('QuotaExceededError'); }
+        : () => {}; // alcuni browser non danno errore ma non salvano
+    prova.contesto.window = { alert: m => messaggi.push(m) };
+    prova.Lingua.aggiungi({ it: { 'lingua.nonSalvata': 'Lingua non salvata' } });
+    assert.equal(prova.Lingua.cambia('de'), false, `${guasto}: il cambio non avviene`);
+    assert.equal(prova.ricaricata(), false, `${guasto}: la pagina (e la partita) restano`);
+    assert.deepEqual(messaggi, ['Lingua non salvata'], `${guasto}: chi gioca sa perché`);
+}
+console.log('OK lingua: salvataggio impossibile, nessuna ricarica e messaggio');

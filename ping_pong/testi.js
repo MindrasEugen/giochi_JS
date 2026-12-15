@@ -11,7 +11,7 @@ Lingua.aggiungi({
         'ping_pong.destra': 'Destra / frecce',
         'ping_pong.regola1': 'Vince chi arriva per primo a 7 punti. Il punto va a chi manda la palla oltre la racchetta avversaria.',
         'ping_pong.regola2': 'Trascina il dito sul campo: la racchetta lo segue. Sul telefono il campo è girato: la tua racchetta è in basso e si muove a destra e a sinistra. Contro il PC funzionano anche frecce, W e S e i pulsanti (sul telefono si mostrano dal menu ⋯). In due: W/S a sinistra, frecce a destra; sul telefono chi sta in basso usa la metà bassa del campo e chi sta in alto quella alta, anche insieme. Un tocco sul campo avvia o riprende la partita.',
-        'ping_pong.regola3': 'Colpire vicino al bordo della racchetta cambia l\'angolo. A ogni rimbalzo la palla accelera fino a un limite.',
+        'ping_pong.regola3': 'Colpire vicino al bordo della racchetta cambia l’angolo. A ogni rimbalzo la palla accelera fino a un limite.',
         'ping_pong.istruzioni': 'Muovi con ↑ ↓ o i pulsanti. In due: W e S a sinistra, frecce a destra. Si arriva a 7.',
         'ping_pong.istruzioniGesti': 'La tua racchetta è quella in basso: trascina il dito a destra e a sinistra. In due: chi sta in basso usa la metà bassa del campo, chi sta in alto quella alta. Si arriva a 7.',
         'ping_pong.fase': 'Primo a 7',

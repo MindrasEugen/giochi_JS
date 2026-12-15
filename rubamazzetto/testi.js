@@ -7,9 +7,9 @@ Lingua.aggiungi({
         'rubamazzetto.tavolo': 'Tavolo di Rubamazzetto',
         'rubamazzetto.regola1': 'Tre carte a testa e quattro scoperte sul tavolo. A mani vuote si distribuiscono altre tre carte, fino a esaurire il mazzo.',
         'rubamazzetto.regola2': 'Variante classica senza somme: una carta prende una sola carta dello stesso valore dal tavolo. Se ce ne sono più di una, scegli quale prendere.',
-        'rubamazzetto.regola3': 'Se la carta in cima al mazzetto avversario ha lo stesso valore della tua, puoi rubare l\'intero mazzetto. Se puoi anche prendere dal tavolo, scegli una delle due azioni.',
+        'rubamazzetto.regola3': 'Se la carta in cima al mazzetto avversario ha lo stesso valore della tua, puoi rubare l’intero mazzetto. Se puoi anche prendere dal tavolo, scegli una delle due azioni.',
         'rubamazzetto.regola4': 'La carta con cui prendi o rubi rimane scoperta in cima al tuo mazzetto. I semi non contano. Non si assegnano scope, settebello o primiera: vince chi raccoglie più carte.',
-        'rubamazzetto.regola5': 'Le carte rimaste sul tavolo vanno all\'ultimo che ha effettuato una presa o un furto.'
+        'rubamazzetto.regola5': 'Le carte rimaste sul tavolo vanno all’ultimo che ha effettuato una presa o un furto.'
     },
     en: {
         'rubamazzetto.occhiello': 'Italian deck / Rubamazzetto',

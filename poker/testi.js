@@ -6,7 +6,7 @@ Lingua.aggiungi({
         'poker.sottotitolo': 'Testa a testa con fiches finte: vedi, rilancia o lascia, e fai la migliore combinazione di cinque carte.',
         'poker.fiches': 'Fiches',
         'poker.tavolo': 'Tavolo del poker',
-        'poker.carteAltro': 'Carte dell\'avversario',
+        'poker.carteAltro': 'Carte dell’avversario',
         'poker.carteTavolo': 'Carte comuni in tavola',
         'poker.tueCarte': 'Le tue carte',
         'poker.carteCoperte': 'Carte coperte',

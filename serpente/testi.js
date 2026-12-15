@@ -10,7 +10,7 @@ Lingua.aggiungi({
         'serpente.dorato': 'Serpente dorato / WASD',
         'serpente.regola1': 'Il serpente avanza da solo: scegli la direzione scorrendo il dito sul campo, con frecce, WASD o pulsanti (sul telefono si mostrano dal menu ⋯). Non puoi invertire la marcia. Un tocco sul campo avvia o riprende la partita.',
         'serpente.regola2': 'Ogni cibo vale un punto e allunga il corpo di due caselle. La velocità aumenta con i punti.',
-        'serpente.regola3': 'I muri si attraversano: uscendo da un lato si rientra da quello opposto. Si perde mordendosi la coda; in due anche sbattendo contro l\'altro serpente. In due sul telefono il campo è diviso a metà: chi scorre a sinistra guida il serpente verde, chi scorre a destra quello dorato. In due vince chi sopravvive; se le due teste si scontrano è pareggio.',
+        'serpente.regola3': 'I muri si attraversano: uscendo da un lato si rientra da quello opposto. Si perde mordendosi la coda; in due anche sbattendo contro l’altro serpente. In due sul telefono il campo è diviso a metà: chi scorre a sinistra guida il serpente verde, chi scorre a destra quello dorato. In due vince chi sopravvive; se le due teste si scontrano è pareggio.',
         'serpente.regola4': 'Se la griglia si riempie la partita termina: da soli è vittoria, in due si confrontano i punti.',
         'serpente.istruzioni': 'Scorri il dito sul campo o usa le frecce. In due: metà sinistra (o frecce) per il verde, metà destra (o WASD) per il dorato.',
         'serpente.istruzioniGesti': 'Scorri il dito sul campo per girare. In due: chi scorre a sinistra guida il verde, chi scorre a destra il dorato.',

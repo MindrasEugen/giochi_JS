@@ -142,10 +142,19 @@ const Lingua = (() => {
     function cambia(codice) {
         if (!CODICI.includes(codice) || codice === attuale) return false;
         if (!primaDiCambiare()) return false;
+        // Se il browser non salva la scelta (alcune finestre private), ricaricare riporterebbe la lingua di prima
+        // senza spiegazioni: si resta sulla pagina, partita compresa, e si dice perché (Tappa 47)
+        let salvata = false;
         try {
             localStorage.setItem(CHIAVE_SALVATAGGIO, codice);
+            salvata = localStorage.getItem(CHIAVE_SALVATAGGIO) === codice;
         } catch {
+            // salvata resta false
+        }
+        if (!salvata) {
             avvisa('impossibile salvare la lingua scelta');
+            if (typeof window !== 'undefined' && typeof window.alert === 'function') window.alert(t('lingua.nonSalvata'));
+            return false;
         }
         // Ricaricare è la strada più semplice: tutti i testi, anche quelli scritti dal JavaScript, ripartono giusti
         location.reload();
