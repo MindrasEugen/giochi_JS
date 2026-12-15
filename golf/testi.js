@@ -30,15 +30,15 @@ Lingua.aggiungi({
     fr: {
         'golf.occhiello': 'Réussites / Golf',
         'golf.titolo': 'Une de plus, une de moins.',
-        'golf.sottotitolo': 'Vide les sept colonnes en posant sur la base des cartes d’une valeur au-dessus ou en dessous. Moins il reste de cartes, mieux c’est.',
+        'golf.sottotitolo': 'Vide les sept colonnes en posant sur la fondation des cartes d’une valeur au-dessus ou en dessous. Moins il reste de cartes, mieux c’est.',
         'golf.tavolo': 'Table du Golf',
-        'golf.regola1': 'Sept colonnes de cinq cartes visibles ; une carte va sur la base et les seize autres forment le talon.',
-        'golf.regola2': 'On pose sur la base la carte du dessus d’une colonne si elle vaut un de plus ou un de moins que celle de la base, de n’importe quelle couleur. On ne fait pas le tour : pas d’as sur le roi ni de roi sur l’as.',
-        'golf.regola3': 'Une seule touche sur une carte l’envoie sur la base. Quand il n’y a plus de coup, touche le talon pour retourner une nouvelle carte sur la base.',
+        'golf.regola1': 'Sept colonnes de cinq cartes visibles ; une carte va sur la fondation et les seize autres forment le talon.',
+        'golf.regola2': 'On pose sur la fondation la carte du dessus d’une colonne si elle vaut un de plus ou un de moins que celle de la fondation, de n’importe quelle couleur. On ne fait pas le tour : pas d’as sur le roi ni de roi sur l’as.',
+        'golf.regola3': 'Une seule touche sur une carte l’envoie sur la fondation. Quand il n’y a plus de coup, touche le talon pour retourner une nouvelle carte sur la fondation.',
         'golf.regola4': 'On gagne en vidant toutes les colonnes ; sinon, le score est le nombre de cartes restantes (moins il y en a, mieux c’est).',
         'golf.dettaglio': 'Cartes dans les colonnes : {colonne} · au talon : {mazzo}',
         'golf.punteggio': { one: 'Il reste {n} carte', other: 'Il reste {n} cartes' },
-        'golf.benvenuto': 'Touche la carte du dessus d’une colonne pour l’envoyer sur la base, ou touche le talon.'
+        'golf.benvenuto': 'Touche la carte du dessus d’une colonne pour l’envoyer sur la fondation, ou touche le talon.'
     },
     ro: {
         'golf.occhiello': 'Pasențe / Golf',

@@ -231,7 +231,7 @@ Lingua.aggiungi({
         'briscola_chiamata.regola3': 'Wer die Versteigerung gewinnt, wählt die Trumpffarbe: Die gerufene Karte ist von dieser Farbe. Wer sie hat, wird Partner, bleibt aber geheim, bis er sie spielt. Hat der Rufer die gerufene Karte selbst, spielt er allein gegen vier.',
         'briscola_chiamata.regola4': 'Gespielt wird wie bei der Briscola, ohne Nachziehen und ohne Farbzwang. Es beginnt der erste Spieler nach dem Geber (du).',
         'briscola_chiamata.regola5': 'Rufer und Partner gewinnen, wenn sie mindestens 61 Punkte erreichen oder die gebotenen Punkte; sonst gewinnen die anderen drei.',
-        'briscola_chiamata.regola6': 'Gewählte Variante: eine einzige Runde, ohne Partiewertung und ohne die Ansage «Solo». Die Teampunkte bleiben verborgen, bis sich der Partner zeigt.',
+        'briscola_chiamata.regola6': 'Gewählte Variante: eine einzige Runde, ohne Partiewertung und ohne die Ansage „Solo“. Die Teampunkte bleiben verborgen, bis sich der Partner zeigt.',
         'briscola_chiamata.asta': 'Versteigerung',
         'briscola_chiamata.obiettivo': 'Ziel',
         'briscola_chiamata.migliore': 'Höchstes Gebot: {nome} ruft {carta}',

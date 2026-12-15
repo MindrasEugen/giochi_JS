@@ -58,6 +58,6 @@ Ultima modifica: 2026-12-15
 | 42 | [Lingue: arcade](60-tappa-42-lingue-arcade.md) | ☑ completata |
 | 43 | [Lingue: da tavolo](61-tappa-43-lingue-da-tavolo.md) | ☑ completata |
 | 44 | [Lingue: giochi di parole con una lista per lingua](62-tappa-44-lingue-parole.md) | ☑ completata |
-| 45 | [Lingue: controllo finale e APK](63-tappa-45-lingue-controllo-finale.md) | ◐ in corso |
+| 45 | [Lingue: controllo finale e APK](63-tappa-45-lingue-controllo-finale.md) | ☑ completata |
 
 Legenda: ☐ da fare · ◐ in corso · ☑ completata · ✗ annullata

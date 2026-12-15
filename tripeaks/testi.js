@@ -30,15 +30,15 @@ Lingua.aggiungi({
     fr: {
         'tripeaks.occhiello': 'Réussites / TriPeaks',
         'tripeaks.titolo': 'Trois pics à gravir.',
-        'tripeaks.sottotitolo': 'Pose sur la base des cartes libres d’une valeur au-dessus ou en dessous et fais tomber les trois pics. Plus la série est longue, mieux c’est.',
+        'tripeaks.sottotitolo': 'Pose sur la fondation des cartes libres d’une valeur au-dessus ou en dessous et fais tomber les trois pics. Plus la série est longue, mieux c’est.',
         'tripeaks.tavolo': 'Table du TriPeaks',
-        'tripeaks.regola1': 'Vingt-huit cartes forment trois pics : seule la dernière rangée est visible ; les autres se retournent quand les deux cartes qui les recouvrent ont été retirées. Une carte va sur la base, les vingt-trois autres sont le talon.',
-        'tripeaks.regola2': 'On pose sur la base une carte libre qui vaut un de plus ou un de moins que celle de la base, de n’importe quelle couleur. Après le roi vient l’as, et avant l’as le roi.',
-        'tripeaks.regola3': 'Une seule touche sur une carte l’envoie sur la base. Quand il n’y a plus de coup, touche le talon. On gagne en retirant toutes les cartes des pics.',
-        'tripeaks.regola4': 'Une touche sur une carte libre l’envoie sur la base ; Annuler revient d’un coup en arrière.',
+        'tripeaks.regola1': 'Vingt-huit cartes forment trois pics : seule la dernière rangée est visible ; les autres se retournent quand les deux cartes qui les recouvrent ont été retirées. Une carte va sur la fondation, les vingt-trois autres sont le talon.',
+        'tripeaks.regola2': 'On pose sur la fondation une carte libre qui vaut un de plus ou un de moins que celle de la fondation, de n’importe quelle couleur. Après le roi vient l’as, et avant l’as le roi.',
+        'tripeaks.regola3': 'Une seule touche sur une carte l’envoie sur la fondation. Quand il n’y a plus de coup, touche le talon. On gagne en retirant toutes les cartes des pics.',
+        'tripeaks.regola4': 'Une touche sur une carte libre l’envoie sur la fondation ; Annuler revient d’un coup en arrière.',
         'tripeaks.dettaglio': 'Cartes dans les pics : {picchi} · au talon : {mazzo} · meilleure série : {serie}',
         'tripeaks.punteggio': { one: 'Il reste {n} carte dans les pics', other: 'Il reste {n} cartes dans les pics' },
-        'tripeaks.benvenuto': 'Touche une carte libre pour l’envoyer sur la base, ou touche le talon.'
+        'tripeaks.benvenuto': 'Touche une carte libre pour l’envoyer sur la fondation, ou touche le talon.'
     },
     ro: {
         'tripeaks.occhiello': 'Pasențe / TriPeaks',

@@ -169,7 +169,7 @@ Lingua.aggiungi({
         'cucu.regola1': 'Italienisches Blatt mit 40 Karten. Reihenfolge von der niedrigsten: Ass, 2, 3, 4, 5, 6, 7, Bube, Reiter, König. Jeder bekommt eine verdeckte Karte, die nur er ansieht.',
         'cucu.regola2': 'Reihum, beginnend beim Spieler nach dem Geber, wählt man: die Karte behalten oder mit der des nächsten Spielers tauschen, der nicht ablehnen kann.',
         'cucu.regola3': 'Der König ist der Kuckuck: Wer ihn hat, gibt die Karte nicht her. Der Tausch findet nicht statt und der König wird gezeigt.',
-        'cucu.regola4': 'Der Geber wählt zuletzt: Er behält die Karte oder «bricht den Stapel» und nimmt eine zufällige Karte vom Stapel. Zieht er einen König, gilt der Tausch nicht und er behält seine Karte.',
+        'cucu.regola4': 'Der Geber wählt zuletzt: Er behält die Karte oder „bricht den Stapel“ und nimmt eine zufällige Karte vom Stapel. Zieht er einen König, gilt der Tausch nicht und er behält seine Karte.',
         'cucu.regola5': 'Dann werden alle Karten aufgedeckt: Wer die niedrigste Karte hat, verliert ein Leben; bei Gleichstand verlieren es alle. Würden alle verbliebenen Spieler eins verlieren, zählt die Runde nicht.',
         'cucu.regola6': 'Jeder beginnt mit drei Leben. Wer alle verliert, scheidet aus; der Letzte gewinnt. Der Geber wechselt jede Runde zum nächsten Spieler.',
         'cucu.regola7': 'Gewählte Variante: keine der örtlichen Varianten (König des Gebers, Brücke, Münz-Zehn...). Bei zwei Personen gib das Gerät weiter, wenn das Fenster erscheint.',

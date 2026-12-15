@@ -229,7 +229,7 @@ Lingua.aggiungi({
         'mercante.regola4': 'Ziehung: Die übrigen Karten des zweiten Blatts werden einzeln aufgedeckt. Jede gezogene Karte lässt ihre versteigerte Zwillingskarte ausscheiden.',
         'mercante.regola5': 'Preise: Am Ende bleiben nur die Zwillinge der Preiskarten übrig. Die Preise werden vom letzten zum ersten aufgedeckt; wer die Zwillingskarte hat, gewinnt seinen Anteil am Topf (60 % und 40 % bei zwei Preisen; 50 %, 30 % und 20 % bei drei). Ein Preis ohne Besitzer geht an die Bank.',
         'mercante.regola6': 'Wer am Ende die meisten Chips hat, gewinnt.',
-        'mercante.regola7': 'Gewählte Variante: kein Tauschen oder Handeln zwischen Spielern während der Ziehung und kein «Esposito-Preis». Alle Karten sind offen: Zu zweit muss das Gerät nicht weitergegeben werden.',
+        'mercante.regola7': 'Gewählte Variante: kein Tauschen oder Handeln zwischen Spielern während der Ziehung und kein „Esposito-Preis“. Alle Karten sind offen: Zu zweit muss das Gerät nicht weitergegeben werden.',
         'mercante.fiches': { one: '{n} Chip', other: '{n} Chips' },
         'mercante.offre': '{nome} bietet {fiches}.',
         'mercante.passa': '{nome} passt.',

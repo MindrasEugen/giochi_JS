@@ -105,3 +105,4 @@ Ultima modifica: 2026-11-03
 - 2026-12-15 - Tappa 42: 8 giochi arcade tradotti per intero (anche le scritte disegnate sul campo); chiavi arcade comuni in js/testi-comuni.js; nessun ritocco CSS.
 - 2026-12-15 - Tappa 43: 6 giochi da tavolo tradotti (notazione degli scacchi nelle lettere di ogni lingua); corretto il test del Mercante che falliva a volte quando vinceva «Tu».
 - 2026-12-15 - Tappa 44: Cinque lettere e Impiccato con una lista di parole per lingua (scritte da Claude), caricata solo per la lingua scelta (ADR 0019); accenti ignorati nel confronto e mostrati a fine partita; tastiera AZERTY/QWERTZ.
+- 2026-12-15 - Tappa 45: controllo finale delle lingue (265 caricamenti senza problemi), audit finale, virgolette tedesche e «fondation» francese corrette, nuovo APK di debug. Tutte le tappe del piano completate.
