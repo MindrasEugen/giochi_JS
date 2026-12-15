@@ -1,7 +1,7 @@
 ArcadePagina.avvia({
     chiave: 'invasione', larghezza: 600, altezza: 560,
-    istruzioni: 'Frecce o A/D per muovere. Tieni Spazio o Fuoco per sparare. Gli scudi assorbono anche i tuoi colpi.',
-    istruzioniGesti: 'Trascina il dito per muovere la navetta: finché il dito resta sul campo, spara da sola. Gli scudi assorbono anche i tuoi colpi.',
+    istruzioni: Lingua.t('invasione.istruzioni'), // testi in invasione/testi.js (Tappa 42)
+    istruzioniGesti: Lingua.t('invasione.istruzioniGesti'),
     tasti: ['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'],
     // Sul telefono il campo resta largo 600 e diventa alto quanto lo spazio libero (Tappa 29.2)
     forma({ telefono, rapporto }) {
@@ -14,8 +14,8 @@ ArcadePagina.avvia({
     // Gesto: la navetta segue il dito e spara finché il dito resta sul campo
     gesti: { trascina(s, p) { s.x = Math.max(18, Math.min(582, p.x)); }, tieni: 'Space' },
     punti: s => s.punti,
-    dati: s => ({ etichetta1: 'Punti', punti1: s.punti, etichetta2: 'Vite', punti2: s.vite, fase: `Ondata ${s.livello}` }),
-    esito: s => `Difesa conclusa all'ondata ${s.livello}: ${s.punti} punti.`,
+    dati: s => ({ etichetta1: Lingua.t('arcade.punti'), punti1: s.punti, etichetta2: Lingua.t('arcade.vite'), punti2: s.vite, fase: Lingua.t('arcade.ondata', { n: s.livello }) }),
+    esito: s => Lingua.plurale(s.punti, 'invasione.esito', { ondata: s.livello }),
     disegna(ctx, s, c) {
         ctx.fillStyle = c.primarioChiaro;
         for (let i = 0; i < 36; i++) ctx.fillRect((i * 137) % 600, (i * 79) % s.altezza, 2, 2);

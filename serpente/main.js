@@ -1,7 +1,7 @@
 ArcadePagina.avvia({
     chiave: 'serpente', larghezza: 480, altezza: 480,
-    istruzioni: 'Scorri il dito sul campo o usa le frecce. In due: metà sinistra (o frecce) per il verde, metà destra (o WASD) per il dorato.',
-    istruzioniGesti: 'Scorri il dito sul campo per girare. In due: chi scorre a sinistra guida il verde, chi scorre a destra il dorato.',
+    istruzioni: Lingua.t('serpente.istruzioni'), // testi in serpente/testi.js (Tappa 42)
+    istruzioniGesti: Lingua.t('serpente.istruzioniGesti'),
     tasti: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyS', 'KeyA', 'KeyD'],
     // Sul telefono la griglia resta larga 20 caselle e diventa alta quanto lo spazio libero (Tappa 29.2)
     forma({ telefono, rapporto }) {
@@ -25,16 +25,16 @@ ArcadePagina.avvia({
     },
     punti: s => s.serpenti[0].punti,
     dati(s, due, nome) {
-        return { etichetta1: due ? nome(0) : 'Cibo raccolto', punti1: s.serpenti[0].punti,
-            etichetta2: due ? nome(1) : 'Lunghezza', punti2: due ? s.serpenti[1].punti : s.serpenti[0].corpo.length,
-            fase: due ? 'Duello' : 'Esplorazione' };
+        return { etichetta1: due ? nome(0) : Lingua.t('serpente.cibo'), punti1: s.serpenti[0].punti,
+            etichetta2: due ? nome(1) : Lingua.t('serpente.lunghezza'), punti2: due ? s.serpenti[1].punti : s.serpenti[0].corpo.length,
+            fase: Lingua.t(due ? 'serpente.duello' : 'serpente.esplorazione') };
     },
     esito(s, due, nome) {
-        if (!due) return s.serpenti[0].vivo ? 'Griglia completata: hai vinto!' : `Hai raccolto ${s.serpenti[0].punti} cibi. Riprova a superarti!`;
+        if (!due) return s.serpenti[0].vivo ? Lingua.t('serpente.grigliaCompletata') : Lingua.plurale(s.serpenti[0].punti, 'serpente.raccolti');
         const vivi = s.serpenti.map((p, i) => p.vivo ? i : -1).filter(i => i >= 0);
-        if (vivi.length === 1) return `Vince ${nome(vivi[0])}: è rimasto in campo!`;
-        if (vivi.length === 0 || s.serpenti[0].punti === s.serpenti[1].punti) return 'Pareggio!';
-        return `Griglia piena: vince ${nome(s.serpenti[0].punti > s.serpenti[1].punti ? 0 : 1)} per punti.`;
+        if (vivi.length === 1) return Lingua.t('serpente.rimasto', { nome: nome(vivi[0]) });
+        if (vivi.length === 0 || s.serpenti[0].punti === s.serpenti[1].punti) return Lingua.t('arcade.pareggio');
+        return Lingua.t('serpente.perPunti', { nome: nome(s.serpenti[0].punti > s.serpenti[1].punti ? 0 : 1) });
     },
     disegna(ctx, s, c) {
         ctx.strokeStyle = c.primarioChiaro; ctx.lineWidth = 1;

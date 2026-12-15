@@ -1,7 +1,7 @@
 ArcadePagina.avvia({
     chiave: 'meteore', larghezza: Meteore.LARGHEZZA, altezza: Meteore.ALTEZZA,
-    istruzioni: 'Ruota con ← → o A e D, accelera con ↑ o W, spara con Spazio (tenuto premuto spara di continuo).',
-    istruzioniGesti: 'Tieni il dito sul campo: la navicella si gira verso il dito e spara. Se il dito è lontano, accelera anche verso di lui.',
+    istruzioni: Lingua.t('meteore.istruzioni'), // testi in meteore/testi.js (Tappa 42)
+    istruzioniGesti: Lingua.t('meteore.istruzioniGesti'),
     tasti: ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'KeyA', 'KeyD', 'KeyW'],
     // Sul telefono il campo resta largo 600 e diventa alto quanto lo spazio libero (Tappa 29.2)
     forma({ telefono, rapporto }) {
@@ -22,8 +22,8 @@ ArcadePagina.avvia({
     // Gesto: la navicella punta il dito e spara finché il dito resta sul campo
     gesti: { trascina: (s, p) => Meteore.punta(s, p), tieni: 'Space' },
     punti: s => s.punti,
-    dati: s => ({ etichetta1: 'Punti', punti1: s.punti, etichetta2: 'Vite', punti2: s.vite, fase: `Ondata ${s.ondata}` }),
-    esito: s => `Viaggio concluso all'ondata ${s.ondata} con ${s.punti} punti.`,
+    dati: s => ({ etichetta1: Lingua.t('arcade.punti'), punti1: s.punti, etichetta2: Lingua.t('arcade.vite'), punti2: s.vite, fase: Lingua.t('arcade.ondata', { n: s.ondata }) }),
+    esito: s => Lingua.plurale(s.punti, 'meteore.esito', { ondata: s.ondata }),
     disegna(ctx, s, c) {
         // Stelle fisse di sfondo
         ctx.fillStyle = c.primarioChiaro;
@@ -56,7 +56,7 @@ ArcadePagina.avvia({
         ctx.restore();
         if (!s.rocce.length) {
             ctx.font = '600 20px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = c.accento;
-            ctx.fillText(`Ondata ${s.ondata + 1} in arrivo`, 300, s.altezza * 0.3);
+            ctx.fillText(Lingua.t('meteore.inArrivo', { n: s.ondata + 1 }), 300, s.altezza * 0.3);
         }
     }
 });

@@ -6,8 +6,8 @@ const COLORI_BLOCCHI = (() => {
 
 ArcadePagina.avvia({
     chiave: 'blocchi', larghezza: 720, altezza: 640,
-    istruzioni: 'Frecce per muovere e ruotare, Spazio per posare. In due: WASD e F a sinistra, frecce e Spazio a destra.',
-    istruzioniGesti: 'Scorri a destra e a sinistra per spostare il pezzo, tocca per ruotarlo, scorri in giù per farlo cadere. In due: ognuno nel suo campo.',
+    istruzioni: Lingua.t('blocchi.istruzioni'), // testi in blocchi/testi.js (Tappa 42)
+    istruzioniGesti: Lingua.t('blocchi.istruzioniGesti'),
     tasti: ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyF'],
     // Da soli sul telefono il canvas si stringe intorno all'unico campo: alto quanto lo schermo (Tappa 29.2)
     forma: ({ telefono, due }) => telefono && !due ? { larghezza: 280, altezza: 640, stretto: true } : null,
@@ -35,22 +35,22 @@ ArcadePagina.avvia({
             : [{ asse: Number(tasti.has('ArrowRight') || tasti.has('KeyD')) - Number(tasti.has('ArrowLeft') || tasti.has('KeyA')), giu: tasti.has('ArrowDown') || tasti.has('KeyS') }]);
     },
     punti: s => s.campi[0].punti,
-    dati(s, due, nome) { return { etichetta1: due ? nome(0) : 'Punti', punti1: s.campi[0].punti,
-        etichetta2: due ? nome(1) : 'Righe', punti2: due ? s.campi[1].punti : s.campi[0].righe,
-        fase: due ? 'Sopravvivi' : `Livello ${Blocchi.livello(s.campi[0])}` }; },
+    dati(s, due, nome) { return { etichetta1: due ? nome(0) : Lingua.t('arcade.punti'), punti1: s.campi[0].punti,
+        etichetta2: due ? nome(1) : Lingua.t('blocchi.righe'), punti2: due ? s.campi[1].punti : s.campi[0].righe,
+        fase: due ? Lingua.t('blocchi.sopravvivi') : Lingua.t('arcade.livello', { n: Blocchi.livello(s.campi[0]) }) }; },
     esito(s, due, nome) {
-        if (!due) return `Campo pieno: ${s.campi[0].punti} punti e ${s.campi[0].righe} righe.`;
-        if (s.campi.every(c => c.finita)) return 'Entrambi i campi pieni: pareggio!';
-        return `Vince ${nome(s.campi[0].finita ? 1 : 0)}: ha mantenuto libero il campo.`;
+        if (!due) return Lingua.t('blocchi.esito', { punti: s.campi[0].punti, righe: s.campi[0].righe });
+        if (s.campi.every(c => c.finita)) return Lingua.t('blocchi.pareggio');
+        return Lingua.t('blocchi.vince', { nome: nome(s.campi[0].finita ? 1 : 0) });
     },
     disegna(ctx, s, c) {
         const colori = COLORI_BLOCCHI;
         s.campi.forEach((campo, i) => {
             const lato = 26, x0 = s.campi.length === 1 ? (s.stretto ? 10 : 230) : 45 + i * 370, y0 = 85;
             ctx.fillStyle = c.superficie; ctx.font = '600 20px system-ui'; ctx.textAlign = 'left';
-            ctx.fillText(s.campi.length === 1 ? 'IL TUO CAMPO' : `CAMPO ${i + 1}`, x0, 35);
+            ctx.fillText(s.campi.length === 1 ? Lingua.t('blocchi.tuoCampo') : Lingua.t('blocchi.campoN', { n: i + 1 }), x0, 35);
             ctx.font = '16px system-ui'; ctx.fillStyle = c.accento;
-            ctx.fillText(`${campo.righe} righe · livello ${Blocchi.livello(campo)}`, x0, 62);
+            ctx.fillText(Lingua.t('blocchi.righeLivello', { righe: campo.righe, livello: Blocchi.livello(campo) }), x0, 62);
             const cella = (x, y, colore) => { ctx.fillStyle = colore; ctx.fillRect(x0 + x * lato + 1, y0 + y * lato + 1, lato - 2, lato - 2); };
             campo.griglia.forEach((r, y) => r.forEach((v, x) => cella(x, y, v ? colori[v - 1] : c.primarioChiaro)));
             const p = campo.pezzo;
@@ -61,7 +61,7 @@ ArcadePagina.avvia({
                 ctx.strokeStyle = c.bordo; ctx.strokeRect(x0 + (p.x + dx) * lato + 3, y0 + (ombra + dy) * lato + 3, lato - 6, lato - 6);
                 cella(p.x + dx, p.y + dy, colori[p.tipo]);
             }));
-            ctx.font = '14px system-ui'; ctx.fillStyle = c.superficie; ctx.fillText('Prossimo', x0, 630);
+            ctx.font = '14px system-ui'; ctx.fillStyle = c.superficie; ctx.fillText(Lingua.t('blocchi.prossimo'), x0, 630);
             Blocchi.FORME[campo.prossimo].forEach((r, y) => r.forEach((v, x) => {
                 if (v) { ctx.fillStyle = colori[campo.prossimo]; ctx.fillRect(x0 + 90 + x * 10, 612 + y * 10, 8, 8); }
             }));

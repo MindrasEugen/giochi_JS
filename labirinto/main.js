@@ -1,7 +1,7 @@
 ArcadePagina.avvia({
     chiave: 'labirinto', larghezza: 608, altezza: 544,
-    istruzioni: 'Frecce, WASD o pulsanti per esplorare. Raccogli le luci; i cristalli grandi allontanano i guardiani per 7 secondi.',
-    istruzioniGesti: 'Scorri il dito sul campo per cambiare strada. Raccogli le luci; i cristalli grandi allontanano i guardiani per 7 secondi.',
+    istruzioni: Lingua.t('labirinto.istruzioni'), // testi in labirinto/testi.js (Tappa 42)
+    istruzioniGesti: Lingua.t('labirinto.istruzioniGesti'),
     tasti: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'],
     // Sul telefono un labirinto verticale: 13 colonne e righe dispari fino a riempire lo spazio libero (Tappa 29.2)
     forma({ telefono, rapporto }) {
@@ -17,9 +17,9 @@ ArcadePagina.avvia({
     // Gesto: scorrere nella direzione in cui andare
     gesti: { scorri(s, direzione) { Labirinto.gira(s, direzione); } },
     passo: (s, dt) => Labirinto.passo(s, dt), punti: s => s.punti,
-    dati: s => ({ etichetta1: 'Punti', punti1: s.punti, etichetta2: 'Vite', punti2: s.vite,
-        fase: s.potere > 0 ? `Energia ${Math.ceil(s.potere)} s` : `${s.puntini.size} luci` }),
-    esito: s => s.vinta ? `Tutte le luci raccolte: hai vinto con ${s.punti} punti!` : `I guardiani ti hanno raggiunto: ${s.punti} punti.`,
+    dati: s => ({ etichetta1: Lingua.t('arcade.punti'), punti1: s.punti, etichetta2: Lingua.t('arcade.vite'), punti2: s.vite,
+        fase: s.potere > 0 ? Lingua.t('labirinto.energia', { n: Math.ceil(s.potere) }) : Lingua.plurale(s.puntini.size, 'labirinto.luci') }),
+    esito: s => Lingua.plurale(s.punti, s.vinta ? 'labirinto.vinto' : 'labirinto.raggiunto'),
     disegna(ctx, s, c) {
         s.griglia.forEach((r, y) => r.forEach((v, x) => {
             if (v) { ctx.fillStyle = c.primarioChiaro; ctx.fillRect(x * 32 + 2, y * 32 + 2, 28, 28); }

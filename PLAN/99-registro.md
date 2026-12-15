@@ -102,3 +102,4 @@ Ultima modifica: 2026-11-03
 - 2026-12-15 - Tappa 39: 11 giochi con il mazzo italiano tradotti per intero (parti comuni in js/testi-carte.js, regole e messaggi nei testi.js dei giochi); frasi con «Tu» come soggetto corrette in tutte le lingue (ADR 0018); nessun ritocco CSS necessario.
 - 2026-12-15 - Tappa 40: 7 giochi con il mazzo francese tradotti per intero (Poker con i termini di ogni lingua, frasi con «Tu» anche nei giochi a combinazioni); nessun ritocco CSS.
 - 2026-12-15 - Tappa 41: 10 solitari tradotti per intero (chiavi comuni solitario.pagina.* in js/testi-carte.js, testi.js per gioco, errore dello Spider tradotto dalla pagina); nessun ritocco CSS.
+- 2026-12-15 - Tappa 42: 8 giochi arcade tradotti per intero (anche le scritte disegnate sul campo); chiavi arcade comuni in js/testi-comuni.js; nessun ritocco CSS.

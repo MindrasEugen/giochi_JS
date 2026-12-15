@@ -1,7 +1,7 @@
 ArcadePagina.avvia({
     chiave: 'volo', larghezza: 600, altezza: 480,
-    istruzioni: 'Premi Spazio, ↑ o il pulsante Battito per volare. Puoi anche toccare il campo. Ogni varco superato vale un punto.',
-    istruzioniGesti: 'Tocca il campo per un battito d’ali. Ogni varco superato vale un punto.',
+    istruzioni: Lingua.t('volo.istruzioni'), // testi in volo/testi.js (Tappa 42)
+    istruzioniGesti: Lingua.t('volo.istruzioniGesti'),
     tasti: ['ArrowUp', 'KeyW'],
     // Sul telefono il campo resta largo 600 e diventa alto quanto lo spazio libero (Tappa 29.2)
     forma({ telefono, rapporto }) {
@@ -15,14 +15,14 @@ ArcadePagina.avvia({
     gesti: { premi: s => Volo.salta(s) },
     passo: (s, dt) => Volo.passo(s, dt),
     punti: s => s.punti,
-    dati(s, due, nome) { return { etichetta1: due ? nome(0) : 'Varchi', punti1: due ? (s.turno === 0 ? s.punti : s.risultati[0]) : s.punti,
-        etichetta2: due ? nome(1) : 'Distanza', punti2: due ? (s.turno === 1 ? s.punti : '–') : `${Math.floor(s.distanza / 10)} m`,
-        fase: due ? `Turno ${s.turno + 1} / 2` : 'Resta in volo' }; },
+    dati(s, due, nome) { return { etichetta1: due ? nome(0) : Lingua.t('volo.varchi'), punti1: due ? (s.turno === 0 ? s.punti : s.risultati[0]) : s.punti,
+        etichetta2: due ? nome(1) : Lingua.t('volo.distanza'), punti2: due ? (s.turno === 1 ? s.punti : '–') : `${Math.floor(s.distanza / 10)} m`,
+        fase: due ? Lingua.t('volo.turno', { n: s.turno + 1 }) : Lingua.t('volo.restaInVolo') }; },
     esito(s, due, nome) {
-        if (!due) return `Hai superato ${s.punti} varchi. Un altro volo?`;
-        if (Volo.prossimo(s)) return `${nome(0)}: ${s.punti} punti. Ora gioca ${nome(1)}, con gli stessi ostacoli. Premi il pulsante quando sei pronto.`;
-        if (s.risultati[0] === s.risultati[1]) return `Pareggio: ${s.punti} varchi a testa!`;
-        return `Vince ${nome(s.risultati[0] > s.risultati[1] ? 0 : 1)}: ${s.risultati[0]} a ${s.risultati[1]}.`;
+        if (!due) return Lingua.plurale(s.punti, 'volo.esito');
+        if (Volo.prossimo(s)) return Lingua.plurale(s.punti, 'volo.oraGioca', { nome0: nome(0), nome1: nome(1) });
+        if (s.risultati[0] === s.risultati[1]) return Lingua.plurale(s.punti, 'volo.pareggio');
+        return Lingua.t('arcade.vincePunteggio', { nome: nome(s.risultati[0] > s.risultati[1] ? 0 : 1), a: s.risultati[0], b: s.risultati[1] });
     },
     disegna(ctx, s, c) {
         ctx.strokeStyle = c.primarioChiaro; ctx.lineWidth = 2;
@@ -35,6 +35,6 @@ ArcadePagina.avvia({
         // Aliante di carta, costruito con tre triangoli.
         ctx.fillStyle = c.superficie; ctx.beginPath(); ctx.moveTo(153, s.y); ctx.lineTo(108, s.y - 14); ctx.lineTo(120, s.y + 13); ctx.closePath(); ctx.fill();
         ctx.fillStyle = c.accento; ctx.beginPath(); ctx.moveTo(153, s.y); ctx.lineTo(119, s.y); ctx.lineTo(120, s.y + 13); ctx.closePath(); ctx.fill();
-        if (!s.attivo) { ctx.font = '600 20px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = c.accento; ctx.fillText('Un battito per partire', 300, s.y + 130); }
+        if (!s.attivo) { ctx.font = '600 20px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = c.accento; ctx.fillText(Lingua.t('volo.perPartire'), 300, s.y + 130); }
     }
 });
