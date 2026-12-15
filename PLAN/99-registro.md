@@ -100,3 +100,4 @@ Ultima modifica: 2026-11-03
 - 2026-12-15 - Tappa 37.1: 52 descrizioni della home confrontate con il codice, 4 corrette in 5 lingue (Mattoncini, Memory, Cambio colore, Sette e mezzo); traduzioni controllate; 520 caricamenti in Chrome senza segnalazioni; audit; APK di debug pronto.
 - 2026-12-15 - Tappa 38: 8 classici e giochi di logica tradotti per intero (HTML, messaggi, regole, etichette per i lettori di schermo), titolo della scheda tradotto in tutti i giochi; nessun ritocco CSS necessario.
 - 2026-12-15 - Tappa 39: 11 giochi con il mazzo italiano tradotti per intero (parti comuni in js/testi-carte.js, regole e messaggi nei testi.js dei giochi); frasi con «Tu» come soggetto corrette in tutte le lingue (ADR 0018); nessun ritocco CSS necessario.
+- 2026-12-15 - Tappa 40: 7 giochi con il mazzo francese tradotti per intero (Poker con i termini di ogni lingua, frasi con «Tu» anche nei giochi a combinazioni); nessun ritocco CSS.

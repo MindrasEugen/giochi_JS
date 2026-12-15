@@ -11,7 +11,22 @@
     let selezionate = new Set(), ordine = 'valore', cronaca = '';
     let nomi = Giocatori.leggiNomi();
     const due = () => select.value === 'due';
-    const nome = g => due() ? nomi[g] : g === 0 ? 'Tu' : 'Computer';
+    const nome = g => due() ? nomi[g] : Lingua.t(g === 0 ? 'giocatori.tu' : 'giocatori.computer');
+    const t = (chiave, valori) => Lingua.t(`burraco.${chiave}`, valori); // testi in burraco/testi.js (Tappa 40)
+    // Gli errori di Burraco (burraco/funzioni.js) restano in italiano per i test: qui la chiave tradotta di ognuno
+    const ERRORI = {
+        'Carta non valida.': 'ramino.cartaNonValida', 'Carte non valide.': 'ramino.carteNonValide',
+        'Non è il momento di pescare.': 'ramino.nonPescare', 'Prima devi pescare.': 'ramino.primaPesca',
+        'La carta non si attacca a questa combinazione.': 'ramino.nonSiAttacca',
+        'Non ci sono scarti.': 'burraco.errore.scarti',
+        'Hai già preso il pozzetto: tieni almeno una carta (non jolly né pinella) da scartare.': 'burraco.errore.tieniUna',
+        'Non puoi riscartare l’unica carta raccolta dagli scarti.': 'burraco.errore.riscartare',
+        'Non si chiude scartando un jolly o una pinella.': 'burraco.errore.chiudiMatta',
+        'Per chiudere serve almeno un burraco (7 carte): tieni la carta.': 'burraco.errore.serveBurraco',
+        'Serve una scala dello stesso seme o un gruppo di carte uguali, con al massimo una matta (jolly o pinella).': 'burraco.errore.nonValida',
+        'Si attacca solo alle proprie combinazioni.': 'burraco.errore.solotue'
+    };
+    const errore = testo => ERRORI[testo] ? Lingua.t(ERRORI[testo]) : testo;
     const umano = g => due() || g === 0;
     const scrivi = testo => { messaggi.textContent = testo; };
     // Sul telefono le carte scoperte diventano semplificate (valore e seme grandi): un'opzione del pannello riporta le immagini
@@ -21,7 +36,7 @@
     function carta(c, opzioniCarta = {}) {
         if (!c.jolly && !opzioniCarta.coperta && semplici()) return Carte.semplice(c);
         if (!c.jolly || opzioniCarta.coperta) return Carte.crea(c, opzioniCarta);
-        const el = document.createElement('span'); el.className = 'carta carta--jolly'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'jolly');
+        const el = document.createElement('span'); el.className = 'carta carta--jolly'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', Lingua.t('carta.jolly'));
         el.textContent = '★'; return el;
     }
     const ordina = carte => [...carte].sort(ordine === 'valore'
@@ -38,7 +53,8 @@
             const b = document.createElement('button'); b.type = 'button'; b.className = 'combinazione-tavolo';
             const tipo = B.burraco(t);
             if (tipo) b.classList.add(`combinazione-tavolo--${tipo}`);
-            b.setAttribute('aria-label', `${tipo ? `Burraco ${tipo}: ` : ''}${t.carte.map(x => C.nome(x.carta)).join(', ')}${attive ? '. Tocca per attaccare la carta selezionata' : ''}`);
+            const carte = t.carte.map(x => C.nome(x.carta)).join(', ');
+            b.setAttribute('aria-label', `${tipo ? Lingua.t(`burraco.tipo.${tipo}`, { carte }) : carte}${attive ? ` ${Lingua.t('burraco.toccaAttacca')}` : ''}`);
             t.carte.forEach(x => b.appendChild(carta(x.carta)));
             b.disabled = !attive;
             b.addEventListener('click', () => esegui(() => B.attacca(stato, [...selezionate][0], t.id)));
@@ -49,25 +65,25 @@
         const s = stato, io = vista, altro = 1 - vista, finita = s.fase === 'fineMano';
         const mioTurno = !occupato && !coperto && umano(s.turno) && s.turno === io && !s.finita;
         for (const g of [0, 1]) { document.querySelector(`#nomeP${g}`).textContent = nome(g); document.querySelector(`#puntiP${g}`).textContent = s.punti[g]; }
-        document.querySelector('#tipoPunti').textContent = `Punti · si vince a ${B.USCITA} · mano ${s.numeroMano}`;
+        document.querySelector('#tipoPunti').textContent = t('tipoPunti', { uscita: B.USCITA, mano: s.numeroMano });
         const avversario = document.querySelector('#avversari'); avversario.textContent = '';
         const zona = document.createElement('div'); zona.className = 'avversario-carte';
-        const titolo = document.createElement('span'); titolo.textContent = `${nome(altro)} · ${s.mani[altro].length} carte · ${s.pozzettoPreso[altro] ? 'pozzetto preso' : 'pozzetto da prendere'}`;
+        const titolo = document.createElement('span'); titolo.textContent = `${Lingua.plurale(s.mani[altro].length, 'italiane.pagina.avversarioCarte', { nome: nome(altro) })} · ${t(s.pozzettoPreso[altro] ? 'pozzettoPreso' : 'pozzettoDaPrendere')}`;
         zona.appendChild(titolo);
         ordina(s.mani[altro]).forEach(c => zona.appendChild(carta(c, { coperta: !finita })));
         avversario.appendChild(zona);
         disegnaCombinazioni(document.querySelector('#combinazioniAltro'), altro, false);
-        document.querySelector('#titoloAltro').textContent = `Combinazioni di ${nome(altro)}`;
+        document.querySelector('#titoloAltro').textContent = t('combinazioniDi', { nome: nome(altro) });
         const tallone = document.querySelector('#tallone'); tallone.textContent = '';
         tallone.appendChild(Carte.crea({ tipo: 'francese' }, { coperta: true }));
-        document.querySelector('#contaTallone').textContent = `${s.tallone.length} nel tallone`;
+        document.querySelector('#contaTallone').textContent = Lingua.t('ramino.nelTallone', { n: s.tallone.length });
         const pozzo = document.querySelector('#pozzo'); pozzo.textContent = '';
         s.scarti.slice(-5).forEach(c => pozzo.appendChild(carta(c)));
-        document.querySelector('#contaScarti').textContent = `Scarti: ${s.scarti.length}`;
+        document.querySelector('#contaScarti').textContent = t('scarti', { n: s.scarti.length });
         disegnaCombinazioni(document.querySelector('#combinazioni'), io, mioTurno && s.fase === 'gioca' && selezionate.size === 1);
-        document.querySelector('#titoloMie').textContent = due() ? `Combinazioni di ${nome(io)}` : 'Le tue combinazioni';
-        document.querySelector('#statoPozzetto').textContent = s.pozzettoPreso[io] ? (B.puoChiudere(s, io) ? 'Pozzetto preso e burraco fatto: puoi chiudere.' : 'Pozzetto preso: per chiudere serve un burraco.') : 'Pozzetto ancora da prendere: finisci le carte per prenderlo.';
-        document.querySelector('#titoloMano').textContent = coperto ? 'Mano coperta' : due() ? `Mano di ${nome(io)}` : 'La tua mano';
+        document.querySelector('#titoloMie').textContent = due() ? t('combinazioniDi', { nome: nome(io) }) : t('tueCombinazioni');
+        document.querySelector('#statoPozzetto').textContent = t(s.pozzettoPreso[io] ? (B.puoChiudere(s, io) ? 'statoChiudi' : 'statoServeBurraco') : 'statoDaPrendere');
+        document.querySelector('#titoloMano').textContent = coperto ? Lingua.t('carte.manoCoperta') : due() ? Lingua.t('carte.manoDi', { nome: nome(io) }) : Lingua.t('carte.tuaMano');
         const mano = document.querySelector('#mano'); mano.textContent = '';
         mano.style.setProperty('--colonne', Carte.colonne(s.mani[io].length, 7));
         document.querySelector('.tavolo-ramino').classList.toggle('tavolo-ramino--semplici', semplici());
@@ -76,62 +92,67 @@
             if (selezionate.has(c.id)) b.classList.add('carta-pulsante--selezionata');
             b.appendChild(carta(c, { coperta: coperto && !finita }));
             b.setAttribute('aria-pressed', String(selezionate.has(c.id)));
-            b.setAttribute('aria-label', coperto ? 'Carta coperta' : C.nome(c));
+            b.setAttribute('aria-label', coperto ? Lingua.t('carta.coperta') : C.nome(c));
             b.disabled = !mioTurno || s.fase !== 'gioca';
             b.addEventListener('click', () => { selezionate.has(c.id) ? selezionate.delete(c.id) : selezionate.add(c.id); disegna(); });
             mano.appendChild(b);
         });
         opzioni.textContent = '';
-        if (finita && !s.finita && !occupato) bottone('Mano successiva', () => { B.prossimaMano(stato); selezionate.clear(); cronaca = ''; prepara(); }, true);
+        if (finita && !s.finita && !occupato) bottone(Lingua.t('ramino.manoSuccessiva'), () => { B.prossimaMano(stato); selezionate.clear(); cronaca = ''; prepara(); }, true);
         if (mioTurno && s.fase === 'pesca') {
-            bottone('Pesca dal tallone', () => esegui(() => B.pesca(stato, false)), true);
-            bottone(`Raccogli gli scarti (${s.scarti.length})`, () => esegui(() => B.pesca(stato, true))).disabled = !s.scarti.length;
+            bottone(Lingua.t('ramino.pescaTallone'), () => esegui(() => B.pesca(stato, false)), true);
+            bottone(t('raccogli', { n: s.scarti.length }), () => esegui(() => B.pesca(stato, true))).disabled = !s.scarti.length;
         }
         if (mioTurno && s.fase === 'gioca') {
             const scelte = [...selezionate];
-            bottone('Cala la combinazione', () => esegui(() => B.cala(stato, scelte))).disabled = scelte.length < 3;
-            bottone('Scarta la carta selezionata', () => esegui(() => B.scarta(stato, scelte[0]))).disabled = scelte.length !== 1;
-            bottone(ordine === 'valore' ? 'Ordina per seme' : 'Ordina per valore', () => { ordine = ordine === 'valore' ? 'seme' : 'valore'; disegna(); });
+            bottone(Lingua.t('ramino.cala'), () => esegui(() => B.cala(stato, scelte))).disabled = scelte.length < 3;
+            bottone(Lingua.t('ramino.scartaSelezionata'), () => esegui(() => B.scarta(stato, scelte[0]))).disabled = scelte.length !== 1;
+            bottone(Lingua.t(ordine === 'valore' ? 'ramino.ordinaSeme' : 'ramino.ordinaValore'), () => { ordine = ordine === 'valore' ? 'seme' : 'valore'; disegna(); });
         }
         nuova.disabled = inPassaggio; select.disabled = inPassaggio; nomiPulsante.hidden = !due(); nomiPulsante.disabled = inPassaggio;
         const risultati = document.querySelector('#risultati'); risultati.hidden = !finita; risultati.textContent = '';
         if (finita) {
-            const h = document.createElement('h2'); h.textContent = s.finita ? 'Fine della partita' : `Fine della mano ${s.numeroMano}`;
+            const h = document.createElement('h2'); h.textContent = s.finita ? Lingua.t('ramino.fine') : t('fineMano', { n: s.numeroMano });
             const elenco = document.createElement('ul');
-            const etichette = { combinazioni: 'carte calate', puliti: 'burraco puliti', sporchi: 'burraco sporchi', chiusura: 'chiusura', mano: 'carte in mano', pozzetto: 'pozzetto non preso' };
             s.esito.conti.forEach((k, g) => {
                 const li = document.createElement('li');
-                li.textContent = `${nome(g)}: ${k.totale > 0 ? '+' : ''}${k.totale} (${Object.entries(k.dettaglio).filter(([, v]) => v).map(([n, v]) => `${etichette[n]} ${v > 0 ? '+' : ''}${v}`).join(', ') || 'nessun punto'}) · totale ${s.punti[g]}`;
+                const segno = v => `${v > 0 ? '+' : ''}${v}`;
+                const dettaglio = Object.entries(k.dettaglio).filter(([, v]) => v).map(([n, v]) => `${t(`voce.${n}`)} ${segno(v)}`).join(', ') || t('nessunPunto');
+                li.textContent = t('conto', { nome: nome(g), punti: segno(k.totale), dettaglio, totale: s.punti[g] });
                 elenco.appendChild(li);
             });
             risultati.append(h, elenco);
-            if (s.finita) { const p = document.createElement('p'); p.textContent = `Vince ${nome(s.vincitore)}!`; risultati.appendChild(p); }
+            if (s.finita) { const p = document.createElement('p'); p.textContent = t('vince', { nome: nome(s.vincitore) }); risultati.appendChild(p); }
         }
     }
     function descrivi(u) {
         if (!u) return '';
         const chi = nome(u.giocatore);
-        let testo = { tallone: `${chi} pesca dal tallone.`, scarti: `${chi} raccoglie ${u.quante} ${u.quante === 1 ? 'scarto' : 'scarti'}.`, cala: `${chi} cala una combinazione.`,
-            attacca: `${chi} attacca ${u.carta ? C.nome(u.carta) : 'una carta'}.`, scarta: `${chi} scarta ${u.carta ? C.nome(u.carta) : ''}.` }[u.tipo] || '';
-        if (u.pozzetto) testo += ` ${chi} prende il pozzetto${u.pozzetto === 'con lo scarto' ? ' (si gioca dal prossimo turno)' : ''}!`;
-        return testo;
+        const testi = [];
+        if (u.tipo === 'tallone') testi.push(Lingua.t('ramino.pescaDalTallone', { chi }));
+        if (u.tipo === 'scarti') testi.push(Lingua.plurale(u.quante, 'burraco.raccoglie', { chi }));
+        if (u.tipo === 'cala') testi.push(Lingua.t('ramino.calaUna', { chi }));
+        if (u.tipo === 'attacca') testi.push(u.carta ? Lingua.t('ramino.attacca', { chi, carta: C.nome(u.carta) }) : t('attaccaUna', { chi }));
+        if (u.tipo === 'scarta' && u.carta) testi.push(Lingua.t('ramino.scarta', { chi, carta: C.nome(u.carta) }));
+        if (u.pozzetto) testi.push(t(u.pozzetto === 'con lo scarto' ? 'prendePozzettoDopo' : 'prendePozzetto', { chi }));
+        return testi.join(' ');
     }
     function esegui(azione) {
         const prima = stato.turno;
-        if (!azione()) { scrivi(stato.errore); return; }
+        if (!azione()) { scrivi(errore(stato.errore)); return; }
         selezionate = new Set([...selezionate].filter(id => stato.mani[vista].some(c => c.id === id)));
         cronaca = descrivi(stato.ultimo);
         if (stato.turno !== prima || stato.fase === 'fineMano') { selezionate.clear(); prepara(); } else { disegna(); scrivi(`${cronaca} ${invito()}`.trim()); }
     }
     function invito() {
         const s = stato;
-        if (s.fase === 'pesca') return 'Pesca dal tallone o raccogli tutti gli scarti.';
-        return 'Cala, attacca (seleziona una carta e tocca una tua combinazione) e poi scarta.';
+        return t(s.fase === 'pesca' ? 'invitoPesca' : 'invitoGioca');
     }
     function testoFineMano() {
         const e = stato.esito;
         const conto = e.conti.map((k, g) => `${nome(g)} ${k.totale > 0 ? '+' : ''}${k.totale}`).join(', ');
-        return `${e.chiude === null ? 'Mano finita senza chiusura.' : `${nome(e.chiude)} chiude!`} ${conto}.${stato.finita ? ` Vince ${nome(stato.vincitore)}!` : ''}`;
+        const inizio = e.chiude === null ? t('senzaChiusura') : t('chiude', { nome: nome(e.chiude) });
+        return `${inizio} ${conto}.${stato.finita ? ` ${t('vince', { nome: nome(stato.vincitore) })}` : ''}`;
     }
     function pianifica(azione, attesa = 900) {
         const corrente = versione;
@@ -150,17 +171,17 @@
                 inPassaggio = false;
             }
             vista = g; coperto = false; occupato = false; disegna();
-            scrivi(`${cronaca} ${due() ? `${nome(g)}: ` : ''}${invito()}`.trim());
+            scrivi(`${cronaca} ${due() ? t('prefisso', { nome: nome(g), testo: invito() }) : invito()}`.trim());
         } else {
-            coperto = false; disegna(); scrivi(`${cronaca} ${nome(g)} sta giocando…`.trim());
+            coperto = false; disegna(); scrivi(`${cronaca} ${Lingua.t('ramino.staGiocando', { nome: nome(g) })}`.trim());
             pianifica(() => {
                 const prima = stato.tavolo[g].length, pozzetto = stato.pozzettoPreso[g];
                 B.turnoPC(stato);
                 const testi = [];
-                if (stato.tavolo[g].length > prima) testi.push(`${nome(g)} cala ${stato.tavolo[g].length - prima} ${stato.tavolo[g].length - prima === 1 ? 'combinazione' : 'combinazioni'}.`);
-                if (!pozzetto && stato.pozzettoPreso[g]) testi.push(`${nome(g)} prende il pozzetto!`);
-                if (stato.ultimo?.tipo === 'scarta') testi.push(`Scarta ${C.nome(stato.ultimo.carta)}.`);
-                cronaca = testi.join(' ') || `${nome(g)} ha giocato.`;
+                if (stato.tavolo[g].length > prima) testi.push(Lingua.plurale(stato.tavolo[g].length - prima, 'burraco.calaN', { nome: nome(g) }));
+                if (!pozzetto && stato.pozzettoPreso[g]) testi.push(t('prendePozzetto', { chi: nome(g) }));
+                if (stato.ultimo?.tipo === 'scarta') testi.push(Lingua.t('ramino.scartaCarta', { carta: C.nome(stato.ultimo.carta) }));
+                cronaca = testi.join(' ') || t('haGiocato', { nome: nome(g) });
                 prepara();
             });
         }
@@ -173,7 +194,7 @@
     }
     select.addEventListener('change', nuovaPartita);
     nuova.addEventListener('click', nuovaPartita);
-    if (typeof Tavola !== 'undefined') Tavola.opzione({ chiave: 'giochi_js_carte_immagini', etichetta: 'Carte con le immagini anche quando sono piccole',
+    if (typeof Tavola !== 'undefined') Tavola.opzione({ chiave: 'giochi_js_carte_immagini', etichetta: Lingua.t('carte.immaginiPiccole'),
         suCambio: v => { immagini = v; if (stato) disegna(); } });
     document.addEventListener('tavola:schermo', () => { if (stato) disegna(); });
     nomiPulsante.addEventListener('click', async () => { nomi = await Giocatori.chiediNomi(); disegna(); });

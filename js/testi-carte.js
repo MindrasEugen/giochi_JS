@@ -497,7 +497,7 @@ Lingua.aggiungi({
         'ramino.nonValida': 'Cărțile acestea nu formează o chintă sau o terță valide (cel mult un joker).',
         'ramino.tieniUna': 'Trebuie să păstrezi cel puțin o carte de aruncat.',
         'ramino.nienteDaAprire': 'Nimic de deschis.',
-        'ramino.soglia': 'Ca să deschizi îți trebuie cel puțin {soglia} puncte: ai {punti}.',
+        'ramino.soglia': 'Ca să deschizi îți trebuie cel puțin {soglia} de puncte: ai {punti}.',
         'ramino.attaccaDopo': 'Poți atașa doar după ce ai deschis.',
         'ramino.cartaOCombinazione': 'Carte sau combinație nevalidă.',
         'ramino.nonSiAttacca': 'Cartea nu se atașează la această combinație.',
@@ -531,9 +531,9 @@ Lingua.aggiungi({
         'ramino.chiude': '{nome} închide! {conto}',
         'ramino.invitoPesca': 'Trage din pachet sau ia cartea aruncată.',
         'ramino.invitoObbligo': 'Folosește imediat cartea luată dintre cele aruncate.',
-        'ramino.invitoAggiungi': 'Adaugă combinații sau deschide (îți trebuie {soglia} puncte).',
+        'ramino.invitoAggiungi': 'Adaugă combinații sau deschide (îți trebuie {soglia} de puncte).',
         'ramino.invitoAperto': 'Pune jos, atașează (selectează o carte și atinge o combinație) sau aruncă.',
-        'ramino.invitoPrepara': 'Pregătește combinațiile ca să deschizi ({soglia} puncte) sau aruncă.',
+        'ramino.invitoPrepara': 'Pregătește combinațiile ca să deschizi ({soglia} de puncte) sau aruncă.',
         'ramino.partitaFinita': 'Partidă terminată: câștigă {nome}!',
         'ramino.staGiocando': '{nome} joacă…',
         'ramino.prendeScarto': '{nome} ia cartea aruncată.',
@@ -946,5 +946,147 @@ Lingua.aggiungi({
         'italiane.raccogliePunti.tu': { one: 'Du sammelst {n} Punkt ein.', other: 'Du sammelst {n} Punkte ein.' },
         'italiane.vinceCarte.tu': { one: 'Du gewinnst mit {n} Karte!', other: 'Du gewinnst mit {n} Karten!' },
         'italiane.vincePunti.tu': { one: 'Du gewinnst mit {n} Punkt!', other: 'Du gewinnst mit {n} Punkten!' }
+    }
+});
+
+// Tappa 40: testi delle pagine di Scala 40, Ramino e Burraco uguali in più giochi
+Lingua.aggiungi({
+    it: {
+        'ramino.pagina.puntiPenalita': 'Punti di penalità',
+        'ramino.pagina.carteAvversario': 'Carte dell\'avversario',
+        'ramino.pagina.tallone': 'Tallone',
+        'ramino.pagina.ultimoScarto': 'Ultimo scarto',
+        'ramino.pagina.scarto': 'Scarto',
+        'ramino.pagina.combinazioniTavolo': 'Combinazioni sul tavolo',
+        'ramino.pagina.tavoloVuoto': 'Nessuna combinazione sul tavolo',
+        'ramino.pagina.preparate': 'Combinazioni preparate per l\'apertura',
+        'ramino.pagina.azioni': 'Azioni',
+        'ramino.pagina.regolaCombinazioni': 'Due mazzi francesi con 4 jolly (108 carte), due giocatori. Combinazioni: <strong>scala</strong> (almeno 3 carte consecutive dello stesso seme; l’asso va prima del 2 o dopo il re, mai in mezzo) e <strong>tris</strong> (3 o 4 carte dello stesso valore e di semi diversi). Al massimo un jolly per combinazione: sostituisce la carta che manca.',
+        'ramino.pagina.regolaGiocare': 'Per giocare: tocca le carte della mano per selezionarle, poi usa i pulsanti. Per attaccare seleziona una carta e tocca la combinazione sul tavolo.'
+    },
+    en: {
+        'ramino.pagina.puntiPenalita': 'Penalty points',
+        'ramino.pagina.carteAvversario': 'Opponent’s cards',
+        'ramino.pagina.tallone': 'Stock',
+        'ramino.pagina.ultimoScarto': 'Last discard',
+        'ramino.pagina.scarto': 'Discard',
+        'ramino.pagina.combinazioniTavolo': 'Melds on the table',
+        'ramino.pagina.tavoloVuoto': 'No melds on the table',
+        'ramino.pagina.preparate': 'Melds prepared for opening',
+        'ramino.pagina.azioni': 'Actions',
+        'ramino.pagina.regolaCombinazioni': 'Two French decks with 4 jokers (108 cards), two players. Melds: <strong>run</strong> (at least 3 consecutive cards of the same suit; the ace goes before the 2 or after the king, never in the middle) and <strong>set</strong> (3 or 4 cards of the same value in different suits). At most one joker per meld: it replaces the missing card.',
+        'ramino.pagina.regolaGiocare': 'To play: tap the cards in your hand to select them, then use the buttons. To lay off, select a card and tap the meld on the table.'
+    },
+    fr: {
+        'ramino.pagina.puntiPenalita': 'Points de pénalité',
+        'ramino.pagina.carteAvversario': 'Cartes de l’adversaire',
+        'ramino.pagina.tallone': 'Talon',
+        'ramino.pagina.ultimoScarto': 'Dernière défausse',
+        'ramino.pagina.scarto': 'Défausse',
+        'ramino.pagina.combinazioniTavolo': 'Combinaisons sur la table',
+        'ramino.pagina.tavoloVuoto': 'Aucune combinaison sur la table',
+        'ramino.pagina.preparate': 'Combinaisons préparées pour l’ouverture',
+        'ramino.pagina.azioni': 'Actions',
+        'ramino.pagina.regolaCombinazioni': 'Deux jeux de 52 cartes avec 4 jokers (108 cartes), deux joueurs. Combinaisons\u00a0: <strong>suite</strong> (au moins 3 cartes consécutives de la même couleur\u00a0; l’as va avant le 2 ou après le roi, jamais au milieu) et <strong>brelan</strong> (3 ou 4 cartes de même valeur et de couleurs différentes). Un joker au maximum par combinaison\u00a0: il remplace la carte qui manque.',
+        'ramino.pagina.regolaGiocare': 'Pour jouer\u00a0: touche les cartes de ta main pour les sélectionner, puis utilise les boutons. Pour ajouter une carte, sélectionne-la et touche la combinaison sur la table.'
+    },
+    ro: {
+        'ramino.pagina.puntiPenalita': 'Puncte de penalizare',
+        'ramino.pagina.carteAvversario': 'Cărțile adversarului',
+        'ramino.pagina.tallone': 'Pachet',
+        'ramino.pagina.ultimoScarto': 'Ultima carte aruncată',
+        'ramino.pagina.scarto': 'Carte aruncată',
+        'ramino.pagina.combinazioniTavolo': 'Combinații pe masă',
+        'ramino.pagina.tavoloVuoto': 'Nicio combinație pe masă',
+        'ramino.pagina.preparate': 'Combinații pregătite pentru deschidere',
+        'ramino.pagina.azioni': 'Acțiuni',
+        'ramino.pagina.regolaCombinazioni': 'Două pachete franceze cu 4 jokeri (108 cărți), doi jucători. Combinații: <strong>chintă</strong> (cel puțin 3 cărți consecutive de aceeași culoare; asul stă înainte de 2 sau după rege, niciodată la mijloc) și <strong>terță</strong> (3 sau 4 cărți de aceeași valoare și de culori diferite). Cel mult un joker pe combinație: înlocuiește cartea care lipsește.',
+        'ramino.pagina.regolaGiocare': 'Cum se joacă: atinge cărțile din mână ca să le selectezi, apoi folosește butoanele. Ca să atașezi, selectează o carte și atinge combinația de pe masă.'
+    },
+    de: {
+        'ramino.pagina.puntiPenalita': 'Strafpunkte',
+        'ramino.pagina.carteAvversario': 'Karten des Gegners',
+        'ramino.pagina.tallone': 'Stapel',
+        'ramino.pagina.ultimoScarto': 'Zuletzt abgelegte Karte',
+        'ramino.pagina.scarto': 'Ablage',
+        'ramino.pagina.combinazioniTavolo': 'Kombinationen auf dem Tisch',
+        'ramino.pagina.tavoloVuoto': 'Keine Kombination auf dem Tisch',
+        'ramino.pagina.preparate': 'Für das Auslegen vorbereitete Kombinationen',
+        'ramino.pagina.azioni': 'Aktionen',
+        'ramino.pagina.regolaCombinazioni': 'Zwei französische Blätter mit 4 Jokern (108 Karten), zwei Spieler. Kombinationen: <strong>Folge</strong> (mindestens 3 aufeinanderfolgende Karten derselben Farbe; das Ass steht vor der 2 oder nach dem König, nie in der Mitte) und <strong>Satz</strong> (3 oder 4 Karten gleichen Werts in verschiedenen Farben). Höchstens ein Joker pro Kombination: Er ersetzt die fehlende Karte.',
+        'ramino.pagina.regolaGiocare': 'So wird gespielt: Tippe die Karten deiner Hand an, um sie auszuwählen, dann nutze die Knöpfe. Zum Anlegen wähle eine Karte und tippe auf die Kombination auf dem Tisch.'
+    }
+});
+
+// Tappa 40: frasi alla seconda persona quando chi gioca è «Tu» (ADR 0018), per Scala 40, Ramino e Burraco
+Lingua.aggiungi({
+    it: {
+        'ramino.pescaDalTallone.tu': 'Peschi dal tallone.',
+        'ramino.prendeScartoCarta.tu': 'Prendi lo scarto: {carta}.',
+        'ramino.apreCon.tu': 'Apri con {punti} punti.',
+        'ramino.calaUna.tu': 'Cali una combinazione.',
+        'ramino.attacca.tu': 'Attacchi {carta}.',
+        'ramino.scarta.tu': 'Scarti {carta}.',
+        'ramino.chiude.tu': 'Chiudi! {conto}',
+        'ramino.partitaFinita.tu': 'Partita finita: hai vinto!'
+    },
+    en: {
+        'ramino.pescaDalTallone.tu': 'You draw from the stock.',
+        'ramino.prendeScartoCarta.tu': 'You take the discard: {carta}.',
+        'ramino.apreCon.tu': 'You open with {punti} points.',
+        'ramino.calaUna.tu': 'You lay down a meld.',
+        'ramino.attacca.tu': 'You lay off the {carta}.',
+        'ramino.scarta.tu': 'You discard the {carta}.',
+        'ramino.chiude.tu': 'You go out! {conto}',
+        'ramino.partitaFinita.tu': 'Game over: you win!'
+    },
+    fr: {
+        'ramino.pescaDalTallone.tu': 'Tu pioches dans le talon.',
+        'ramino.prendeScartoCarta.tu': 'Tu prends la défausse\u00a0: {carta}.',
+        'ramino.apreCon.tu': 'Tu ouvres avec {punti} points.',
+        'ramino.calaUna.tu': 'Tu poses une combinaison.',
+        'ramino.attacca.tu': 'Tu ajoutes {carta}.',
+        'ramino.scarta.tu': 'Tu défausses {carta}.',
+        'ramino.chiude.tu': 'Tu termines\u00a0! {conto}',
+        'ramino.partitaFinita.tu': 'Partie terminée\u00a0: tu as gagné\u00a0!'
+    },
+    ro: {
+        'ramino.pescaDalTallone.tu': 'Tragi din pachet.',
+        'ramino.prendeScartoCarta.tu': 'Iei cartea aruncată: {carta}.',
+        'ramino.apreCon.tu': 'Deschizi cu {punti} puncte.',
+        'ramino.calaUna.tu': 'Pui jos o combinație.',
+        'ramino.attacca.tu': 'Atașezi {carta}.',
+        'ramino.scarta.tu': 'Arunci {carta}.',
+        'ramino.chiude.tu': 'Închizi! {conto}',
+        'ramino.partitaFinita.tu': 'Partidă terminată: ai câștigat!'
+    },
+    de: {
+        'ramino.pescaDalTallone.tu': 'Du ziehst vom Stapel.',
+        'ramino.prendeScartoCarta.tu': 'Du nimmst die abgelegte Karte: {carta}.',
+        'ramino.apreCon.tu': 'Du legst mit {punti} Punkten aus.',
+        'ramino.calaUna.tu': 'Du legst eine Kombination aus.',
+        'ramino.attacca.tu': 'Du legst {carta} an.',
+        'ramino.scarta.tu': 'Du legst {carta} ab.',
+        'ramino.chiude.tu': 'Du machst Schluss! {conto}',
+        'ramino.partitaFinita.tu': 'Spiel vorbei: Du hast gewonnen!'
+    }
+});
+
+// Tappa 40: avversario che ha già aperto (Scala 40 e Ramino)
+Lingua.aggiungi({
+    it: {
+        'ramino.haAperto': 'ha aperto'
+    },
+    en: {
+        'ramino.haAperto': 'has opened'
+    },
+    fr: {
+        'ramino.haAperto': 'a ouvert'
+    },
+    ro: {
+        'ramino.haAperto': 'a deschis'
+    },
+    de: {
+        'ramino.haAperto': 'hat ausgelegt'
     }
 });

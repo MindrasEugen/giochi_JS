@@ -45,7 +45,7 @@ const scegli = (a, testo) => bottoni(a).find(b => testo.test(b.textContent));
         let giri = 0;
         // setInterval nel DOM minimo non parte da solo: si simulano i giri con il pulsante
         while (a.$('#risultati').hidden) { assert.ok(++giri < 400); a.$('#gira').listeners.click(); }
-        assert.match(a.$('#messaggi').textContent, /Vince|Pareggio/);
+        assert.match(a.$('#messaggi').textContent, /Vince|Hai vinto|Pareggio/);
         assert.equal(a.$('#gira').disabled, true);
         console.log(`OK pagina Guerra ${modalita}: partita completa, 52 carte sempre in gioco`);
     }
@@ -65,7 +65,7 @@ const scegli = (a, testo) => bottoni(a).find(b => testo.test(b.textContent));
             } else if (a.timer.length) a.svuotaTimer(1);
             await attendi();
         }
-        assert.match(a.$('#messaggi').textContent, /Vince/);
+        assert.match(a.$('#messaggi').textContent, /Vince|Hai vinto/);
         console.log(`OK pagina Cambio colore ${modalita}: partita completa, mani altrui coperte`);
     }
 })().catch(errore => { console.error(errore); process.exitCode = 1; });

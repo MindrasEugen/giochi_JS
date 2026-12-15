@@ -25,7 +25,7 @@ const RaminoPagina = (() => {
         function carta(c, opzioniCarta = {}) {
             if (!c.jolly && !opzioniCarta.coperta && semplici()) return Carte.semplice(c);
             if (!c.jolly || opzioniCarta.coperta) return Carte.crea(c, opzioniCarta);
-            const el = document.createElement('span'); el.className = 'carta carta--jolly'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'jolly');
+            const el = document.createElement('span'); el.className = 'carta carta--jolly'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', t('carta.jolly'));
             el.textContent = '★'; return el;
         }
         const ordina = carte => [...carte].sort(ordine === 'valore'
@@ -41,7 +41,8 @@ const RaminoPagina = (() => {
             document.querySelector('#tipoPunti').textContent = t('ramino.tipoPunti', { uscita: s.regole.uscita, mano: s.numeroMano, soglia: s.regole.soglia });
             const avversario = document.querySelector('#avversari'); avversario.textContent = '';
             const zona = document.createElement('div'); zona.className = 'avversario-carte';
-            const titolo = document.createElement('span'); titolo.textContent = `${nome(altro)} · ${s.mani[altro].length} carte${s.aperto[altro] ? ' · ha aperto' : ''}`;
+            const titolo = document.createElement('span'); const carte = Lingua.plurale(s.mani[altro].length, 'italiane.pagina.avversarioCarte', { nome: nome(altro) });
+            titolo.textContent = s.aperto[altro] ? `${carte} · ${t('ramino.haAperto')}` : carte;
             zona.appendChild(titolo);
             const finita = s.fase === 'fineMano';
             ordina(s.mani[altro]).forEach(c => zona.appendChild(carta(c, { coperta: !finita })));

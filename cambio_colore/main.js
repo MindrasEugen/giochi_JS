@@ -14,56 +14,62 @@
     const due = () => select.value.startsWith('due');
     const numero = () => Number(select.value.split('-')[1]);
     const umano = g => (due() ? [0, 1] : [0]).includes(g);
-    const nome = g => due() ? (g < 2 ? nomi[g] : `PC ${g - 1}`) : (g === 0 ? 'Tu' : `PC ${g}`);
+    const nome = g => due() ? (g < 2 ? nomi[g] : `PC ${g - 1}`) : (g === 0 ? Lingua.t('giocatori.tu') : `PC ${g}`);
+    const t = (chiave, valori) => Lingua.t(`cambio_colore.${chiave}`, valori); // testi in cambio_colore/testi.js (Tappa 40)
+    // Nomi di carte e colori nella lingua scelta (CambioColore.nome in funzioni.js resta in italiano per i test)
+    const colore = c => t(`colore.${c}`);
+    const nomeTipo = carta => t(`tipo.${carta.tipo}`);
+    const nomeCarta = carta => carta.tipo === 'numero' ? t('carta', { valore: carta.valore, colore: colore(carta.colore) })
+        : carta.colore ? t('carta', { valore: nomeTipo(carta), colore: colore(carta.colore) }) : nomeTipo(carta);
     const scrivi = testo => { messaggi.textContent = testo; };
     // Una carta: <span class="carta-colore carta-colore--menta"><span class="carta-colore__simbolo">7</span></span>
     function creaCarta(carta, { coperta = false, piccola = false } = {}) {
         const el = document.createElement('span');
         el.className = 'carta-colore';
         if (piccola) el.classList.add('carta-colore--piccola');
-        if (coperta) { el.classList.add('carta-colore--coperta'); el.setAttribute('aria-label', 'Carta coperta'); return el; }
+        if (coperta) { el.classList.add('carta-colore--coperta'); el.setAttribute('aria-label', Lingua.t('carta.coperta')); return el; }
         el.classList.add(`carta-colore--${carta.colore || 'jolly'}`);
-        el.setAttribute('aria-label', C.nome(carta));
+        el.setAttribute('aria-label', nomeCarta(carta));
         const simbolo = document.createElement('span'); simbolo.className = 'carta-colore__simbolo';
         simbolo.textContent = carta.tipo === 'numero' ? carta.valore : SIMBOLI[carta.tipo];
         el.appendChild(simbolo);
-        if (carta.tipo !== 'numero') { const nomeCarta = document.createElement('span'); nomeCarta.className = 'carta-colore__nome'; nomeCarta.textContent = C.NOMI[carta.tipo]; el.appendChild(nomeCarta); }
+        if (carta.tipo !== 'numero') { const scritta = document.createElement('span'); scritta.className = 'carta-colore__nome'; scritta.textContent = nomeTipo(carta); el.appendChild(scritta); }
         return el;
     }
     function descrivi(u) {
         if (!u) return '';
         const chi = nome(u.giocatore);
         if (u.tipo === 'carta') {
-            let testo = `${chi} gioca ${C.nome(u.carta)}.`;
-            if (u.ultimaCarta) testo += ` ${chi}: ultima carta!`;
-            if (u.salta !== undefined) testo += ` ${nome(u.salta)} salta il turno.`;
-            if (u.pesca) testo += ` ${nome(u.pesca.giocatore)} pesca ${u.pesca.quante} carte e salta il turno.`;
-            return testo;
+            const testi = [t('gioca', { chi, carta: nomeCarta(u.carta) })];
+            if (u.ultimaCarta) testi.push(t('ultimaCarta', { chi }));
+            if (u.salta !== undefined) testi.push(t('salta', { chi: nome(u.salta) }));
+            if (u.pesca) testi.push(t('pescaSalta', { chi: nome(u.pesca.giocatore), n: u.pesca.quante }));
+            return testi.join(' ');
         }
-        if (u.tipo === 'colore') return `${chi} sceglie il colore ${u.colore}.${u.pesca ? ` ${nome(u.pesca.giocatore)} pesca ${u.pesca.quante} carte e salta il turno.` : ''}`;
-        if (u.tipo === 'pesca') return `${chi} pesca una carta${u.passa ? ' e passa' : ''}.`;
-        if (u.tipo === 'passa') return `${chi} passa.`;
+        if (u.tipo === 'colore') return [t('sceglie', { chi, colore: colore(u.colore) }), u.pesca ? t('pescaSalta', { chi: nome(u.pesca.giocatore), n: u.pesca.quante }) : ''].join(' ').trim();
+        if (u.tipo === 'pesca') return t(u.passa ? 'pescaPassa' : 'pescaUna', { chi });
+        if (u.tipo === 'passa') return t('passa', { chi });
         return '';
     }
     function disegna() {
         const s = stato;
-        document.querySelector('#nomeP0').textContent = 'Tocca a'; document.querySelector('#puntiP0').textContent = s.finita ? '—' : nome(s.turno);
-        document.querySelector('#nomeP1').textContent = 'Carte nel mazzo'; document.querySelector('#puntiP1').textContent = s.mazzo.length;
-        document.querySelector('#tipoPunti').textContent = `Verso del gioco: ${s.verso === 1 ? 'orario' : 'antiorario'}`;
+        document.querySelector('#nomeP0').textContent = t('toccaA'); document.querySelector('#puntiP0').textContent = s.finita ? '—' : nome(s.turno);
+        document.querySelector('#nomeP1').textContent = t('carteMazzo'); document.querySelector('#puntiP1').textContent = s.mazzo.length;
+        document.querySelector('#tipoPunti').textContent = t(s.verso === 1 ? 'orario' : 'antiorario');
         const avversari = document.querySelector('#avversari'); avversari.textContent = '';
         s.mani.forEach((carte, g) => {
             if (g === vista) return;
             const zona = document.createElement('div'); zona.className = 'avversario-carte';
             if (g === s.turno && !s.finita) zona.classList.add('avversario-carte--turno');
-            const titolo = document.createElement('span'); titolo.textContent = `${nome(g)} · ${carte.length} ${carte.length === 1 ? 'carta' : 'carte'}`;
+            const titolo = document.createElement('span'); titolo.textContent = Lingua.plurale(carte.length, 'italiane.pagina.avversarioCarte', { nome: nome(g) });
             zona.appendChild(titolo);
             carte.slice(0, 8).forEach(() => zona.appendChild(creaCarta(null, { coperta: true, piccola: true })));
             avversari.appendChild(zona);
         });
         const scarti = document.querySelector('#scarti'); scarti.textContent = ''; scarti.appendChild(creaCarta(C.cima(s)));
-        const colore = document.querySelector('#coloreAttivo'); colore.textContent = `Colore: ${s.colore}`; colore.className = `colore-attivo colore-attivo--${s.colore}`;
-        document.querySelector('#mazzoRimasto').textContent = `${s.mazzo.length} carte nel mazzo`;
-        document.querySelector('#titoloMano').textContent = coperto ? 'Mano coperta' : due() ? `Mano di ${nome(vista)}` : 'La tua mano';
+        const etichettaColore = document.querySelector('#coloreAttivo'); etichettaColore.textContent = t('coloreAttivo', { colore: colore(s.colore) }); etichettaColore.className = `colore-attivo colore-attivo--${s.colore}`;
+        document.querySelector('#mazzoRimasto').textContent = Lingua.plurale(s.mazzo.length, 'cambio_colore.mazzoRimasto');
+        document.querySelector('#titoloMano').textContent = coperto ? Lingua.t('carte.manoCoperta') : due() ? Lingua.t('carte.manoDi', { nome: nome(vista) }) : Lingua.t('carte.tuaMano');
         const attivo = !occupato && !coperto && !s.finita && umano(s.turno);
         const legali = attivo ? C.mosseLegali(s) : [];
         mano.textContent = '';
@@ -72,7 +78,7 @@
             const bottone = document.createElement('button'); bottone.type = 'button'; bottone.className = 'carta-pulsante';
             bottone.appendChild(creaCarta(carta, { coperta: coperto }));
             bottone.disabled = !legali.some(m => m.carta === i);
-            bottone.setAttribute('aria-label', coperto ? 'Carta coperta' : `Gioca ${C.nome(carta)}`);
+            bottone.setAttribute('aria-label', coperto ? Lingua.t('carta.coperta') : t('giocaCarta', { carta: nomeCarta(carta) }));
             if (s.pescata === i && !coperto) bottone.classList.add('carta-pulsante--pescata');
             bottone.addEventListener('click', () => applica({ carta: i }));
             mano.appendChild(bottone);
@@ -80,8 +86,8 @@
         opzioni.textContent = '';
         legali.filter(m => m.carta === undefined).forEach(m => {
             const bottone = document.createElement('button'); bottone.type = 'button'; bottone.className = 'pulsante pulsante--secondario scelta-presa';
-            if (m.colore) { bottone.classList.add('scelta-colore', `scelta-colore--${m.colore}`); bottone.textContent = `Colore ${m.colore}`; }
-            else bottone.textContent = m.pesca ? 'Pesca una carta' : 'Passa';
+            if (m.colore) { bottone.classList.add('scelta-colore', `scelta-colore--${m.colore}`); bottone.textContent = t('sceltaColore', { colore: colore(m.colore) }); }
+            else bottone.textContent = t(m.pesca ? 'pescaPulsante' : 'passaPulsante');
             bottone.addEventListener('click', () => applica(m));
             opzioni.appendChild(bottone);
         });
@@ -89,9 +95,9 @@
         const risultati = document.querySelector('#risultati');
         risultati.hidden = !s.finita; risultati.textContent = '';
         if (s.finita) {
-            const h = document.createElement('h2'); h.textContent = 'Fine della partita';
+            const h = document.createElement('h2'); h.textContent = t('fine');
             const elenco = document.createElement('ul');
-            s.mani.forEach((carte, g) => { const li = document.createElement('li'); li.textContent = `${nome(g)}: ${carte.length ? `${carte.length} carte rimaste` : 'nessuna carta, vince!'}`; elenco.appendChild(li); });
+            s.mani.forEach((carte, g) => { const li = document.createElement('li'); li.textContent = carte.length ? Lingua.plurale(carte.length, 'cambio_colore.rimaste', { nome: nome(g) }) : t('nessuna', { nome: nome(g) }); elenco.appendChild(li); });
             risultati.append(h, elenco);
         }
     }
@@ -109,7 +115,7 @@
     async function prepara() {
         const corrente = versione, s = stato;
         occupato = true; coperto = due();
-        if (s.finita) { coperto = false; disegna(); scrivi(`${cronaca} Vince ${nome(s.vincitore)}!`); return; }
+        if (s.finita) { coperto = false; disegna(); scrivi(`${cronaca} ${t('vince', { nome: nome(s.vincitore) })}`); return; }
         const g = s.turno;
         if (umano(g)) {
             // Stessa persona che continua (scelta del colore o carta pescata): niente passaggio
@@ -121,10 +127,10 @@
                 inPassaggio = false;
             }
             vista = g; coperto = false; occupato = false; disegna();
-            const invito = s.sceltaColore !== null ? 'Scegli il nuovo colore.' : s.pescata !== null ? 'Puoi giocare la carta pescata oppure passare.' : 'Gioca una carta o pesca.';
-            scrivi(`${cronaca} ${due() ? `${nome(g)}: ` : ''}${invito}`.trim());
+            const invito = t(s.sceltaColore !== null ? 'invitoColore' : s.pescata !== null ? 'invitoPescata' : 'invito');
+            scrivi(`${cronaca} ${due() ? t('prefisso', { nome: nome(g), testo: invito }) : invito}`.trim());
         } else {
-            disegna(); scrivi(`${cronaca} ${nome(g)} sta giocando…`.trim());
+            disegna(); scrivi(`${cronaca} ${t('staGiocando', { nome: nome(g) })}`.trim());
             pianifica(() => applica(C.mossaPC(stato)));
         }
     }

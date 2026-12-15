@@ -10,24 +10,35 @@
     let stato, timer = null, versione = 0, coperto = true, occupato = true, inPassaggio = false, vista = 0, cronaca = '';
     let nomi = Giocatori.leggiNomi();
     const due = () => select.value === 'due';
-    const nome = g => due() ? nomi[g] : g === 0 ? 'Tu' : 'Computer';
+    const nome = g => due() ? nomi[g] : Lingua.t(g === 0 ? 'giocatori.tu' : 'giocatori.computer');
+    const t = (chiave, valori) => Lingua.t(`poker.${chiave}`, valori); // testi in poker/testi.js (Tappa 40)
+    // Nome della combinazione nella lingua scelta (Poker.valutaMano lo dà in italiano): la scala colore all'asso è la scala reale
+    const nomeMano = m => t(`mano.${m.categoria === 8 && m.punteggio[1] === 14 ? 'reale' : m.categoria}`);
+    // Le etichette di Poker.etichettaMossa (poker/funzioni.js) restano in italiano per i test: qui quelle tradotte
+    function etichetta(s, m) {
+        if (m.prossima) return t('mossa.prossima');
+        if (m.lascia) return t('mossa.lascia');
+        if (m.passa) return t('mossa.passa');
+        if (m.chiama) return t('mossa.vedi', { n: m.chiama });
+        const tutto = m.rilancia === s.puntate[s.turno] + s.fiches[s.turno];
+        return t(tutto ? 'mossa.tutto' : s.puntate[1 - s.turno] ? 'mossa.rilancia' : 'mossa.punta', { n: m.rilancia });
+    }
     const umano = g => due() || g === 0;
     const scrivi = testo => { messaggi.textContent = testo; };
-    const FASI = { preflop: 'prima del flop', flop: 'flop', turn: 'turn', river: 'river', fine: 'fine della mano' };
     function descrivi(u) {
         if (!u) return '';
         const chi = nome(u.giocatore);
-        if (u.azione === 'lascia') return `${chi} lascia.`;
-        if (u.azione === 'passa') return `${chi} passa.`;
-        if (u.azione === 'chiama') return `${chi} vede ${u.quanto}.`;
-        return u.tutto ? `${chi} mette tutto: ${u.totale}.` : `${chi} punta ${u.totale}.`;
+        if (u.azione === 'lascia') return t('lascia', { chi });
+        if (u.azione === 'passa') return t('passa', { chi });
+        if (u.azione === 'chiama') return t('vede', { chi, n: u.quanto });
+        return t(u.tutto ? 'tutto' : 'punta', { chi, n: u.totale });
     }
     function disegna() {
         const s = stato, altro = 1 - vista, fine = s.fase === 'fine';
-        for (const g of [0, 1]) { document.querySelector(`#nomeP${g}`).textContent = `${nome(g)}${g === s.mazziere ? ' (mazziere)' : ''}`; document.querySelector(`#puntiP${g}`).textContent = s.fiches[g]; }
-        document.querySelector('#tipoPunti').textContent = `Fiches · mano ${s.numeroMano} · bui ${P.PICCOLO}/${P.GRANDE} · ${FASI[s.fase]}`;
+        for (const g of [0, 1]) { document.querySelector(`#nomeP${g}`).textContent = g === s.mazziere ? t('mazziere', { nome: nome(g) }) : nome(g); document.querySelector(`#puntiP${g}`).textContent = s.fiches[g]; }
+        document.querySelector('#tipoPunti').textContent = t('tipoPunti', { mano: s.numeroMano, piccolo: P.PICCOLO, grande: P.GRANDE, fase: t(`fase.${s.fase}`) });
         document.querySelector('#titoloAltro').textContent = nome(altro);
-        document.querySelector('#titoloMio').textContent = coperto ? 'Carte coperte' : due() ? `Carte di ${nome(vista)}` : 'Le tue carte';
+        document.querySelector('#titoloMio').textContent = coperto ? t('carteCoperte') : due() ? t('carteDi', { nome: nome(vista) }) : t('tueCarte');
         const mostraAltro = fine && s.esito?.mostrate;
         const carteAltro = document.querySelector('#carteAltro'); carteAltro.textContent = '';
         s.mani[altro].forEach(c => carteAltro.appendChild(Carte.crea(c, { coperta: !mostraAltro })));
@@ -35,8 +46,8 @@
         s.mani[vista].forEach(c => mie.appendChild(Carte.crea(c, { coperta: coperto && !mostraAltro })));
         const tavolo = document.querySelector('#carteTavolo'); tavolo.textContent = '';
         s.tavolo.forEach(c => tavolo.appendChild(Carte.crea(c)));
-        document.querySelector('#piatto').textContent = fine ? '' : `Piatto: ${s.piatto}`;
-        const testoPuntata = g => fine ? (mostraAltro ? s.mostrate[g].nome : '') : s.puntate[g] ? `Puntata: ${s.puntate[g]}` : '';
+        document.querySelector('#piatto').textContent = fine ? '' : t('piatto', { n: s.piatto });
+        const testoPuntata = g => fine ? (mostraAltro ? nomeMano(s.mostrate[g]) : '') : s.puntate[g] ? t('puntata', { n: s.puntate[g] }) : '';
         document.querySelector('#puntataAltro').textContent = testoPuntata(altro);
         document.querySelector('#puntataMia').textContent = testoPuntata(vista);
         opzioni.textContent = '';
@@ -44,7 +55,7 @@
         const attivo = !occupato && !s.finita && (fine || (!coperto && umano(s.turno)));
         if (attivo) P.mosseLegali(s).forEach(m => {
             const bottone = document.createElement('button'); bottone.type = 'button'; bottone.className = 'pulsante pulsante--secondario scelta-presa';
-            bottone.textContent = P.etichettaMossa(s, m);
+            bottone.textContent = etichetta(s, m);
             bottone.addEventListener('click', () => applica(m));
             opzioni.appendChild(bottone);
         });
@@ -52,16 +63,16 @@
         const risultati = document.querySelector('#risultati');
         risultati.hidden = !s.finita; risultati.textContent = '';
         if (s.finita) {
-            const h = document.createElement('h2'); h.textContent = 'Fine della partita';
-            const p = document.createElement('p'); p.textContent = `Vince ${nome(s.vincitorePartita)} dopo ${s.numeroMano} mani, con tutte le ${2 * P.FICHES} fiches.`;
+            const h = document.createElement('h2'); h.textContent = t('fine');
+            const p = document.createElement('p'); p.textContent = Lingua.plurale(s.numeroMano, 'poker.vincePartita', { nome: nome(s.vincitorePartita), fiches: 2 * P.FICHES });
             risultati.append(h, p);
         }
     }
     function testoFine() {
         const s = stato, e = s.esito;
-        if (!e.mostrate) return `${nome(e.vincitori[0])} ${e.vincitori[0] === 0 && !due() ? 'vinci' : 'vince'} il piatto di ${e.piatto}.`;
-        const mani = s.mostrate.map((m, g) => `${nome(g)}: ${m.nome}`).join(' · ');
-        return `${mani}. ${e.vincitori.length === 2 ? `Piatto diviso (${e.piatto}).` : `${nome(e.vincitori[0])} ${e.vincitori[0] === 0 && !due() ? 'vinci' : 'vince'} ${e.piatto} fiches.`}`;
+        if (!e.mostrate) return t('vincePiatto', { nome: nome(e.vincitori[0]), n: e.piatto });
+        const mani = s.mostrate.map((m, g) => t('manoDi', { nome: nome(g), mano: nomeMano(m) })).join(' · ');
+        return `${mani}. ${e.vincitori.length === 2 ? t('diviso', { n: e.piatto }) : t('vinceFiches', { nome: nome(e.vincitori[0]), n: e.piatto })}`;
     }
     function applica(mossa) {
         if (!mossa || !P.gioca(stato, mossa)) return;
@@ -77,7 +88,7 @@
     async function prepara() {
         const corrente = versione, s = stato;
         occupato = true; coperto = due();
-        if (s.finita) { coperto = false; disegna(); scrivi(`${cronaca} Partita finita: vince ${nome(s.vincitorePartita)}!`.trim()); return; }
+        if (s.finita) { coperto = false; disegna(); scrivi(`${cronaca} ${t('partitaFinita', { nome: nome(s.vincitorePartita) })}`.trim()); return; }
         if (s.fase === 'fine') { occupato = false; coperto = due() && !s.esito.mostrate; disegna(); scrivi(`${cronaca} ${testoFine()}`.trim()); return; }
         const g = s.turno;
         if (umano(g)) {
@@ -89,10 +100,10 @@
             }
             vista = g; coperto = false; occupato = false; disegna();
             const chiamata = P.daChiamare(s, g);
-            const invito = chiamata ? `per vedere servono ${Math.min(chiamata, s.fiches[g])} fiches.` : 'puoi passare o puntare.';
-            scrivi(`${cronaca} ${due() ? `${nome(g)}: ${invito}` : invito[0].toUpperCase() + invito.slice(1)}`.trim());
+            const invito = chiamata ? t('invitoVedi', { n: Math.min(chiamata, s.fiches[g]) }) : t('invitoPassa');
+            scrivi(`${cronaca} ${due() ? t('prefisso', { nome: nome(g), testo: invito }) : invito}`.trim());
         } else {
-            coperto = false; disegna(); scrivi(`${cronaca} ${nome(g)} sta pensando…`.trim());
+            coperto = false; disegna(); scrivi(`${cronaca} ${t('staPensando', { nome: nome(g) })}`.trim());
             pianifica(() => applica(P.mossaPC(stato)));
         }
     }

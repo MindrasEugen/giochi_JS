@@ -9,7 +9,8 @@
     const messaggi = document.querySelector('#messaggi');
     let stato, timer = null, nomi = Giocatori.leggiNomi();
     const due = () => select.value === 'due';
-    const nome = g => due() ? nomi[g] : g === 0 ? 'Tu' : 'Computer';
+    const t = (chiave, valori) => Lingua.t(`guerra.${chiave}`, valori); // testi in guerra/testi.js (Tappa 40)
+    const nome = g => due() ? nomi[g] : Lingua.t(g === 0 ? 'giocatori.tu' : 'giocatori.computer');
     function disegna() {
         const s = stato;
         for (const g of [0, 1]) {
@@ -21,26 +22,27 @@
             (s.ultimo?.scontri || []).forEach(scontro => zona.appendChild(Carte.crea(scontro[g])));
             if (!s.ultimo) zona.appendChild(Carte.crea({ tipo: 'francese' }, { coperta: true }));
         }
-        document.querySelector('#tipoPunti').textContent = `Carte nel mazzo · battaglia ${s.battaglie} di ${G.LIMITE}`;
+        document.querySelector('#tipoPunti').textContent = t('tipoPunti', { n: s.battaglie, limite: G.LIMITE });
         gira.disabled = s.finita || timer !== null;
-        automatico.textContent = timer !== null ? 'Ferma' : 'Gioca fino alla fine';
+        automatico.textContent = t(timer !== null ? 'ferma' : 'automatico');
         automatico.disabled = s.finita;
         nomiPulsante.hidden = !due();
         const risultati = document.querySelector('#risultati');
         risultati.hidden = !s.finita; risultati.textContent = '';
         if (s.finita) {
-            const h = document.createElement('h2'); h.textContent = 'Fine della partita';
+            const h = document.createElement('h2'); h.textContent = t('fine');
             const p = document.createElement('p');
-            p.textContent = `${nome(0)}: ${s.mazzi[0].length} carte · ${nome(1)}: ${s.mazzi[1].length} carte, dopo ${s.battaglie} battaglie.`;
+            p.textContent = Lingua.plurale(s.battaglie, 'guerra.riepilogo', { nome0: nome(0), c0: s.mazzi[0].length, nome1: nome(1), c1: s.mazzi[1].length });
             risultati.append(h, p);
         }
     }
     function racconta() {
         const s = stato, u = s.ultimo;
-        if (!u) return 'Premi Gira le carte per cominciare.';
+        if (!u) return t('inizio');
         const [a, b] = u.scontri.at(-1).map(c => Mazzo.nome(c));
-        let testo = `${u.guerre ? `Guerra${u.guerre > 1 ? ` ×${u.guerre}` : ''}! ` : ''}${a} contro ${b}: ${nome(u.vincitore)} ${u.vincitore === 0 && !due() ? 'prendi' : 'prende'} ${u.prese} carte.`;
-        if (s.finita) testo += s.vincitore === null ? ' Pareggio!' : ` Vince ${nome(s.vincitore)}!`;
+        let testo = Lingua.plurale(u.prese, 'guerra.battaglia', { a, b, nome: nome(u.vincitore) });
+        if (u.guerre) testo = `${u.guerre > 1 ? t('guerre', { n: u.guerre }) : t('guerra')} ${testo}`;
+        if (s.finita) testo += ` ${s.vincitore === null ? t('pareggio') : t('vince', { nome: nome(s.vincitore) })}`;
         return testo;
     }
     function battaglia() { G.gira(stato); if (stato.finita) ferma(); disegna(); messaggi.textContent = racconta(); }
