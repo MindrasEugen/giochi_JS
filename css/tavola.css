@@ -553,3 +553,15 @@ body.con-tavola:has(#contenitore_gioco > .tabellone) .azioni {
     transition: none;
   }
 }
+
+/* Selettore della lingua nelle pagine dei giochi (Tappa 37) */
+@media (min-width: 600px) {
+  #contenitore_gioco > [data-selettore-lingua] {
+    display: flex;
+    width: fit-content;
+    margin-top: calc(-1 * (var(--area-minima) + var(--spazio-3)));
+    margin-right: 0;
+    margin-bottom: var(--spazio-3);
+    margin-left: auto;
+  }
+}

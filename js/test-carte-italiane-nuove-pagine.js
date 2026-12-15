@@ -37,7 +37,7 @@ async function verifica(cartella) {
     });
     const esegui = codice => vm.runInContext(codice, contesto);
     const carica = f => esegui(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
-    for (const f of ['js/mazzo.js', 'js/carte.js', ...gioco.file, 'js/carte-italiane-pagina.js', `${cartella}/funzioni.js`]) carica(f);
+    for (const f of ['js/lingua.js', 'js/testi-comuni.js', 'js/testi-carte.js', 'js/mazzo.js', 'js/carte.js', ...gioco.file, 'js/carte-italiane-pagina.js', `${cartella}/funzioni.js`]) carica(f);
     // Mescolamento ripetibile e accesso allo stato creato dalla pagina
     esegui(`let n = 321; Math.random = () => { n = (Math.imul(n, 1664525) + 1013904223) >>> 0; return n / 4294967296; };
         const originale = CarteItalianePagina.avvia;

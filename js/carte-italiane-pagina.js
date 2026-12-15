@@ -20,15 +20,18 @@ const CarteItalianePagina = (() => {
         let nomi = Giocatori.leggiNomi();
         const due = () => select.value === 'due';
         const posti = () => stato.mani.length;
+        // Testi nella lingua scelta (js/testi-carte.js, Tappa 37)
+        const t = (chiave, valori) => Lingua.t(chiave, valori);
+        const tu = () => t('giocatori.tu');
         function nome(i) {
-            if (posti() === 5) return ['Tu', 'PC 1', 'PC 2', 'PC 3', 'PC 4'][i];
-            if (posti() === 4) return due() ? [nomi[0], nomi[1], `Compagno PC di ${nomi[0]}`, `Compagno PC di ${nomi[1]}`][i]
-                : ['Tu', 'Avversario PC 1', 'Compagno PC', 'Avversario PC 2'][i];
-            return due() ? nomi[i] : ['Tu', 'Computer'][i];
+            if (posti() === 5) return i === 0 ? tu() : t('italiane.pc', { n: i });
+            if (posti() === 4) return due() ? [nomi[0], nomi[1], t('italiane.compagnoPCdi', { nome: nomi[0] }), t('italiane.compagnoPCdi', { nome: nomi[1] })][i]
+                : [tu(), t('italiane.avversarioPC', { n: 1 }), t('italiane.compagnoPC'), t('italiane.avversarioPC', { n: 2 })][i];
+            return due() ? nomi[i] : [tu(), t('giocatori.computer')][i];
         }
         // Nome di una squadra (a 2 posti coincide con il giocatore)
         function etichetta(i) {
-            if (posti() === 4) return due() ? `${nomi[i]} + compagno PC` : i === 0 ? 'Tu + Compagno PC' : 'Avversari PC';
+            if (posti() === 4) return due() ? t('italiane.squadraConPC', { nome: nomi[i] }) : t(i === 0 ? 'italiane.tuConCompagno' : 'italiane.avversariPC');
             return nome(i);
         }
         const umani = () => due() ? [0, 1] : [0];
@@ -51,9 +54,9 @@ const CarteItalianePagina = (() => {
                     : config.briscola || stato.finita ? risultati.punti[i] : stato.catturate[i].length;
             }
             document.querySelector('#tipoPunti').textContent = tabellone ? tabellone.tipo
-                : config.briscola ? 'Punti delle prese' : stato.finita ? (config.ruba ? 'Carte raccolte' : 'Punti della smazzata') : 'Carte raccolte (conteggio provvisorio)';
+                : t(config.briscola ? 'italiane.puntiPrese' : stato.finita ? (config.ruba ? 'italiane.carteRaccolte' : 'italiane.puntiSmazzata') : 'italiane.provvisorio');
             document.querySelector('#rimaste').textContent = stato.mazzo.length;
-            document.querySelector('#titoloMano').textContent = coperto ? 'Mano coperta' : due() ? `Mano di ${nome(vista())}` : 'La tua mano';
+            document.querySelector('#titoloMano').textContent = coperto ? t('carte.manoCoperta') : due() ? t('carte.manoDi', { nome: nome(vista()) }) : t('carte.tuaMano');
             const avversari = document.querySelector('#avversari'); avversari.textContent = '';
             stato.mani.forEach((carte, i) => {
                 if (i === vista()) return;
@@ -75,7 +78,7 @@ const CarteItalianePagina = (() => {
                 if (i === selezionata) immagine.classList.add('carta--selezionata');
                 bottone.appendChild(immagine);
                 bottone.disabled = occupato || coperto || stato.finita || !umano() || !giocabili.has(i);
-                bottone.setAttribute('aria-label', coperto ? 'Carta coperta' : `Gioca ${Mazzo.nome(carta)}`);
+                bottone.setAttribute('aria-label', coperto ? t('carta.coperta') : t('italiane.giocaCarta', { carta: Mazzo.nome(carta) }));
                 bottone.setAttribute('aria-pressed', String(i === selezionata));
                 bottone.addEventListener('click', () => scegli(i)); mano.appendChild(bottone);
             });
@@ -90,7 +93,7 @@ const CarteItalianePagina = (() => {
             document.querySelector('#tavoloVuoto').hidden = stato.tavolo.length > 0;
             const riquadro = document.querySelector('#briscola'); riquadro.textContent = '';
             const info = config.info ? config.info(stato, aiuti)
-                : config.briscola ? { testo: `Briscola: ${stato.briscola.seme}${stato.mazzo.length ? '' : ' · tallone esaurito'}`, carta: stato.mazzo.length ? stato.briscola : null } : null;
+                : config.briscola ? { testo: t(stato.mazzo.length ? 'italiane.briscola' : 'italiane.briscolaEsaurito', { seme: t(`carta.seme.${stato.briscola.seme}`) }), carta: stato.mazzo.length ? stato.briscola : null } : null;
             riquadro.hidden = !info;
             if (info) {
                 const testo = document.createElement('p'); testo.textContent = info.testo; riquadro.appendChild(testo);
@@ -100,7 +103,7 @@ const CarteItalianePagina = (() => {
             stato.catturate.forEach((carte, i) => {
                 const zona = document.createElement('div'); zona.className = 'mazzetto-carte';
                 const chi = stato.catturate.length === posti() ? nome(i) : etichetta(i);
-                const titolo = document.createElement('p'); titolo.textContent = `${chi}: ${carte.length} carte${stato.scope ? ` · ${stato.scope[i]} scope` : ''}`;
+                const titolo = document.createElement('p'); titolo.textContent = Lingua.plurale(carte.length, 'italiane.mazzetto', { chi }) + (stato.scope ? ` · ${Lingua.plurale(stato.scope[i], 'italiane.scope')}` : '');
                 zona.appendChild(titolo);
                 if (carte.length) zona.appendChild(Carte.crea(carte.at(-1), { coperta: !config.ruba }));
                 pile.appendChild(zona);
@@ -113,8 +116,8 @@ const CarteItalianePagina = (() => {
             };
             if (selezionata !== null && attivo) {
                 legali.filter(m => m.carta === selezionata).forEach(m => bottoneOpzione(
-                    m.ruba !== undefined ? `Ruba il mazzetto di ${nome(m.ruba)} (${stato.catturate[m.ruba].length} carte)`
-                        : m.presa.length ? `Prendi ${m.presa.map(i => Mazzo.nome(stato.tavolo[i])).join(' + ')}` : 'Posa sul tavolo',
+                    m.ruba !== undefined ? Lingua.plurale(stato.catturate[m.ruba].length, 'italiane.ruba', { nome: nome(m.ruba) })
+                        : m.presa.length ? t('italiane.prendi', { carte: m.presa.map(i => Mazzo.nome(stato.tavolo[i])).join(' + ') }) : t('italiane.posa'),
                     () => { if (!occupato && !coperto) applica(m); }));
             } else if (attivo && legali.length && !giocabili.size) {
                 // Mosse senza carta: asta, scelta del seme
@@ -127,15 +130,16 @@ const CarteItalianePagina = (() => {
             nuova.disabled = inPassaggio; select.disabled = inPassaggio; nomiPulsante.disabled = occupato || inPassaggio;
             const dettagli = document.querySelector('#risultati'); dettagli.textContent = ''; dettagli.hidden = !stato.finita;
             if (stato.finita) {
-                const titolo = document.createElement('h2'); titolo.textContent = 'Conteggio finale'; dettagli.appendChild(titolo);
+                const titolo = document.createElement('h2'); titolo.textContent = t('italiane.conteggioFinale'); dettagli.appendChild(titolo);
                 const elenco = document.createElement('ul');
                 const righe = config.righeFinali ? config.righeFinali(stato, risultati, aiuti) : [0, 1].map(i => {
-                    let testo = `${etichetta(i)}: ${risultati.punti[i]} ${config.ruba ? 'carte' : 'punti'}`;
+                    let testo = Lingua.plurale(risultati.punti[i], config.ruba ? 'italiane.rigaCarte' : 'italiane.rigaPunti', { chi: etichetta(i) });
                     if (!config.briscola && !config.ruba) {
                         const d = risultati.dettaglio[i], valori = risultati.dati[i];
-                        testo += ` — scope ${d.scope}, carte ${d.carte} (${valori.carte}), denari ${d.denari} (${valori.denari}), settebello ${d.settebello}, primiera ${d.primiera} (valore ${valori.primiera})`;
-                        if (stato.variante === 'scopone') testo += `, napola ${d.napola}`;
-                        if (stato.variante === 'cirulla') testo += `, grande ${d.grande}, piccola ${d.piccola}`;
+                        testo += t('italiane.dettaglio', { scope: d.scope, carte: d.carte, valoreCarte: valori.carte, denari: d.denari,
+                            valoreDenari: valori.denari, settebello: d.settebello, primiera: d.primiera, valorePrimiera: valori.primiera });
+                        if (stato.variante === 'scopone') testo += t('italiane.napola', { n: d.napola });
+                        if (stato.variante === 'cirulla') testo += t('italiane.grandePiccola', { grande: d.grande, piccola: d.piccola });
                         testo += '.';
                     }
                     return testo;
@@ -149,7 +153,7 @@ const CarteItalianePagina = (() => {
             const mosse = motore.mosseLegali(stato).filter(m => m.carta === indice);
             if (mosse.length === 1) { applica(mosse[0]); return; }
             if (!mosse.length) return;
-            selezionata = indice; disegna(); scrivi('Questa carta permette più prese: scegli quale effettuare.');
+            selezionata = indice; disegna(); scrivi(t('italiane.piuPrese'));
             opzioni.querySelector('button')?.focus();
         }
         function applica(mossa) {
@@ -157,12 +161,12 @@ const CarteItalianePagina = (() => {
             const io = stato.turno, carta = mossa.carta !== undefined ? stato.mani[io][mossa.carta] : null;
             const testoMossa = carta ? '' : etichettaMossa(mossa);
             if (!motore.gioca(stato, mossa)) return;
-            cronaca = carta ? `${nome(io)} gioca ${Mazzo.nome(carta)}.` : `${nome(io)}: ${testoMossa}.`;
+            cronaca = carta ? t('italiane.giocaLaCarta', { nome: nome(io), carta: Mazzo.nome(carta) }) : t('italiane.mossa', { nome: nome(io), mossa: testoMossa });
             if (carta && !aGiro) {
-                if (stato.ultimo.ruba) cronaca += ' Mazzetto rubato!';
-                else if (stato.ultimo.scopa) cronaca += ' Scopa!';
-                else if (stato.ultimo.prese.length) cronaca += ` Prende ${stato.ultimo.prese.length} carte dal tavolo.`;
-                else cronaca += ' La carta resta sul tavolo.';
+                if (stato.ultimo.ruba) cronaca += ` ${t('italiane.mazzettoRubato')}`;
+                else if (stato.ultimo.scopa) cronaca += ` ${t('italiane.scopa')}`;
+                else if (stato.ultimo.prese.length) cronaca += ` ${Lingua.plurale(stato.ultimo.prese.length, 'italiane.prendeDalTavolo')}`;
+                else cronaca += ` ${t('italiane.restaSulTavolo')}`;
             }
             const extra = config.descrivi?.(stato, aiuti);
             if (extra) cronaca += ` ${extra}`;
@@ -179,13 +183,14 @@ const CarteItalianePagina = (() => {
                 coperto = true; disegna();
                 const risultato = motore.risultato(stato);
                 scrivi(config.messaggioFinale ? config.messaggioFinale(stato, risultato, aiuti)
-                    : risultato.vincitore === null ? 'Smazzata conclusa in pareggio.' : `Vince ${etichetta(risultato.vincitore)} con ${risultato.punti[risultato.vincitore]} ${config.ruba ? 'carte' : 'punti'}!`);
+                    : risultato.vincitore === null ? t('italiane.pareggio')
+                        : Lingua.plurale(risultato.punti[risultato.vincitore], config.ruba ? 'italiane.vinceCarte' : 'italiane.vincePunti', { chi: etichetta(risultato.vincitore) }));
                 return;
             }
             if (stato.presaCompleta) {
                 const vince = motore.vincitorePresa(stato.tavolo, stato.briscola?.seme);
-                continua.textContent = `Raccoglie ${nome(vince)}`;
-                scrivi(`${cronaca} Presa a ${nome(vince)}.`); disegna();
+                continua.textContent = t('italiane.raccoglie', { nome: nome(vince) });
+                scrivi(`${cronaca} ${t('italiane.presaA', { nome: nome(vince) })}`); disegna();
                 if (!due()) pianifica(raccogli, 1100);
                 return;
             }
@@ -196,20 +201,20 @@ const CarteItalianePagina = (() => {
                 if (corrente !== versione) return;
                 ultimaVista = stato.turno;
                 inPassaggio = false; coperto = false; occupato = false; disegna();
-                scrivi(`${cronaca} Tocca a ${nome(stato.turno)}.`);
+                scrivi(`${cronaca} ${t('italiane.toccaA', { nome: nome(stato.turno) })}`);
             } else if (umano()) {
                 ultimaVista = stato.turno;
-                coperto = false; occupato = false; disegna(); scrivi(`${cronaca} ${config.invito?.(stato, aiuti) || 'Scegli una carta dalla tua mano.'}`);
+                coperto = false; occupato = false; disegna(); scrivi(`${cronaca} ${config.invito?.(stato, aiuti) || t('italiane.scegliCarta')}`);
             } else {
                 // Turno di un PC: in due la mano dell'ultima persona resta coperta
-                coperto = due(); disegna(); scrivi(`${cronaca} ${nome(stato.turno)} sta scegliendo…`);
+                coperto = due(); disegna(); scrivi(`${cronaca} ${t('italiane.staScegliendo', { nome: nome(stato.turno) })}`);
                 pianifica(() => applica(motore.mossaPC(stato)));
             }
         }
         function raccogli() {
             clearTimeout(timer); timer = null;
             if (!motore.raccogli?.(stato)) return;
-            cronaca = config.descriviRaccolta ? config.descriviRaccolta(stato, aiuti) : `${nome(stato.ultimo.giocatore)} raccoglie ${stato.ultimo.punti} punti.`;
+            cronaca = config.descriviRaccolta ? config.descriviRaccolta(stato, aiuti) : Lingua.plurale(stato.ultimo.punti, 'italiane.raccogliePunti', { nome: nome(stato.ultimo.giocatore) });
             preparaTurno();
         }
         function nuovaPartita() {
@@ -220,9 +225,9 @@ const CarteItalianePagina = (() => {
         }
         nuova.addEventListener('click', nuovaPartita);
         continua.addEventListener('click', raccogli);
-        document.querySelector('#annullaScelta').addEventListener('click', () => { selezionata = null; disegna(); scrivi('Scegli una carta dalla tua mano.'); });
+        document.querySelector('#annullaScelta').addEventListener('click', () => { selezionata = null; disegna(); scrivi(t('italiane.scegliCarta')); });
         Giocatori.collegaBarra({ select, pulsanteNomi: nomiPulsante, suCambioModalita: nuovaPartita,
-            suCambioNomi: nuovi => { nomi = nuovi; disegna(); scrivi(`Tocca a ${nome(stato.turno)}.`); } });
+            suCambioNomi: nuovi => { nomi = nuovi; disegna(); scrivi(t('italiane.toccaA', { nome: nome(stato.turno) })); } });
         nuovaPartita();
     }
     return { avvia };

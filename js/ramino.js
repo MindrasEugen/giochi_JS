@@ -27,7 +27,8 @@ const Ramino = (() => {
         s.tavolo = []; s.prossimoId = 1; s.aperto = [false, false]; s.preparazione = [];
         s.turno = s.primo; s.fase = 'pesca'; s.obbligo = null; s.esito = null; s.ultimo = null; s.errore = ''; s.rimescolate = 0;
     }
-    const errore = (s, testo) => { s.errore = testo; return false; };
+    // Il messaggio d'errore è già nella lingua scelta (chiavi ramino.* in js/testi-carte.js, Tappa 37)
+    const errore = (s, chiave, valori) => { s.errore = Lingua.t(chiave, valori); return false; };
     const mano = s => s.mani[s.turno];
     const preparate = s => s.preparazione.flatMap(p => p.carte);
     const puntiPreparazione = s => s.preparazione.reduce((n, p) => n + C.puntiCombinazione(p.analisi), 0);
@@ -52,9 +53,9 @@ const Ramino = (() => {
         s.tallone = M.mescola(s.pozzo, s.casuale); s.pozzo = [sopra];
     }
     function pesca(s, daScarto) {
-        if (s.fase !== 'pesca' || s.finita) return errore(s, 'Non è il momento di pescare.');
+        if (s.fase !== 'pesca' || s.finita) return errore(s, 'ramino.nonPescare');
         if (daScarto) {
-            if (!puoPrendereScarto(s)) return errore(s, s.aperto[s.turno] || s.regole.pozzoPrimaDiAprire ? 'Puoi prendere lo scarto solo se lo usi subito.' : 'Lo scarto si prende solo dopo aver aperto.');
+            if (!puoPrendereScarto(s)) return errore(s, s.aperto[s.turno] || s.regole.pozzoPrimaDiAprire ? 'ramino.scartoSubito' : 'ramino.scartoDopoAperto');
             const carta = s.pozzo.pop(); mano(s).push(carta); s.obbligo = carta.id;
             s.ultimo = { tipo: 'scarto', giocatore: s.turno, carta };
         } else {
@@ -72,13 +73,13 @@ const Ramino = (() => {
     function controllaObbligo(s) { if (s.obbligo !== null && !mano(s).some(c => c.id === s.obbligo)) s.obbligo = null; }
     // Calare una combinazione: subito sul tavolo se si è aperto, altrimenti in preparazione
     function cala(s, ids) {
-        if (s.fase !== 'gioca') return errore(s, 'Prima devi pescare.');
+        if (s.fase !== 'gioca') return errore(s, 'ramino.primaPesca');
         const carte = trova(s, ids);
-        if (!carte) return errore(s, 'Carte non valide.');
+        if (!carte) return errore(s, 'ramino.carteNonValide');
         const analisi = C.analizza(carte, R);
-        if (!analisi) return errore(s, 'Queste carte non formano una scala o un tris validi (al massimo un jolly).');
+        if (!analisi) return errore(s, 'ramino.nonValida');
         if (s.aperto[s.turno]) {
-            if (mano(s).length - carte.length < 1) return errore(s, 'Devi tenere almeno una carta da scartare.');
+            if (mano(s).length - carte.length < 1) return errore(s, 'ramino.tieniUna');
             togli(s, carte); s.tavolo.push({ id: s.prossimoId++, giocatore: s.turno, ...analisi });
             s.ultimo = { tipo: 'cala', giocatore: s.turno, analisi };
         } else { togli(s, carte); s.preparazione.push({ carte, analisi }); }
@@ -92,11 +93,11 @@ const Ramino = (() => {
     }
     // Aprire: le combinazioni preparate valgono almeno la soglia (o si chiude in mano con tutte le carte)
     function apri(s) {
-        if (s.fase !== 'gioca' || s.aperto[s.turno] || !s.preparazione.length) return errore(s, 'Niente da aprire.');
+        if (s.fase !== 'gioca' || s.aperto[s.turno] || !s.preparazione.length) return errore(s, 'ramino.nienteDaAprire');
         const punti = puntiPreparazione(s), restano = mano(s).length;
         const inMano = s.regole.chiusuraInMano && restano <= 1;
-        if (punti < s.regole.soglia && !inMano) return errore(s, `Per aprire servono almeno ${s.regole.soglia} punti: ne hai ${punti}.`);
-        if (restano < 1 && !inMano) return errore(s, 'Devi tenere almeno una carta da scartare.');
+        if (punti < s.regole.soglia && !inMano) return errore(s, 'ramino.soglia', { soglia: s.regole.soglia, punti });
+        if (restano < 1 && !inMano) return errore(s, 'ramino.tieniUna');
         for (const p of s.preparazione) s.tavolo.push({ id: s.prossimoId++, giocatore: s.turno, ...p.analisi });
         s.ultimo = { tipo: 'apre', giocatore: s.turno, punti, combinazioni: s.preparazione.length };
         s.preparazione = []; s.aperto[s.turno] = true; s.errore = '';
@@ -104,25 +105,25 @@ const Ramino = (() => {
         return true;
     }
     function attaccaCarta(s, id, combinazioneId) {
-        if (s.fase !== 'gioca') return errore(s, 'Prima devi pescare.');
-        if (!s.aperto[s.turno]) return errore(s, 'Puoi attaccare solo dopo aver aperto.');
+        if (s.fase !== 'gioca') return errore(s, 'ramino.primaPesca');
+        if (!s.aperto[s.turno]) return errore(s, 'ramino.attaccaDopo');
         const [carta] = trova(s, [id]) || [], tavolo = s.tavolo.find(t => t.id === combinazioneId);
-        if (!carta || !tavolo) return errore(s, 'Carta o combinazione non valida.');
-        if (mano(s).length < 2) return errore(s, 'Devi tenere almeno una carta da scartare.');
+        if (!carta || !tavolo) return errore(s, 'ramino.cartaOCombinazione');
+        if (mano(s).length < 2) return errore(s, 'ramino.tieniUna');
         const nuova = C.attacca(tavolo, carta, R);
-        if (!nuova) return errore(s, 'La carta non si attacca a questa combinazione.');
+        if (!nuova) return errore(s, 'ramino.nonSiAttacca');
         togli(s, [carta]); Object.assign(tavolo, nuova);
         s.ultimo = { tipo: 'attacca', giocatore: s.turno, carta }; controllaObbligo(s); s.errore = '';
         return true;
     }
     const attaccabile = (s, carta) => s.tavolo.some(t => C.attacca(t, carta, R));
     function scarta(s, id) {
-        if (s.fase !== 'gioca') return errore(s, 'Prima devi pescare.');
-        if (s.preparazione.length) return errore(s, 'Prima apri oppure annulla le combinazioni preparate.');
-        if (s.obbligo !== null) return errore(s, 'Devi usare la carta presa dagli scarti.');
+        if (s.fase !== 'gioca') return errore(s, 'ramino.primaPesca');
+        if (s.preparazione.length) return errore(s, 'ramino.primaApri');
+        if (s.obbligo !== null) return errore(s, 'ramino.usaScarto');
         const [carta] = trova(s, [id]) || [];
-        if (!carta) return errore(s, 'Carta non valida.');
-        if (s.regole.vietaScartoCheAttacca && s.aperto[s.turno] && mano(s).length > 1 && attaccabile(s, carta)) return errore(s, 'Non puoi scartare una carta che si attacca al tavolo.');
+        if (!carta) return errore(s, 'ramino.cartaNonValida');
+        if (s.regole.vietaScartoCheAttacca && s.aperto[s.turno] && mano(s).length > 1 && attaccabile(s, carta)) return errore(s, 'ramino.scartoAttaccabile');
         togli(s, [carta]); s.pozzo.push(carta);
         s.ultimo = { tipo: 'scarta', giocatore: s.turno, carta }; s.errore = '';
         if (!mano(s).length) { chiudiMano(s, s.turno); return true; }

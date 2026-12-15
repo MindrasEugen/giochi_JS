@@ -8,23 +8,31 @@
 
 const Giocatori = (() => {
     const CHIAVE = 'giochi_js_nomi';
-    const PREDEFINITI = ['Giocatore 1', 'Giocatore 2'];
     const LUNGHEZZA_NOME = 20;
+    // Testi nella lingua scelta (js/lingua.js, Tappa 37)
+    const t = (chiave, valori) => Lingua.t(chiave, valori);
+    // Nomi predefiniti nella lingua scelta: "Giocatore 1", "Player 1"...
+    const predefinito = i => t('giocatori.predefinito', { n: i + 1 });
+    // Un nome predefinito salvato in un'altra lingua ("Giocatore 1" quando ora si gioca in inglese) si mostra tradotto;
+    // i nomi scritti da chi gioca restano come sono.
+    function predefinitoInAltraLingua(nome, i) {
+        return Object.values(Lingua.testi).some(testi => testi['giocatori.predefinito']?.replace('{n}', i + 1) === nome);
+    }
 
     function leggiNomi() {
         try {
             const salvati = JSON.parse(localStorage.getItem(CHIAVE));
             if (Array.isArray(salvati) && salvati.length === 2 && salvati.every(n => typeof n === 'string' && n.trim() !== '')) {
-                return salvati;
+                return salvati.map((nome, i) => (predefinitoInAltraLingua(nome, i) ? predefinito(i) : nome));
             }
         } catch (errore) {
             // dati rovinati o localStorage non disponibile: si usano i nomi predefiniti
         }
-        return [...PREDEFINITI];
+        return [predefinito(0), predefinito(1)];
     }
 
     function salvaNomi(nomi) {
-        const puliti = nomi.map((nome, i) => (nome || '').trim().slice(0, LUNGHEZZA_NOME) || PREDEFINITI[i]);
+        const puliti = nomi.map((nome, i) => (nome || '').trim().slice(0, LUNGHEZZA_NOME) || predefinito(i));
         try {
             localStorage.setItem(CHIAVE, JSON.stringify(puliti));
         } catch (errore) {
@@ -119,14 +127,14 @@ const Giocatori = (() => {
     }
 
     function passaDispositivo(nome, testo) {
-        return apri(`Tocca a ${nome}`, testo || `Passa il dispositivo a ${nome}. L'altro giocatore non deve guardare.`, (finestra, chiudi) => {
-            const pronto = creaPulsante('Sono pronto');
+        return apri(t('giocatori.toccaA', { nome }), testo || t('giocatori.passa', { nome }), (finestra, chiudi) => {
+            const pronto = creaPulsante(t('giocatori.pronto'));
             pronto.addEventListener('click', () => chiudi());
             finestra.appendChild(creaAzioni(pronto));
         });
     }
 
-    function annuncia({ titolo, testo, pulsante = 'Continua' }) {
+    function annuncia({ titolo, testo, pulsante = t('giocatori.continua') }) {
         return apri(titolo, testo, (finestra, chiudi) => {
             const ok = creaPulsante(pulsante);
             ok.addEventListener('click', () => chiudi());
@@ -136,7 +144,7 @@ const Giocatori = (() => {
 
     // Chiede un valore nascosto (il campo è di tipo password).
     // "controlla(valore)" restituisce un messaggio d'errore, oppure '' se il valore va bene.
-    function chiediSegreto({ titolo, testo, etichetta, numerico = false, controlla = () => '', pulsante = 'Conferma' }) {
+    function chiediSegreto({ titolo, testo, etichetta, numerico = false, controlla = () => '', pulsante = t('giocatori.conferma') }) {
         return apri(titolo, testo, (finestra, chiudi) => {
             const form = document.createElement('form');
             form.className = 'copertura__modulo';
@@ -156,12 +164,12 @@ const Giocatori = (() => {
             }
 
             // Pulsante "occhio" per controllare quello che si è scritto
-            const mostra = creaPulsante('Mostra', 'copertura__mostra');
+            const mostra = creaPulsante(t('giocatori.mostra'), 'copertura__mostra');
             mostra.setAttribute('aria-pressed', 'false');
             mostra.addEventListener('click', () => {
                 const visibile = campo.type === 'text';
                 campo.type = visibile ? 'password' : 'text';
-                mostra.textContent = visibile ? 'Mostra' : 'Nascondi';
+                mostra.textContent = t(visibile ? 'giocatori.mostra' : 'giocatori.nascondi');
                 mostra.setAttribute('aria-pressed', String(!visibile));
             });
 
@@ -180,7 +188,7 @@ const Giocatori = (() => {
             form.addEventListener('submit', evento => {
                 evento.preventDefault();
                 const valore = campo.value.trim();
-                const messaggio = valore === '' ? 'Scrivi qualcosa prima di confermare.' : controlla(valore);
+                const messaggio = valore === '' ? t('giocatori.scriviQualcosa') : controlla(valore);
                 if (messaggio) {
                     errore.textContent = messaggio;
                     campo.focus();
@@ -194,14 +202,14 @@ const Giocatori = (() => {
 
     function chiediNomi() {
         const attuali = leggiNomi();
-        return apri('Nomi dei giocatori', '', (finestra, chiudi) => {
+        return apri(t('giocatori.titoloNomi'), '', (finestra, chiudi) => {
             const form = document.createElement('form');
             form.className = 'copertura__modulo';
             const campi = attuali.map((nome, i) => {
                 const id = `nome-giocatore-${i + 1}-${Date.now()}`;
                 const label = document.createElement('label');
                 label.htmlFor = id;
-                label.textContent = `Giocatore ${i + 1}`;
+                label.textContent = predefinito(i);
                 const campo = document.createElement('input');
                 campo.id = id;
                 campo.type = 'text';
@@ -211,7 +219,7 @@ const Giocatori = (() => {
                 form.append(label, campo);
                 return campo;
             });
-            const conferma = creaPulsante('Salva');
+            const conferma = creaPulsante(t('giocatori.salva'));
             conferma.type = 'submit';
             form.appendChild(creaAzioni(conferma));
             form.addEventListener('submit', evento => {

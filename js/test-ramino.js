@@ -1,4 +1,5 @@
 // Test della partita di Scala 40 e Ramino: node js/test-ramino.js
+require('../scripts/lingua-node.js'); // testi in italiano per Mazzo.nome e i messaggi (Tappa 37)
 const assert = require('node:assert/strict');
 const R = require('./ramino'), C = require('./combinazioni'), M = require('./mazzo');
 const SEMI = { h: 'hearts', d: 'diamonds', c: 'clubs', s: 'spades' };

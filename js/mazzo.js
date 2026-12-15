@@ -11,10 +11,6 @@ const Mazzo = (() => {
     const SEMI_FRANCESI = ['clubs', 'diamonds', 'hearts', 'spades'];
     const VALORI_FRANCESI = ['a', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'j', 'q', 'k'];
 
-    // Nomi in italiano, per i testi e per l'alt delle immagini
-    const NOMI_SEMI_FRANCESI = { clubs: 'fiori', diamonds: 'quadri', hearts: 'cuori', spades: 'picche' };
-    const NOMI_VALORI_FRANCESI = { a: 'asso', j: 'fante', q: 'donna', k: 're' };
-
     function crea(tipo, semi, valori) {
         const carte = [];
         for (let s = 0; s < semi.length; s++) {
@@ -71,13 +67,11 @@ const Mazzo = (() => {
         return carta.seme === 'hearts' || carta.seme === 'diamonds' ? 'rosso' : 'nero';
     }
 
-    // Nome leggibile: "asso di coppe", "donna di cuori"
+    // Nome leggibile nella lingua scelta (js/testi-carte.js, Tappa 37): "asso di coppe", "donna di cuori",
+    // "queen of hearts", "Herz-Dame". I numeri restano cifre; figure e semi hanno una chiave ciascuno.
     function nome(carta) {
-        if (carta.tipo === 'italiano') {
-            return `${carta.valore} di ${carta.seme}`;
-        }
-        const valore = NOMI_VALORI_FRANCESI[carta.valore] || carta.valore;
-        return `${valore} di ${NOMI_SEMI_FRANCESI[carta.seme]}`;
+        const valore = /^\d+$/.test(carta.valore) ? carta.valore : Lingua.t(`carta.valore.${carta.valore}`);
+        return Lingua.t('carta.nome', { valore, seme: Lingua.t(`carta.seme.${carta.seme}`) });
     }
 
     // Due carte sono la stessa carta se hanno tipo, seme e valore uguali

@@ -146,18 +146,19 @@ const SolitarioAiuto = (() => {
     const FIGURE = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
     const nome = c => (FIGURE[c.numero] || String(c.numero)) + (SIMBOLI[c.seme] || '');
     function descrivi(motore, s, suggerimento) {
-        if (!suggerimento) return 'Nessuna mossa utile: annulla qualche mossa o inizia una nuova partita.';
-        if (suggerimento.incerto) return 'Non trovo un suggerimento in poco tempo: prova a spostare qualche carta o a girare il mazzo.';
-        if (suggerimento.mazzo) return suggerimento.clic > 1 ? 'Gira carte dal mazzo: tra quelle in arrivo ce n’è una che puoi usare.' : 'Tocca il mazzo.';
-        const { da, indice, a } = suggerimento.mossa, t = tipi(motore, s);
+        const t = (chiave, valori) => Lingua.t(chiave, valori); // testi in js/testi-carte.js (Tappa 37)
+        if (!suggerimento) return t('aiuto.nessunaMossa');
+        if (suggerimento.incerto) return t('aiuto.incerto');
+        if (suggerimento.mazzo) return t(suggerimento.clic > 1 ? 'aiuto.giraMazzo' : 'aiuto.toccaMazzo');
+        const { da, indice, a } = suggerimento.mossa, tipo = tipi(motore, s);
         const carta = s.pile[da][indice].carta, quante = s.pile[da].length - indice;
-        const chi = quante > 1 ? `${nome(carta)} con le carte sopra` : nome(carta);
+        const chi = quante > 1 ? t('aiuto.conSopra', { carta: nome(carta) }) : nome(carta);
         const sotto = s.pile[a].at(-1);
-        if (s.gioco === 'piramide') return a === 'eliminate' ? `Elimina ${nome(carta)}.` : `Abbina ${nome(carta)} a ${nome(sotto.carta)}: insieme fanno 13.`;
-        if (t[a] === 'base') return s.gioco === 'orologio' ? `Metti ${chi} sul mucchio illuminato.` : `Metti ${chi} sulla base.`;
-        if (t[a] === 'cella') return `Metti ${chi} in una cella libera.`;
-        if (!sotto) return `Sposta ${chi} nella colonna vuota.`;
-        return `Sposta ${chi} su ${nome(sotto.carta)}.`;
+        if (s.gioco === 'piramide') return a === 'eliminate' ? t('aiuto.elimina', { carta: nome(carta) }) : t('aiuto.abbina', { carta: nome(carta), altra: nome(sotto.carta) });
+        if (tipo[a] === 'base') return t(s.gioco === 'orologio' ? 'aiuto.mucchio' : 'aiuto.base', { chi });
+        if (tipo[a] === 'cella') return t('aiuto.cella', { chi });
+        if (!sotto) return t('aiuto.colonnaVuota', { chi });
+        return t('aiuto.sposta', { chi, altra: nome(sotto.carta) });
     }
     return { suggerisci, bloccato, descrivi, mosse, progresso, cerca, nome };
 })();

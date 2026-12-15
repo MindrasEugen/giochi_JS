@@ -41,6 +41,8 @@ function ambiente() {
     });
     const esegui = codice => vm.runInContext(codice, contesto);
     const carica = file => esegui(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
+    // Lingue (Tappa 37): come in ogni pagina
+    ['js/lingua.js', 'js/testi-comuni.js', 'js/testi-carte.js'].forEach(carica);
     return { document, dati, esegui, carica };
 }
 
@@ -71,8 +73,8 @@ assert.equal(banco.document.querySelector('#nome_banco').textContent, 'Banco: Se
 console.log('OK sette e mezzo: cambio nomi a mano conclusa, scambio banco e cambio modalita');
 
 // Per il ridisegno della home serve il DOM condiviso: textContent svuota i figli.
-// Prima i file delle lingue (Tappa 36), come nell'index.html
-const caricaHome = ambienteHome => ['js/lingua.js', 'js/testi-comuni.js', 'testi-home.js', 'home.js'].forEach(f => ambienteHome.carica(f));
+// lingua.js e testi-comuni.js li carica già dom-minimo (Tappa 37), come in ogni pagina
+const caricaHome = ambienteHome => ['testi-home.js', 'home.js'].forEach(f => ambienteHome.carica(f));
 const home = require('./dom-minimo.js').ambiente();
 caricaHome(home);
 assert.equal(home.esegui("creaScheda(GIOCHI.find(g => g.cartella === 'ludo')).children[3].children[0].textContent"), '1\u20134 giocatori');
@@ -105,16 +107,14 @@ assert.equal(home.document.querySelector('#nessun-risultato').hidden, true);
 console.log('OK home: 52 giochi in 8 sezioni, ancore valide, ricerca categoria e accenti, nessun risultato e ripristino');
 
 // Home in un'altra lingua: testi tradotti, ricerca anche con il nome italiano, plurali del rumeno
-const homeInglese = require('./dom-minimo.js').ambiente();
-homeInglese.dati.set('lingua', 'en');
+const homeInglese = require('./dom-minimo.js').ambiente({ lingua: 'en' });
 caricaHome(homeInglese);
 const sezioniInglese = () => homeInglese.document.querySelector('#categorie').children;
 assert.equal(homeInglese.document.querySelector('#stato-ricerca').textContent, '52 games, 8 ways to have fun.');
 homeInglese.esegui("disegnaHome('tris')");
 assert.equal(sezioniInglese()[0].children[1].children[0].children[1].textContent, 'Tic-tac-toe');
 assert.equal(homeInglese.document.querySelector('#stato-ricerca').textContent, '1 game found for “tris”');
-const homeRumeno = require('./dom-minimo.js').ambiente();
-homeRumeno.dati.set('lingua', 'ro');
+const homeRumeno = require('./dom-minimo.js').ambiente({ lingua: 'ro' });
 caricaHome(homeRumeno);
 assert.equal(homeRumeno.document.querySelector('#stato-ricerca').textContent, '52 de jocuri, 8 feluri de a te distra.');
 assert.equal(homeRumeno.document.querySelector('#parola-giochi').textContent, 'de jocuri');
@@ -135,3 +135,25 @@ assert.equal(sfondo.inert, false);
 assert.equal(giaInerte.inert, true);
 assert.equal(finestre.document.body.children.length, 2);
 console.log('OK finestre: sfondo inerte e ripristino dello stato precedente');
+
+// Parti comuni in un'altra lingua (Tappa 37): nomi delle carte, plurali del rumeno, nomi predefiniti tradotti
+const carteInglese = require('./dom-minimo.js').ambiente({ lingua: 'en' });
+carteInglese.carica('js/mazzo.js');
+assert.equal(carteInglese.esegui("Mazzo.nome({ tipo: 'francese', valore: 'q', seme: 'hearts' })"), 'queen of hearts');
+assert.equal(carteInglese.esegui("Mazzo.nome({ tipo: 'italiano', valore: '7', seme: 'denari' })"), '7 of coins');
+const carteTedesco = require('./dom-minimo.js').ambiente({ lingua: 'de' });
+carteTedesco.carica('js/mazzo.js');
+assert.equal(carteTedesco.esegui("Mazzo.nome({ tipo: 'italiano', valore: 'cavallo', seme: 'coppe' })"), 'Kelch-Reiter');
+const carteItaliano = require('./dom-minimo.js').ambiente();
+carteItaliano.carica('js/mazzo.js');
+assert.equal(carteItaliano.esegui("Mazzo.nome({ tipo: 'francese', valore: 'q', seme: 'hearts' })"), 'donna di cuori');
+assert.equal(carteItaliano.esegui("Mazzo.nome({ tipo: 'italiano', valore: 'asso', seme: 'coppe' })"), 'asso di coppe');
+const carteRumeno = require('./dom-minimo.js').ambiente({ lingua: 'ro' });
+assert.equal(carteRumeno.esegui("[1, 3, 20].map(n => Lingua.plurale(n, 'italiane.prendeDalTavolo')).join(' | ')"),
+    'Ia 1 carte de pe masă. | Ia 3 cărți de pe masă. | Ia 20 de cărți de pe masă.');
+console.log('OK lingue: nomi delle carte in inglese, tedesco e italiano, plurali del rumeno');
+const nomiInglese = require('./dom-minimo.js').ambiente({ lingua: 'en' });
+nomiInglese.dati.set('giochi_js_nomi', JSON.stringify(['Giocatore 1', 'Anna']));
+nomiInglese.carica('js/giocatori.js');
+assert.deepEqual(JSON.parse(nomiInglese.esegui('JSON.stringify(Giocatori.leggiNomi())')), ['Player 1', 'Anna']);
+console.log('OK lingue: un nome predefinito salvato in italiano si mostra tradotto, i nomi scritti restano');

@@ -19,7 +19,7 @@ const ArcadePagina = (() => {
         // Una finestra dei giocatori o il pannello della tavola (js/tavola.js) coprono il gioco
         const coperto = () => document.querySelector('.copertura') || (typeof Tavola !== 'undefined' && Tavola.aperto());
         const fermo = () => !iniziata || conclusa || ciclo.inPausa();
-        const nome = i => due() ? nomi[i] : (i === 0 ? 'Tu' : 'Computer');
+        const nome = i => due() ? nomi[i] : Lingua.t(i === 0 ? 'giocatori.tu' : 'giocatori.computer');
         // Sul telefono, con i pulsanti nascosti, le istruzioni spiegano i gesti (config.istruzioniGesti)
         const istruzioni = () => (config.istruzioniGesti && typeof Tavola !== 'undefined' && Tavola.telefono()
             && !document.body.classList?.contains('mostra-pulsanti')) ? config.istruzioniGesti : config.istruzioni;
@@ -37,10 +37,10 @@ const ArcadePagina = (() => {
             tasti.clear();
             if (!iniziata || conclusa) return;
             ciclo.pausa();
-            pulsante.textContent = 'Riprendi';
+            pulsante.textContent = Lingua.t('arcade.riprendi');
             pulsante.setAttribute('aria-pressed', 'false');
-            avviso('Una pausa?', 'La partita ti aspetta. Premi Riprendi per continuare.');
-            messaggi.textContent = 'Partita in pausa.';
+            avviso(Lingua.t('arcade.pausaTitolo'), Lingua.t('arcade.pausaTesto'));
+            messaggi.textContent = Lingua.t('arcade.inPausa');
         }
         // Campo grande quanto lo schermo sul telefono (Tappa 29.2). spazio() misura quanto posto c'è per il campo,
         // dal suo bordo alto al fondo dello schermo meno gli elementi che stanno sotto (pulsanti, comandi).
@@ -82,10 +82,10 @@ const ArcadePagina = (() => {
             const forma = scegliForma();
             stato = forma ? config.crea(due(), forma) : config.crea(due());
             dimensiona();
-            pulsante.textContent = 'Gioca'; pulsante.disabled = false;
+            pulsante.textContent = Lingua.t('arcade.gioca'); pulsante.disabled = false;
             pulsante.setAttribute('aria-pressed', 'false');
-            avviso('Pronto a giocare?', istruzioni());
-            messaggi.textContent = 'Premi Gioca per iniziare.';
+            avviso(Lingua.t('arcade.prontoTitolo'), istruzioni());
+            messaggi.textContent = Lingua.t('arcade.premiGioca');
             document.querySelectorAll('[data-giocatore="1"]').forEach(el => { el.hidden = !due(); });
             tabellone();
         }
@@ -98,7 +98,7 @@ const ArcadePagina = (() => {
             if (iniziata && !ciclo.inPausa()) { pausa(); return; }
             iniziata = true;
             velo.hidden = true;
-            pulsante.textContent = 'Pausa'; pulsante.setAttribute('aria-pressed', 'true');
+            pulsante.textContent = Lingua.t('arcade.pausa'); pulsante.setAttribute('aria-pressed', 'true');
             messaggi.textContent = istruzioni();
             canvas.focus(); ciclo.riprendi();
         }
@@ -117,8 +117,8 @@ const ArcadePagina = (() => {
                         recordPersonale = Arcade.record(config.chiave);
                     }
                     const esito = config.esito(stato, due(), nome);
-                    avviso('Partita finita', esito); messaggi.textContent = esito;
-                    pulsante.textContent = config.prossimo?.(stato) ? `Gioca ${nome(1)}` : 'Gioca ancora';
+                    avviso(Lingua.t('arcade.finita'), esito); messaggi.textContent = esito;
+                    pulsante.textContent = config.prossimo?.(stato) ? Lingua.t('arcade.giocaNome', { nome: nome(1) }) : Lingua.t('arcade.giocaAncora');
                     pulsante.setAttribute('aria-pressed', 'false');
                 }
                 tabellone();
@@ -183,7 +183,7 @@ const ArcadePagina = (() => {
             const SOGLIA = g.soglia || 24;
             const dita = new Map();
             document.body.classList?.add('con-gesti');
-            if (typeof Tavola !== 'undefined') Tavola.opzione({ chiave: 'giochi_js_mostra_pulsanti', etichetta: 'Mostra i pulsanti sullo schermo',
+            if (typeof Tavola !== 'undefined') Tavola.opzione({ chiave: 'giochi_js_mostra_pulsanti', etichetta: Lingua.t('arcade.mostraPulsanti'),
                 suCambio: v => { document.body.classList?.toggle('mostra-pulsanti', v); if (stato && !iniziata) nuova(); else dimensiona(); } });
             // Metà del campo: sinistra 0 e destra 1; nel campo girato metà bassa 0 e metà alta 1
             const lato = e => {

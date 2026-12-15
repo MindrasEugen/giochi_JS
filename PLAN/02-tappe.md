@@ -49,7 +49,8 @@ Ultima modifica: 2026-12-15
 | 34 | [Invasione: navetta più in alto sul telefono](52-tappa-34-invasione-fascia-dito.md) | ☑ completata |
 | 35 | [Puzzle scorrevole: nuovo gioco di logica](53-tappa-35-puzzle-scorrevole.md) | ☑ completata |
 | 36 | [Lingue: fondamenta, selettore e home](54-tappa-36-lingue-fondamenta.md) | ☑ completata |
-| 37 | [Lingue: parti comuni dei giochi](55-tappa-37-lingue-parti-comuni.md) | ☐ da fare |
+| 37 | [Lingue: parti comuni dei giochi](55-tappa-37-lingue-parti-comuni.md) | ☑ completata |
+| 37.1 | [Verifica minuziosa, incongruenze e APK](64-tappa-37-1-verifica-e-apk.md) | ◐ in corso |
 | 38 | [Lingue: classici e logica](56-tappa-38-lingue-classici-logica.md) | ☐ da fare |
 | 39 | [Lingue: mazzo italiano](57-tappa-39-lingue-mazzo-italiano.md) | ☐ da fare |
 | 40 | [Lingue: mazzo francese](58-tappa-40-lingue-mazzo-francese.md) | ☐ da fare |

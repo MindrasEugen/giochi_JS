@@ -133,8 +133,8 @@ const SolitarioPagina = (() => {
                 if (numero !== controllo || finita || !aiuto.bloccato(motore, stato)) return;
                 const r = avviso(); r.textContent = ''; r.hidden = false; r.classList?.add('risultati-carte--avviso');
                 const h = document.createElement('h2'), p = document.createElement('p');
-                h.textContent = 'Nessuna mossa utile';
-                p.textContent = 'Puoi annullare qualche mossa o iniziare una nuova partita.';
+                h.textContent = Lingua.t('solitario.nessunaMossaUtile');
+                p.textContent = Lingua.t('solitario.annullaONuova');
                 r.append(h, p);
                 scrivi(`${h.textContent}. ${p.textContent}`);
             }, 60);
@@ -145,8 +145,9 @@ const SolitarioPagina = (() => {
             finita = true; clearInterval(cronometro); disegna();
             const risultati = document.querySelector('#risultati'); risultati.hidden = false; risultati.textContent = '';
             const h = document.createElement('h2'), p = document.createElement('p');
-            h.textContent = vinto ? 'Hai vinto!' : 'Nessuna mossa possibile';
-            p.textContent = `${vinto ? 'Solitario risolto' : config.punteggio ? config.punteggio(stato) : 'Partita finita'} in ${tempo()} con ${stato.mosse} mosse.${vinto ? '' : ' Puoi iniziare una nuova partita.'}`;
+            h.textContent = Lingua.t(vinto ? 'solitario.vinto' : 'solitario.nessunaMossaPossibile');
+            const esito = vinto ? Lingua.t('solitario.risolto') : config.punteggio ? config.punteggio(stato) : Lingua.t('solitario.finita');
+            p.textContent = Lingua.plurale(stato.mosse, 'solitario.riepilogo', { esito, tempo: tempo() }) + (vinto ? '' : ` ${Lingua.t('solitario.puoiNuova')}`);
             risultati.classList?.remove('risultati-carte--avviso');
             risultati.append(h, p);
             scrivi(`${h.textContent} ${p.textContent}`);
@@ -157,14 +158,14 @@ const SolitarioPagina = (() => {
             const doppio = ora - ultimoTocco.t < 380 && ultimoTocco.chiave === chiave;
             ultimoTocco = { t: ora, chiave };
             if (stato.pile[pila] && pila === 'mazzo') { esegui(() => motore.clicMazzo(stato)); return; }
-            if (motore.toccoSingolo || doppio) { if (esegui(() => motore.autoBase(stato, pila), 'Carta mandata alla base.')) return; }
+            if (motore.toccoSingolo || doppio) { if (esegui(() => motore.autoBase(stato, pila), Lingua.t('solitario.allaBase'))) return; }
             if (selezione) {
                 const da = selezione;
                 if (pila !== da.pila && esegui(() => motore.sposta(stato, da.pila, da.indice, pila))) return;
                 selezione = null;
                 if (pila === da.pila) { disegna(); return; }
             }
-            if (indice >= 0 && motore.puoPrendere(stato, pila, indice)) { selezione = { pila, indice }; disegna(); scrivi('Carta selezionata: tocca dove vuoi spostarla (due tocchi per mandarla alla base).'); }
+            if (indice >= 0 && motore.puoPrendere(stato, pila, indice)) { selezione = { pila, indice }; disegna(); scrivi(Lingua.t('solitario.selezionata')); }
             else disegna();
         }
         function bersaglio(evento) {
@@ -196,7 +197,7 @@ const SolitarioPagina = (() => {
             if (!meta || meta.pila === t.pila || !esegui(() => motore.sposta(stato, t.pila, t.indice, meta.pila))) disegna();
         });
         tavolo.addEventListener('pointercancel', () => { trascina = null; disegna(); });
-        annulla.addEventListener('click', () => { if (storia.length && !finita) { stato = storia.pop(); stato.mosse++; selezione = null; togliEvidenza(); disegna(); scrivi('Mossa annullata.'); controllaAvviso(); } });
+        annulla.addEventListener('click', () => { if (storia.length && !finita) { stato = storia.pop(); stato.mosse++; selezione = null; togliEvidenza(); disegna(); scrivi(Lingua.t('solitario.annullata')); controllaAvviso(); } });
         // Suggerimento: si illuminano per 3 secondi la mossa consigliata (carte e destinazione) oppure il mazzo
         suggerimento?.addEventListener('click', () => {
             if (finita || !aiuto) return;
@@ -207,7 +208,7 @@ const SolitarioPagina = (() => {
             disegna(); scrivi(aiuto.descrivi(motore, stato, sug));
             if (evidenza) timerEvidenza = setTimeout(() => { evidenza = null; disegna(); }, 3000);
         });
-        completa.addEventListener('click', () => esegui(() => { motore.completa(stato); return true; }, 'Carte mandate alle basi.'));
+        completa.addEventListener('click', () => esegui(() => { motore.completa(stato); return true; }, Lingua.t('solitario.alleBasi')));
         // Con il pannello aperto il tempo si ferma
         document.addEventListener('tavola:aperta', () => { if (inizio && !finita) { pausaDa = Date.now(); clearInterval(cronometro); } });
         document.addEventListener('tavola:chiusa', () => {
@@ -216,7 +217,7 @@ const SolitarioPagina = (() => {
             if (!finita) cronometro = setInterval(aggiornaRiepilogo, 1000);
             aggiornaRiepilogo();
         });
-        if (typeof Tavola !== 'undefined') Tavola.opzione({ chiave: 'giochi_js_carte_immagini', etichetta: 'Carte con le immagini anche quando sono piccole',
+        if (typeof Tavola !== 'undefined') Tavola.opzione({ chiave: 'giochi_js_carte_immagini', etichetta: Lingua.t('carte.immaginiPiccole'),
             suCambio: v => { immagini = v; if (stato) disegna(); } });
         function nuovaPartita() {
             clearInterval(cronometro); cronometro = null; inizio = null; pausaDa = null; storia = []; selezione = null; finita = false;
@@ -224,14 +225,14 @@ const SolitarioPagina = (() => {
             document.querySelector('#risultati').hidden = true;
             document.querySelector('#risultati').classList?.remove('risultati-carte--avviso');
             stato = motore.crea(config.opzioni ? config.opzioni(select?.value) : {});
-            disegna(); scrivi(config.benvenuto || 'Trascina le carte oppure toccane una e poi la destinazione.');
+            disegna(); scrivi(config.benvenuto || Lingua.t('solitario.benvenuto'));
             controllaAvviso(); // anche una partita appena data può non avere mosse utili (raro)
         }
         select?.addEventListener('change', nuovaPartita);
         nuova.addEventListener('click', nuovaPartita);
         window.addEventListener?.('resize', () => { if (stato) disegna(); });
-        document.querySelector('#nomeP0').textContent = 'Tempo';
-        document.querySelector('#nomeP1').textContent = 'Mosse';
+        document.querySelector('#nomeP0').textContent = Lingua.t('solitario.tempo');
+        document.querySelector('#nomeP1').textContent = Lingua.t('solitario.mosse');
         nuovaPartita();
         return { stato: () => stato };
     }

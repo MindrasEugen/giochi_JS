@@ -30,7 +30,7 @@ const Carte = (() => {
         img.draggable = false;
         if (opzioni.coperta) {
             img.src = dorso(carta.tipo);
-            img.alt = 'Carta coperta';
+            img.alt = Lingua.t('carta.coperta');
             img.classList.add('carta--coperta');
         } else {
             img.src = immagine(carta);
@@ -48,7 +48,7 @@ const Carte = (() => {
         el.setAttribute('role', 'img');
         if (coperta) {
             el.classList.add('carta--coperta', 'carta-semplice--coperta');
-            el.setAttribute('aria-label', 'Carta coperta');
+            el.setAttribute('aria-label', Lingua.t('carta.coperta'));
             return el;
         }
         el.classList.add(Mazzo.colore(carta) === 'rosso' ? 'carta-semplice--rossa' : 'carta-semplice--nera');

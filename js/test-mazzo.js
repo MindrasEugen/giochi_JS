@@ -1,5 +1,6 @@
 // Prova delle funzioni condivise che non usano la pagina.
 // Si avvia dalla radice del progetto con:  node js/test-mazzo.js
+require('../scripts/lingua-node.js'); // testi in italiano per Mazzo.nome e i messaggi (Tappa 37)
 
 const fs = require('fs');
 const path = require('path');

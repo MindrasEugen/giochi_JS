@@ -31,7 +31,7 @@ for (const gioco of ['serpente', 'ping_pong', 'mattoncini', 'blocchi', 'invasion
         Giocatori: { leggiNomi: () => ['Uno', 'Due'], collegaBarra: b => { barra = b; } }
     });
     const carica = f => vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), c);
-    carica('js/arcade.js'); carica('js/arcade-pagina.js'); carica(`${gioco}/funzioni.js`);
+    carica('js/lingua.js'); carica('js/testi-comuni.js'); carica('js/arcade.js'); carica('js/arcade-pagina.js'); carica(`${gioco}/funzioni.js`);
     vm.runInContext('const originale = ArcadePagina.avvia; ArcadePagina.avvia = c => { globalThis.config = c; originale(c); };', c);
     carica(`${gioco}/main.js`);
     const avvia = nodi.get('#avvia'), velo = nodi.get('#velo');

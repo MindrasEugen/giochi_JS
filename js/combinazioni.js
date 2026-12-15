@@ -16,7 +16,7 @@ const Combinazioni = (() => {
         for (let j = 0; j < jolly; j++) carte.push({ ...JOLLY, id: id++ });
         return carte;
     }
-    const nome = c => c.jolly ? 'jolly' : M.nome(c);
+    const nome = c => c.jolly ? Lingua.t('carta.jolly') : M.nome(c);
     const REGOLE_SCALA40 = { matta: c => !!c.jolly, forseNaturale: () => false, maxMatte: 1, trisSemiDiversi: true, trisMax: 4 };
     // Prova a leggere le carte come tris; restituisce null se non è valido
     function comeTris(carte, regole, matte) {

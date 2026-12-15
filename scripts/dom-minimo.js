@@ -41,7 +41,7 @@ class Elemento {
 }
 
 // Crea un contesto isolato: document finto, localStorage in memoria, timer registrati, eseguiti solo da svuotaTimer.
-function ambiente() {
+function ambiente(opzioni = {}) {
     const elementi = new Map();
     const dati = new Map();
     const timer = [];
@@ -66,6 +66,11 @@ function ambiente() {
     });
     const esegui = codice => vm.runInContext(codice, contesto);
     const carica = file => esegui(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
+    // Lingue (Tappa 37): come in ogni pagina, prima il meccanismo e i testi comuni e delle carte.
+    // La lingua è quella salvata in dati.get('lingua') al momento del caricamento: per provarne un'altra
+    // si usa ambiente({ lingua: 'en' }).
+    if (opzioni.lingua) dati.set('lingua', opzioni.lingua);
+    ['js/lingua.js', 'js/testi-comuni.js', 'js/testi-carte.js'].forEach(carica);
     // Esegue i timer in attesa, anche quelli creati nel frattempo, fino a un massimo di passi
     const svuotaTimer = (massimo = 100) => {
         for (let i = 0; i < massimo && timer.length; i++) timer.shift().fn();

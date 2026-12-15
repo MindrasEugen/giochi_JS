@@ -13,6 +13,10 @@
 //   <p data-t-html="chiave">Testo con <strong></p>    -> innerHTML tradotto: SOLO per testi scritti nei file
 //                                                        testi-*.js del progetto, mai per testo scritto dall'utente
 //   <div data-selettore-lingua></div>                 -> qui compare il menu delle lingue
+//   Non mettere data-t su elementi che il JavaScript del gioco riscrive: Lingua.avvia() li riporterebbe al testo fisso.
+//
+// Avvio: Lingua.avvia() traduce l'HTML e crea i selettori. La chiama js/tavola.js prima di leggere il titolo della
+// pagina (Tappa 37); nelle pagine senza tavola parte da sola quando l'HTML è pronto. Chiamarla due volte non fa nulla.
 //
 // L'italiano è la lingua di partenza: se manca una traduzione si mostra il testo italiano
 // e si scrive un avviso nella console.
@@ -171,7 +175,10 @@ const Lingua = (() => {
     }
 
     // Da chiamare dopo aver registrato i testi della pagina: traduce l'HTML e crea i selettori
+    let avviato = false;
     function avvia() {
+        if (avviato) return;
+        avviato = true;
         traduciPagina();
         for (const contenitore of document.querySelectorAll('[data-selettore-lingua]')) creaSelettore(contenitore);
     }
@@ -191,3 +198,10 @@ const Lingua = (() => {
         set primaDiCambiare(funzione) { primaDiCambiare = funzione; }
     };
 })();
+
+// Nelle pagine senza js/tavola.js (per esempio la home, se non la chiama prima) si traduce quando l'HTML è pronto
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('DOMContentLoaded', () => Lingua.avvia());
+}
+// In Node (test e controlli) il file si può caricare con require
+if (typeof module !== 'undefined') module.exports = Lingua;

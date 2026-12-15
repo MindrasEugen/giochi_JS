@@ -1,4 +1,5 @@
 // Test dell'aiutante dei solitari (Tappa 32): suggerimenti e "nessuna mossa utile". node js/test-solitari-aiuto.js
+require('../scripts/lingua-node.js'); // testi in italiano per Mazzo.nome e i messaggi (Tappa 37)
 const assert = require('node:assert/strict');
 const M = require('./mazzo');
 const A = require('./solitario-aiuto');

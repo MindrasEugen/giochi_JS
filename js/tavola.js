@@ -6,7 +6,10 @@
 // eventi 'tavola:aperta' e 'tavola:chiusa' su document (i giochi li usano per la pausa).
 // Le pagine possono aggiungere opzioni (caselle da spuntare) ricordate nel browser con Tavola.opzione().
 // Tavola.telefono() dice se lo schermo è stretto (sotto i 600px).
+// Lingue (Tappa 37): all'avvio traduce la pagina con Lingua.avvia() prima di leggere il titolo, e chiede conferma
+// prima di cambiare lingua, perché la pagina si ricarica e la partita ricomincia.
 const Tavola = (() => {
+    const t = (chiave, valori) => (typeof Lingua !== 'undefined' ? Lingua.t(chiave, valori) : chiave);
     let pannello = null, finestra = null, contenuto = null, opzioniBox = null, chiudiBtn = null;
     let aperto = false, spostati = [], sfondo = [], primaDiAprire = null;
 
@@ -67,16 +70,16 @@ const Tavola = (() => {
 
     function creaBarra(titolo) {
         const barra = crea('nav', 'barra-tavola');
-        barra.setAttribute('aria-label', 'Barra del gioco');
-        const casa = crea('a', 'barra-tavola__casa', '← Giochi');
+        barra.setAttribute('aria-label', t('tavola.barra'));
+        const casa = crea('a', 'barra-tavola__casa', t('tavola.casa'));
         casa.setAttribute('href', document.querySelector('.link-home')?.getAttribute('href') || '../index.html');
         const nome = crea('span', 'barra-tavola__titolo', titolo);
-        const regole = crea('button', 'barra-tavola__pulsante', 'Regole');
+        const regole = crea('button', 'barra-tavola__pulsante', t('tavola.regole'));
         regole.type = 'button';
         regole.addEventListener('click', () => apri('regole'));
         const menu = crea('button', 'barra-tavola__pulsante barra-tavola__menu', '⋯');
         menu.type = 'button';
-        menu.setAttribute('aria-label', 'Menu: modalità, opzioni e informazioni');
+        menu.setAttribute('aria-label', t('tavola.menu'));
         menu.addEventListener('click', () => apri('menu'));
         barra.append(casa, nome, regole, menu);
         return barra;
@@ -94,13 +97,13 @@ const Tavola = (() => {
         h2.id = 'pannelloTavolaTitolo';
         chiudiBtn = crea('button', 'pannello-tavola__chiudi', '✕');
         chiudiBtn.type = 'button';
-        chiudiBtn.setAttribute('aria-label', 'Chiudi e torna al gioco');
+        chiudiBtn.setAttribute('aria-label', t('tavola.chiudi'));
         chiudiBtn.addEventListener('click', chiudi);
         testa.append(h2, chiudiBtn);
         contenuto = crea('div', 'pannello-tavola__contenuto');
         opzioniBox = crea('section', 'pannello-tavola__opzioni');
-        opzioniBox.setAttribute('aria-label', 'Opzioni');
-        opzioniBox.appendChild(crea('h3', 'pannello-tavola__sottotitolo', 'Opzioni'));
+        opzioniBox.setAttribute('aria-label', t('tavola.opzioni'));
+        opzioniBox.appendChild(crea('h3', 'pannello-tavola__sottotitolo', t('tavola.opzioni')));
         opzioniBox.hidden = true;
         finestra.append(testa, contenuto, opzioniBox);
         pannello.appendChild(finestra);
@@ -146,9 +149,9 @@ const Tavola = (() => {
     function aggiungiSchermoIntero() {
         if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return;
         if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.()) return;
-        const pulsante = crea('button', 'pulsante pulsante--secondario pannello-tavola__schermo', 'Schermo intero');
+        const pulsante = crea('button', 'pulsante pulsante--secondario pannello-tavola__schermo', t('tavola.schermoIntero'));
         pulsante.type = 'button';
-        const etichetta = () => { pulsante.textContent = document.fullscreenElement ? 'Esci dallo schermo intero' : 'Schermo intero'; };
+        const etichetta = () => { pulsante.textContent = t(document.fullscreenElement ? 'tavola.esciSchermoIntero' : 'tavola.schermoIntero'); };
         pulsante.addEventListener('click', () => {
             const richiesta = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
             richiesta?.catch?.(() => {});
@@ -162,7 +165,12 @@ const Tavola = (() => {
     function avvia() {
         const main = document.querySelector('#contenitore_gioco');
         if (!main || pannello) return;
-        const titolo = (document.title.split('|')[0] || '').trim() || 'Gioco';
+        if (typeof Lingua !== 'undefined') {
+            Lingua.avvia();
+            // Cambiare lingua ricarica la pagina: si chiede conferma (finestra del browser, uguale in tutti i giochi)
+            Lingua.primaDiCambiare = () => typeof window.confirm !== 'function' || window.confirm(Lingua.t('lingua.conferma'));
+        }
+        const titolo = (document.title.split('|')[0] || '').trim() || t('tavola.gioco');
         document.body.classList.add('con-tavola');
         main.prepend(creaBarra(titolo));
         creaPannello(titolo);
