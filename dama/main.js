@@ -51,7 +51,7 @@ for (let r = 0; r < LATO; r++) {
 }
 
 function nome(giocatore) {
-    if (!dueGiocatori) return giocatore === 'bianco' ? 'Tu' : 'Computer';
+    if (!dueGiocatori) return Lingua.t(giocatore === 'bianco' ? 'giocatori.tu' : 'giocatori.computer');
     return giocatore === 'bianco' ? nomi[0] : nomi[1];
 }
 
@@ -79,8 +79,8 @@ function disegna() {
         casella.classList.toggle('casella-dama--obbligata', puoGiocareUmano() && obbligate.has(i) && selezionato === null);
         casella.classList.toggle('casella-dama--ultima', ultimaMossa !== null && (ultimaMossa.da === i || ultimaMossa.a === i));
         const r = Math.floor(i / LATO) + 1, c = i % LATO + 1;
-        const descrizione = pezzo ? `${eDama(pezzo) ? 'dama' : 'pedina'} ${colore(pezzo) === 'bianco' ? 'bianca' : 'nera'}` : 'vuota';
-        casella.setAttribute('aria-label', `Riga ${r}, colonna ${c}: ${descrizione}${destinazioni.has(i) ? ', puoi muovere qui' : ''}`);
+        const descrizione = pezzo ? Lingua.t(`dama.${eDama(pezzo) ? 'dama' : 'pedina'}${colore(pezzo) === 'bianco' ? 'Bianca' : 'Nera'}`) : Lingua.t('dama.vuota');
+        casella.setAttribute('aria-label', Lingua.t('dama.casella', { r, c, descrizione: destinazioni.has(i) ? `${descrizione}, ${Lingua.t('tavolo.muoviQui')}` : descrizione }));
     }
     document.querySelector('#nomeBianco').textContent = nome('bianco');
     document.querySelector('#nomeNero').textContent = nome('nero');
@@ -93,12 +93,12 @@ function aggiornaMessaggio() {
     if (finita) return;
     messaggi.className = '';
     if (!dueGiocatori && tocca === COLORE_PC) {
-        messaggi.textContent = 'Il computer sta pensando…';
+        messaggi.textContent = Lingua.t('tavolo.pensando');
         return;
     }
     const obbligo = mosseLegali(s, tocca).some(m => m.catture.length > 0);
-    const chi = dueGiocatori ? `Tocca a ${nome(tocca)} (${tocca})` : 'Tocca a te';
-    messaggi.textContent = obbligo ? `${chi}: devi mangiare!` : chi;
+    const chi = dueGiocatori ? Lingua.t('dama.toccaA', { nome: nome(tocca), colore: Lingua.t(`dama.${tocca}`) }) : Lingua.t('tavolo.toccaATe');
+    messaggi.textContent = obbligo ? Lingua.t('dama.deviMangiare', { chi }) : chi;
 }
 
 function clicCasella(i) {
@@ -116,7 +116,7 @@ function clicCasella(i) {
         mosseValide = mosse;
         if (mosse.length === 0) {
             const obbligo = mosseLegali(s, tocca).some(m => m.catture.length > 0);
-            messaggi.textContent = obbligo ? 'Questo pezzo non può mangiare: devi mangiare con un altro pezzo.' : 'Questo pezzo non può muovere.';
+            messaggi.textContent = Lingua.t(obbligo ? 'dama.altroPezzo' : 'dama.nonMuove');
             messaggi.className = 'messaggio--errore';
         } else {
             aggiornaMessaggio();
@@ -139,15 +139,15 @@ function eseguiMossa(mossa) {
     if (vince) {
         finita = true;
         if (!dueGiocatori) {
-            messaggi.textContent = vince === COLORE_PC ? 'Ha vinto il computer' : 'Hai vinto!';
+            messaggi.textContent = Lingua.t(vince === COLORE_PC ? 'tavolo.vinceComputer' : 'tavolo.haiVinto');
             messaggi.className = vince === COLORE_PC ? 'messaggio--errore' : 'messaggio--successo';
         } else {
-            messaggi.textContent = `Vince ${nome(vince)} (${vince})!`;
+            messaggi.textContent = Lingua.t('dama.vince', { nome: nome(vince), colore: Lingua.t(`dama.${vince}`) });
             messaggi.className = 'messaggio--successo';
         }
     } else if (mosseSenzaPresa >= MOSSE_PER_PATTA) {
         finita = true;
-        messaggi.textContent = 'Patta: 40 mosse a testa senza prese.';
+        messaggi.textContent = Lingua.t('dama.patta');
         messaggi.className = '';
     }
     disegna();

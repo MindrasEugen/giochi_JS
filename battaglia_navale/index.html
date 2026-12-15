@@ -15,24 +15,24 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Battaglia navale</h1>
-            <p class="sottotitolo" data-pannello>Disponi la tua flotta e affonda tutte le navi dell’avversario.</p>
+            <h1 data-pannello data-t="battaglia_navale.titolo">Battaglia navale</h1>
+            <p class="sottotitolo" data-pannello data-t="battaglia_navale.sottotitolo">Disponi la tua flotta e affonda tutte le navi dell’avversario.</p>
 
             <div class="barra-modalita" data-pannello>
-                <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+                <label for="modalitaGioco" class="nascosto-visivamente" data-t="tavolo.pagina.modalita">Modalità</label>
                 <select id="modalitaGioco">
-                    <option value="uno">Contro il computer</option>
-                    <option value="due">2 giocatori</option>
+                    <option value="uno" data-t="tavolo.pagina.controComputer">Contro il computer</option>
+                    <option value="due" data-t="tavolo.pagina.dueGiocatori">2 giocatori</option>
                 </select>
-                <label for="difficolta" class="nascosto-visivamente">Difficoltà</label>
+                <label for="difficolta" class="nascosto-visivamente" data-t="tavolo.pagina.difficolta">Difficoltà</label>
                 <select id="difficolta">
-                    <option value="facile">Facile</option>
-                    <option value="normale" selected>Normale</option>
+                    <option value="facile" data-t="tavolo.pagina.facile">Facile</option>
+                    <option value="normale" selected data-t="battaglia_navale.normale">Normale</option>
                 </select>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="tavolo.pagina.nomi">Nomi</button>
             </div>
 
-            <div class="tabellone" aria-label="Navi rimaste">
+            <div class="tabellone" aria-label="Navi rimaste" data-t-aria-label="battaglia_navale.naviRimaste">
                 <div class="segnapunti">
                     <span class="segnapunti__nome" id="nomeMio">La tua flotta</span>
                     <span class="segnapunti__punti" id="naviMie">5</span>
@@ -44,13 +44,13 @@
             </div>
 
             <!-- Disposizione delle navi -->
-            <section class="disposizione" id="disposizione" aria-label="Disposizione delle navi">
+            <section class="disposizione" id="disposizione" aria-label="Disposizione delle navi" data-t-aria-label="battaglia_navale.disposizione">
                 <p class="disposizione__istruzioni" id="istruzioniDisposizione"></p>
                 <div class="disposizione__azioni">
                     <button type="button" id="ruota" class="pulsante pulsante--secondario">↻ Orizzontale</button>
-                    <button type="button" id="casuale" class="pulsante pulsante--secondario">🎲 A caso</button>
-                    <button type="button" id="svuota" class="pulsante pulsante--secondario">Ricomincia</button>
-                    <button type="button" id="conferma" class="pulsante" disabled>Conferma la flotta</button>
+                    <button type="button" id="casuale" class="pulsante pulsante--secondario" data-t="battaglia_navale.casuale">🎲 A caso</button>
+                    <button type="button" id="svuota" class="pulsante pulsante--secondario" data-t="battaglia_navale.svuota">Ricomincia</button>
+                    <button type="button" id="conferma" class="pulsante" disabled data-t="battaglia_navale.conferma">Conferma la flotta</button>
                 </div>
             </section>
 
@@ -67,22 +67,22 @@
 
             <p id="messaggi" aria-live="polite"></p>
             <div class="azioni">
-                <button type="button" id="nuovaPartita" class="pulsante">Nuova partita</button>
+                <button type="button" id="nuovaPartita" class="pulsante" data-t="tavolo.pagina.nuovaPartita">Nuova partita</button>
             </div>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole del gioco</summary>
+                <summary data-t="tavolo.pagina.regole">Regole del gioco</summary>
                 <ol>
-                    <li>Ogni giocatore ha una griglia 10 × 10 e 5 navi: portaerei (5 caselle), corazzata (4), incrociatore (3), sottomarino (3) e cacciatorpediniere (2).</li>
-                    <li>Le navi si mettono in orizzontale o in verticale e non possono toccarsi, nemmeno in diagonale. Per metterle tocca la casella di partenza; “↻” cambia il verso, “A caso” le dispone tutte.</li>
-                    <li>A turno si spara un colpo in una casella della griglia avversaria: “acqua”, “colpito” oppure “colpito e affondato” quando tutte le caselle di una nave sono state colpite.</li>
-                    <li>Vince chi affonda per primo tutta la flotta avversaria.</li>
-                    <li>In due giocatori, tra un turno e l’altro compare la schermata “Passa il dispositivo”: chi non gioca non deve guardare.</li>
+                    <li data-t="battaglia_navale.regola1">Ogni giocatore ha una griglia 10 × 10 e 5 navi: portaerei (5 caselle), corazzata (4), incrociatore (3), sottomarino (3) e cacciatorpediniere (2).</li>
+                    <li data-t="battaglia_navale.regola2">Le navi si mettono in orizzontale o in verticale e non possono toccarsi, nemmeno in diagonale. Per metterle tocca la casella di partenza; “↻” cambia il verso, “A caso” le dispone tutte.</li>
+                    <li data-t="battaglia_navale.regola3">A turno si spara un colpo in una casella della griglia avversaria: “acqua”, “colpito” oppure “colpito e affondato” quando tutte le caselle di una nave sono state colpite.</li>
+                    <li data-t="battaglia_navale.regola4">Vince chi affonda per primo tutta la flotta avversaria.</li>
+                    <li data-t="battaglia_navale.regola5">In due giocatori, tra un turno e l’altro compare la schermata “Passa il dispositivo”: chi non gioca non deve guardare.</li>
                 </ol>
             </details>
         </div>
         <script src="../js/giocatori.js"></script>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>
         <script src="../js/indietro.js"></script>

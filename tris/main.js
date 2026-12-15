@@ -24,7 +24,7 @@ function disegnaGriglia() {
     const riga = rigaVincente(caselle);
     for (let i = 0; i < celle.length; i++) {
         celle[i].textContent = caselle[i];
-        celle[i].setAttribute('aria-label', `Casella ${i + 1}: ${caselle[i] === '' ? 'vuota' : caselle[i]}`);
+        celle[i].setAttribute('aria-label', caselle[i] === '' ? Lingua.t('tris.casellaVuota', { n: i + 1 }) : Lingua.t('tris.casella', { n: i + 1, simbolo: caselle[i] }));
         if (caselle[i] === '') {
             delete celle[i].dataset.simbolo;
         } else {
@@ -47,7 +47,7 @@ function controPC() {
 // Nome di chi gioca con un simbolo: a 2 giocatori X è il giocatore 1 e O il giocatore 2
 function nomeDi(simbolo) {
     if (controPC()) {
-        return simbolo === 'X' ? 'Tu' : 'Computer';
+        return Lingua.t(simbolo === 'X' ? 'giocatori.tu' : 'giocatori.computer');
     }
     return simbolo === 'X' ? nomi[0] : nomi[1];
 }
@@ -66,7 +66,7 @@ function aggiornaPunteggi() {
 function controllaFinePartita() {
     const vincitore = trovaVincitore(caselle);
     if (vincitore !== null) {
-        messaggi.textContent = controPC() ? `Il vincitore è ${vincitore}` : `Vince ${nomeDi(vincitore)} (${vincitore})`;
+        messaggi.textContent = controPC() ? Lingua.t('tris.vincitore', { simbolo: vincitore }) : Lingua.t('tris.vince', { nome: nomeDi(vincitore), simbolo: vincitore });
         partitaFinita = true;
         if (vincitore === 'X') {
             vittorieX++;
@@ -75,7 +75,7 @@ function controllaFinePartita() {
         }
         aggiornaPunteggi();
     } else if (grigliaPiena(caselle)) {
-        messaggi.textContent = 'Pareggio';
+        messaggi.textContent = Lingua.t('tris.pareggio');
         partitaFinita = true;
     }
 }
@@ -86,7 +86,7 @@ function giocaMossa(indice) {
     controllaFinePartita();
     if (partitaFinita === false) {
         giocatoreCorrente === 'X' ? giocatoreCorrente = 'O' : giocatoreCorrente = 'X';
-        messaggi.textContent = controPC() ? `È il turno di: ${giocatoreCorrente}` : `È il turno di ${nomeDi(giocatoreCorrente)} (${giocatoreCorrente})`;
+        messaggi.textContent = controPC() ? Lingua.t('tris.turnoSimbolo', { simbolo: giocatoreCorrente }) : Lingua.t('tris.turno', { nome: nomeDi(giocatoreCorrente), simbolo: giocatoreCorrente });
     }
     aggiornaTurno();
 }
@@ -97,7 +97,7 @@ function iniziaPartita() {
     partitaFinita = false;
     disegnaGriglia();
     aggiornaTurno();
-    messaggi.textContent = controPC() ? 'Comincia X' : `Comincia ${nomeDi('X')} (X)`;
+    messaggi.textContent = controPC() ? Lingua.t('tris.comincia', { simbolo: 'X' }) : Lingua.t('tris.cominciaNome', { nome: nomeDi('X'), simbolo: 'X' });
 }
 
 function azzeraPunteggi() {

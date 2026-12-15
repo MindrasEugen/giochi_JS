@@ -15,25 +15,25 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Dama</h1>
-            <p class="sottotitolo" data-pannello>La dama italiana: mangia tutti i pezzi dell’avversario o lascialo senza mosse.</p>
+            <h1 data-pannello data-t="dama.titolo">Dama</h1>
+            <p class="sottotitolo" data-pannello data-t="dama.sottotitolo">La dama italiana: mangia tutti i pezzi dell’avversario o lascialo senza mosse.</p>
 
             <div class="barra-modalita" data-pannello>
-                <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+                <label for="modalitaGioco" class="nascosto-visivamente" data-t="tavolo.pagina.modalita">Modalità</label>
                 <select id="modalitaGioco">
-                    <option value="uno">Contro il computer</option>
-                    <option value="due">2 giocatori</option>
+                    <option value="uno" data-t="tavolo.pagina.controComputer">Contro il computer</option>
+                    <option value="due" data-t="tavolo.pagina.dueGiocatori">2 giocatori</option>
                 </select>
-                <label for="difficolta" class="nascosto-visivamente">Difficoltà</label>
+                <label for="difficolta" class="nascosto-visivamente" data-t="tavolo.pagina.difficolta">Difficoltà</label>
                 <select id="difficolta">
-                    <option value="facile">Facile</option>
-                    <option value="media" selected>Media</option>
-                    <option value="difficile">Difficile</option>
+                    <option value="facile" data-t="tavolo.pagina.facile">Facile</option>
+                    <option value="media" selected data-t="tavolo.pagina.media">Media</option>
+                    <option value="difficile" data-t="tavolo.pagina.difficile">Difficile</option>
                 </select>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="tavolo.pagina.nomi">Nomi</button>
             </div>
 
-            <div class="tabellone" aria-label="Pezzi rimasti">
+            <div class="tabellone" aria-label="Pezzi rimasti" data-t-aria-label="dama.pezziRimasti">
                 <div class="segnapunti segnapunti--bianco">
                     <span class="pezzo-icona pezzo-icona--bianco" aria-hidden="true"></span>
                     <span class="segnapunti__nome" id="nomeBianco">Tu</span>
@@ -47,28 +47,28 @@
             </div>
 
             <!-- 64 caselle, create da main.js -->
-            <div class="scacchiera" id="scacchiera" role="grid" aria-label="Scacchiera della dama"></div>
+            <div class="scacchiera" id="scacchiera" role="grid" aria-label="Scacchiera della dama" data-t-aria-label="dama.scacchiera"></div>
 
             <p id="messaggi" aria-live="polite"></p>
             <div class="azioni">
-                <button type="button" id="nuovaPartita" class="pulsante">Nuova partita</button>
+                <button type="button" id="nuovaPartita" class="pulsante" data-t="tavolo.pagina.nuovaPartita">Nuova partita</button>
             </div>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole del gioco (dama italiana)</summary>
+                <summary data-t="dama.regoleTitolo">Regole del gioco (dama italiana)</summary>
                 <ol>
-                    <li>Si gioca sulle caselle scure. Il bianco comincia. Le pedine si muovono di una casella in diagonale, solo in avanti.</li>
-                    <li>Si mangia saltando un pezzo avversario vicino, se la casella dopo è libera; si può continuare a saltare con lo stesso pezzo.</li>
-                    <li>Mangiare è obbligatorio. Se ci sono più prese possibili si sceglie: quella che mangia più pezzi; a parità, quella fatta con la dama; poi quella che mangia più dame; poi quella che incontra prima una dama.</li>
-                    <li>La pedina mangia solo in avanti e non può mangiare la dama.</li>
-                    <li>La pedina che arriva sull’ultima riga diventa dama (e la mossa finisce lì). La dama si muove e mangia di una casella in tutte le diagonali.</li>
-                    <li>Perde chi resta senza pezzi o senza mosse. Dopo 40 mosse a testa senza prese la partita è patta.</li>
-                    <li>Per muovere: tocca un tuo pezzo e poi la casella di arrivo evidenziata. Contro il computer giochi con il bianco.</li>
+                    <li data-t="dama.regola1">Si gioca sulle caselle scure. Il bianco comincia. Le pedine si muovono di una casella in diagonale, solo in avanti.</li>
+                    <li data-t="dama.regola2">Si mangia saltando un pezzo avversario vicino, se la casella dopo è libera; si può continuare a saltare con lo stesso pezzo.</li>
+                    <li data-t="dama.regola3">Mangiare è obbligatorio. Se ci sono più prese possibili si sceglie: quella che mangia più pezzi; a parità, quella fatta con la dama; poi quella che mangia più dame; poi quella che incontra prima una dama.</li>
+                    <li data-t="dama.regola4">La pedina mangia solo in avanti e non può mangiare la dama.</li>
+                    <li data-t="dama.regola5">La pedina che arriva sull’ultima riga diventa dama (e la mossa finisce lì). La dama si muove e mangia di una casella in tutte le diagonali.</li>
+                    <li data-t="dama.regola6">Perde chi resta senza pezzi o senza mosse. Dopo 40 mosse a testa senza prese la partita è patta.</li>
+                    <li data-t="dama.regola7">Per muovere: tocca un tuo pezzo e poi la casella di arrivo evidenziata. Contro il computer giochi con il bianco.</li>
                 </ol>
             </details>
         </div>
         <script src="../js/giocatori.js"></script>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>
         <script src="../js/indietro.js"></script>

@@ -103,3 +103,4 @@ Ultima modifica: 2026-11-03
 - 2026-12-15 - Tappa 40: 7 giochi con il mazzo francese tradotti per intero (Poker con i termini di ogni lingua, frasi con «Tu» anche nei giochi a combinazioni); nessun ritocco CSS.
 - 2026-12-15 - Tappa 41: 10 solitari tradotti per intero (chiavi comuni solitario.pagina.* in js/testi-carte.js, testi.js per gioco, errore dello Spider tradotto dalla pagina); nessun ritocco CSS.
 - 2026-12-15 - Tappa 42: 8 giochi arcade tradotti per intero (anche le scritte disegnate sul campo); chiavi arcade comuni in js/testi-comuni.js; nessun ritocco CSS.
+- 2026-12-15 - Tappa 43: 6 giochi da tavolo tradotti (notazione degli scacchi nelle lettere di ogni lingua); corretto il test del Mercante che falliva a volte quando vinceva «Tu».

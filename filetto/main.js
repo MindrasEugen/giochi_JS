@@ -9,7 +9,7 @@ const pulsanteNuova = document.querySelector('#nuovaPartita');
 
 const COLORE_PC = 'N';
 const MOSSE_PER_PATTA = 50;
-const NOMI_COLORI = { B: 'bianco', N: 'nero' };
+const NOMI_COLORI = { B: Lingua.t('filetto.bianco'), N: Lingua.t('filetto.nero') }; // testi in filetto/testi.js (Tappa 43)
 
 let stato = statoIniziale();
 let selezionato = null;     // pedina scelta per lo spostamento
@@ -42,7 +42,7 @@ const punti = COORDINATE.map(([x, y], i) => {
 });
 
 function nome(g) {
-    if (!dueGiocatori) return g === 'B' ? 'Tu' : 'Computer';
+    if (!dueGiocatori) return Lingua.t(g === 'B' ? 'giocatori.tu' : 'giocatori.computer');
     return g === 'B' ? nomi[0] : nomi[1];
 }
 
@@ -82,13 +82,16 @@ function disegna() {
         punto.classList.toggle('punto--rimovibile', rimovibiliOra.has(i));
         punto.classList.toggle('punto--mulino', g !== '' && inMulino(mostrati, i));
         punto.classList.toggle('punto--ultimo', ultimaMossa !== null && (ultimaMossa.a === i || ultimaMossa.da === i));
-        const descrizione = g ? `pedina ${NOMI_COLORI[g]}` : 'libero';
-        punto.setAttribute('aria-label', `Punto ${i + 1}: ${descrizione}${rimovibiliOra.has(i) ? ', puoi toglierla' : ''}${destinazioni.has(i) ? ', puoi muovere qui' : ''}`);
+        const descrizione = g ? Lingua.t(`filetto.pedina${g}`) : Lingua.t('filetto.libero');
+        const parti = [descrizione];
+        if (rimovibiliOra.has(i)) parti.push(Lingua.t('filetto.puoiTogliere'));
+        if (destinazioni.has(i)) parti.push(Lingua.t('tavolo.muoviQui'));
+        punto.setAttribute('aria-label', Lingua.t('filetto.punto', { n: i + 1, descrizione: parti.join(', ') }));
     });
     for (const g of ['B', 'N']) {
         document.querySelector(`#nome${g}`).textContent = nome(g);
         document.querySelector(`#tavola${g}`).textContent = mostrati.filter(p => p === g).length;
-        document.querySelector(`#mano${g}`).textContent = `${stato.daPiazzare[g]} in mano`;
+        document.querySelector(`#mano${g}`).textContent = Lingua.t('filetto.inMano', { n: stato.daPiazzare[g] });
     }
     contenitore.dataset.turno = finita ? '' : stato.tocca;
     contenitore.dataset.fase = finita ? '' : (inSospeso ? 'rimuovi' : fase(stato, stato.tocca));
@@ -98,18 +101,18 @@ function aggiornaMessaggio() {
     if (finita) return;
     messaggi.className = '';
     if (!dueGiocatori && stato.tocca === COLORE_PC) {
-        messaggi.textContent = 'Il computer sta pensando…';
+        messaggi.textContent = Lingua.t('tavolo.pensando');
         return;
     }
-    const chi = dueGiocatori ? `${nome(stato.tocca)} (${NOMI_COLORI[stato.tocca]})` : 'Tu';
+    const chi = dueGiocatori ? Lingua.t('filetto.conColore', { nome: nome(stato.tocca), colore: NOMI_COLORI[stato.tocca] }) : Lingua.t('giocatori.tu');
     if (inSospeso) {
-        messaggi.textContent = `Mulino! ${chi}: scegli una pedina avversaria da togliere.`;
+        messaggi.textContent = Lingua.t('filetto.mulino', { chi }); // a 1 giocatore si usa filetto.mulino.tu
         messaggi.className = 'messaggio--successo';
         return;
     }
     const f = fase(stato, stato.tocca);
-    const azione = { piazza: 'metti una pedina in un punto libero', muovi: 'sposta una pedina in un punto vicino', vola: 'hai 3 pedine: puoi volare in qualsiasi punto libero' }[f];
-    messaggi.textContent = dueGiocatori ? `Tocca a ${chi}: ${azione}.` : `Tocca a te: ${azione}.`;
+    const azione = Lingua.t(`filetto.${f}`); // piazza, muovi o vola
+    messaggi.textContent = Lingua.t('filetto.turno', { chi, azione });
 }
 
 // Prova lo spostamento: se forma un mulino aspetta la scelta della pedina da togliere
@@ -134,7 +137,7 @@ function clicPunto(i) {
             inSospeso = null;
             esegui(mossa);
         } else {
-            messaggi.textContent = 'Scegli una delle pedine avversarie evidenziate.';
+            messaggi.textContent = Lingua.t('filetto.sceglieEvidenziata');
             messaggi.className = 'messaggio--errore';
         }
         return;
@@ -148,7 +151,7 @@ function clicPunto(i) {
         const haMosse = mosseLegali(stato).some(m => m.da === i);
         selezionato = haMosse ? i : null;
         if (!haMosse) {
-            messaggi.textContent = 'Questa pedina non può muovere.';
+            messaggi.textContent = Lingua.t('filetto.nonMuove');
             messaggi.className = 'messaggio--errore';
         } else {
             aggiornaMessaggio();
@@ -173,15 +176,15 @@ function esegui(mossa) {
     if (vince) {
         finita = true;
         if (!dueGiocatori) {
-            messaggi.textContent = vince === COLORE_PC ? 'Ha vinto il computer' : 'Hai vinto!';
+            messaggi.textContent = Lingua.t(vince === COLORE_PC ? 'tavolo.vinceComputer' : 'tavolo.haiVinto');
             messaggi.className = vince === COLORE_PC ? 'messaggio--errore' : 'messaggio--successo';
         } else {
-            messaggi.textContent = `Vince ${nome(vince)} (${NOMI_COLORI[vince]})!`;
+            messaggi.textContent = Lingua.t('filetto.vince', { nome: nome(vince), colore: NOMI_COLORI[vince] });
             messaggi.className = 'messaggio--successo';
         }
     } else if (mosseSenzaPresa >= MOSSE_PER_PATTA) {
         finita = true;
-        messaggi.textContent = 'Patta: 50 mosse senza togliere pedine.';
+        messaggi.textContent = Lingua.t('filetto.patta');
         messaggi.className = '';
     }
     disegna();

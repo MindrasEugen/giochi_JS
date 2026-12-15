@@ -530,3 +530,92 @@ Lingua.aggiungi({
         'arcade.vincePunteggio': '{nome} gewinnt: {a} zu {b}.'
     }
 });
+
+// Parti comuni dei giochi da tavolo (Tappa 43): barra delle modalità, difficoltà e messaggi del computer.
+Lingua.aggiungi({
+    it: {
+        'tavolo.pagina.modalita': 'Modalità',
+        'tavolo.pagina.controComputer': 'Contro il computer',
+        'tavolo.pagina.dueGiocatori': '2 giocatori',
+        'tavolo.pagina.difficolta': 'Difficoltà',
+        'tavolo.pagina.facile': 'Facile',
+        'tavolo.pagina.media': 'Media',
+        'tavolo.pagina.difficile': 'Difficile',
+        'tavolo.pagina.nomi': 'Nomi',
+        'tavolo.pagina.nuovaPartita': 'Nuova partita',
+        'tavolo.pagina.regole': 'Regole del gioco',
+        'tavolo.pensando': 'Il computer sta pensando…',
+        'tavolo.haiVinto': 'Hai vinto!',
+        'tavolo.vinceComputer': 'Ha vinto il computer',
+        'tavolo.toccaATe': 'Tocca a te',
+        'tavolo.muoviQui': 'puoi muovere qui'
+    },
+    en: {
+        'tavolo.pagina.modalita': 'Mode',
+        'tavolo.pagina.controComputer': 'Against the computer',
+        'tavolo.pagina.dueGiocatori': '2 players',
+        'tavolo.pagina.difficolta': 'Difficulty',
+        'tavolo.pagina.facile': 'Easy',
+        'tavolo.pagina.media': 'Medium',
+        'tavolo.pagina.difficile': 'Hard',
+        'tavolo.pagina.nomi': 'Names',
+        'tavolo.pagina.nuovaPartita': 'New game',
+        'tavolo.pagina.regole': 'Rules',
+        'tavolo.pensando': 'The computer is thinking…',
+        'tavolo.haiVinto': 'You won!',
+        'tavolo.vinceComputer': 'The computer won',
+        'tavolo.toccaATe': 'Your turn',
+        'tavolo.muoviQui': 'you can move here'
+    },
+    fr: {
+        'tavolo.pagina.modalita': 'Mode',
+        'tavolo.pagina.controComputer': 'Contre l’ordinateur',
+        'tavolo.pagina.dueGiocatori': '2 joueurs',
+        'tavolo.pagina.difficolta': 'Difficulté',
+        'tavolo.pagina.facile': 'Facile',
+        'tavolo.pagina.media': 'Moyen',
+        'tavolo.pagina.difficile': 'Difficile',
+        'tavolo.pagina.nomi': 'Noms',
+        'tavolo.pagina.nuovaPartita': 'Nouvelle partie',
+        'tavolo.pagina.regole': 'Règles du jeu',
+        'tavolo.pensando': 'L’ordinateur réfléchit…',
+        'tavolo.haiVinto': 'Tu as gagné !',
+        'tavolo.vinceComputer': 'L’ordinateur a gagné',
+        'tavolo.toccaATe': 'À toi de jouer',
+        'tavolo.muoviQui': 'tu peux jouer ici'
+    },
+    ro: {
+        'tavolo.pagina.modalita': 'Mod de joc',
+        'tavolo.pagina.controComputer': 'Contra calculatorului',
+        'tavolo.pagina.dueGiocatori': '2 jucători',
+        'tavolo.pagina.difficolta': 'Dificultate',
+        'tavolo.pagina.facile': 'Ușor',
+        'tavolo.pagina.media': 'Mediu',
+        'tavolo.pagina.difficile': 'Greu',
+        'tavolo.pagina.nomi': 'Nume',
+        'tavolo.pagina.nuovaPartita': 'Joc nou',
+        'tavolo.pagina.regole': 'Regulile jocului',
+        'tavolo.pensando': 'Calculatorul se gândește…',
+        'tavolo.haiVinto': 'Ai câștigat!',
+        'tavolo.vinceComputer': 'A câștigat calculatorul',
+        'tavolo.toccaATe': 'E rândul tău',
+        'tavolo.muoviQui': 'poți muta aici'
+    },
+    de: {
+        'tavolo.pagina.modalita': 'Modus',
+        'tavolo.pagina.controComputer': 'Gegen den Computer',
+        'tavolo.pagina.dueGiocatori': '2 Spieler',
+        'tavolo.pagina.difficolta': 'Schwierigkeit',
+        'tavolo.pagina.facile': 'Leicht',
+        'tavolo.pagina.media': 'Mittel',
+        'tavolo.pagina.difficile': 'Schwer',
+        'tavolo.pagina.nomi': 'Namen',
+        'tavolo.pagina.nuovaPartita': 'Neues Spiel',
+        'tavolo.pagina.regole': 'Spielregeln',
+        'tavolo.pensando': 'Der Computer denkt nach…',
+        'tavolo.haiVinto': 'Du hast gewonnen!',
+        'tavolo.vinceComputer': 'Der Computer hat gewonnen',
+        'tavolo.toccaATe': 'Du bist dran',
+        'tavolo.muoviQui': 'du kannst hierher ziehen'
+    }
+});

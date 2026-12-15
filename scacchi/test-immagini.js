@@ -28,7 +28,8 @@ promozione.scelte = ['Q', 'R', 'B', 'N'].map(pezzo => { const n = new Nodo('butt
 const c = vm.createContext({ document, setTimeout: () => 1, clearTimeout() {},
     Giocatori: { leggiNomi: () => ['Uno', 'Due'], collegaBarra() {} } });
 const esegui = codice => vm.runInContext(codice, c);
-for (const file of ['funzioni.js', 'main.js']) esegui(fs.readFileSync(path.join(__dirname, file), 'utf8'));
+// Testi in italiano come nella pagina (Tappa 43): lingua.js, testi comuni e testi degli scacchi prima del gioco
+for (const file of ['../js/lingua.js', '../js/testi-comuni.js', 'testi.js', 'funzioni.js', 'main.js']) esegui(fs.readFileSync(path.join(__dirname, file), 'utf8'));
 function immagini(nodo) { return nodo.children.flatMap(n => n.tag === 'img' ? [n] : immagini(n)); }
 const tavolo = nodi.get('#scacchiera');
 assert.equal(immagini(tavolo).length, 32);

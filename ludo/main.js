@@ -6,7 +6,8 @@ const messaggi = document.querySelector('#messaggi');
 const selectNumero = document.querySelector('#numeroGiocatori');
 
 const FACCE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-const NOMI = { rosso: 'Rosso', verde: 'Verde', giallo: 'Giallo', blu: 'Blu' };
+// testi in ludo/testi.js (Tappa 43)
+const NOMI = { rosso: Lingua.t('ludo.rosso'), verde: Lingua.t('ludo.verde'), giallo: Lingua.t('ludo.giallo'), blu: Lingua.t('ludo.blu') };
 const ATTESA_PC = 650;
 
 let stato = statoIniziale(4);
@@ -84,8 +85,8 @@ function disegna() {
             const giocabile = !finita && tiro !== null && colore === coloreDiTurno() && tipo(colore) === 'umano' && mobili.has(k);
             pedina.classList.toggle('pedina-ludo--mobile', giocabile);
             pedina.disabled = !giocabile;
-            const dove = pos === -1 ? 'in base' : pos === ARRIVO ? 'arrivata' : pos > 50 ? 'nella colonna di arrivo' : `sulla casella ${assoluta(colore, pos) + 1}`;
-            pedina.setAttribute('aria-label', `Pedina ${NOMI[colore].toLowerCase()} ${k + 1}, ${dove}`);
+            const dove = pos === -1 ? Lingua.t('ludo.inBase') : pos === ARRIVO ? Lingua.t('ludo.arrivata') : pos > 50 ? Lingua.t('ludo.colonnaArrivo') : Lingua.t('ludo.sullaCasella', { n: assoluta(colore, pos) + 1 });
+            pedina.setAttribute('aria-label', Lingua.t(`ludo.pedina.${colore}`, { n: k + 1, dove }));
             pedina.addEventListener('click', () => scegli(k));
             cella(r, c).appendChild(pedina);
         });
@@ -105,7 +106,7 @@ function disegna() {
 function mostraDado(valore) {
     dado.dataset.valore = valore;
     dado.textContent = FACCE[valore];
-    dado.setAttribute('aria-label', `Dado: ${valore}`);
+    dado.setAttribute('aria-label', Lingua.t('ludo.dado', { n: valore }));
     dado.classList.remove('dado--lancio');
     void dado.offsetWidth;
     dado.classList.add('dado--lancio');
@@ -114,10 +115,10 @@ function mostraDado(valore) {
 function annunciaTurno() {
     if (finita) return;
     const colore = coloreDiTurno();
-    const chi = tipo(colore) === 'umano' ? NOMI[colore] : `${NOMI[colore]} (computer)`;
+    const chi = tipo(colore) === 'umano' ? NOMI[colore] : Lingua.t('ludo.conComputer', { colore: NOMI[colore] });
     messaggi.textContent = tipo(colore) === 'umano'
-        ? `Tocca a ${chi}: lancia il dado${stato.seiDiFila > 0 ? ' di nuovo' : ''}.`
-        : `Tocca a ${chi}…`;
+        ? Lingua.t(stato.seiDiFila > 0 ? 'ludo.lanciaDiNuovo' : 'ludo.lancia', { chi })
+        : Lingua.t('ludo.toccaComputer', { chi });
     messaggi.className = '';
 }
 
@@ -128,7 +129,7 @@ function lancia() {
     const colore = coloreDiTurno();
     mosseOra = mossePossibili(stato, colore, tiro);
     if (mosseOra.length === 0) {
-        messaggi.textContent = `${NOMI[colore]}: ${tiro}, nessuna mossa possibile.`;
+        messaggi.textContent = Lingua.t('ludo.nessunaMossa', { colore: NOMI[colore], n: tiro });
         disegna();
         timer = setTimeout(() => esegui(null), 900);
         return;
@@ -138,7 +139,7 @@ function lancia() {
         timer = setTimeout(() => dopoPannello(() => esegui(mossaPC(stato, colore, tiro))), ATTESA_PC);
         return;
     }
-    messaggi.textContent = `${NOMI[colore]}: hai fatto ${tiro}. Tocca la pedina da muovere.`;
+    messaggi.textContent = Lingua.t('ludo.haiFatto', { colore: NOMI[colore], n: tiro });
     disegna();
 }
 
@@ -156,13 +157,13 @@ function esegui(mossa) {
     const vince = vincitore(stato);
     if (vince) {
         finita = true;
-        messaggi.textContent = `Vince ${NOMI[vince]}${tipo(vince) === 'computer' ? ' (computer)' : ''}!`;
+        messaggi.textContent = Lingua.t('ludo.vince', { chi: tipo(vince) === 'computer' ? Lingua.t('ludo.conComputer', { colore: NOMI[vince] }) : NOMI[vince] });
         messaggi.className = tipo(vince) === 'umano' ? 'messaggio--successo' : 'messaggio--errore';
         disegna();
         return;
     }
     if (mossa && mossa.mangia.length > 0) {
-        messaggi.textContent = `${NOMI[colore]} mangia ${mossa.mangia.map(p => NOMI[p.colore].toLowerCase()).join(' e ')}!`;
+        messaggi.textContent = Lingua.t('ludo.mangia', { colore: NOMI[colore], altri: mossa.mangia.map(p => NOMI[p.colore]).join(Lingua.t('ludo.e')) });
     }
     disegna();
     prossimoTurno(mossa && mossa.mangia.length > 0 ? 900 : 0);
@@ -188,7 +189,7 @@ function iniziaPartita() {
     finita = false;
     dado.textContent = '🎲';
     delete dado.dataset.valore;
-    dado.setAttribute('aria-label', 'Lancia il dado');
+    dado.setAttribute('aria-label', Lingua.t('ludo.lanciaDado'));
     disegna();
     prossimoTurno();
 }

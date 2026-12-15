@@ -22,7 +22,8 @@ const { ambiente, GIOCATORI_FINTI, attendi } = require('../scripts/dom-minimo.js
             await attendi();
         }
         assert.ok(automatico, 'il pulsante "Estrai fino alla fine" compare durante l’estrazione');
-        assert.match(a.$('#messaggi').textContent, /Vince|Pareggio/);
+        // chi vince può essere «Tu»: allora il messaggio è «Hai vinto» (variante .tu delle chiavi, Tappa 39)
+        assert.match(a.$('#messaggi').textContent, /Vince|Pareggio|Hai vinto/);
         const classifica = a.$('#risultati').children[1].children;
         assert.equal(classifica.length, Number(modalita.split('-')[1]));
         assert.ok(classifica.every(li => /fiche/.test(li.textContent)));

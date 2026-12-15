@@ -50,12 +50,17 @@ function creaGriglia(griglia, alClic) {
 const celleMie = creaGriglia(grigliaMia, clicMia);
 const celleNemiche = creaGriglia(grigliaNemica, clicNemica);
 
+// Nome della nave nella lingua scelta: il motore usa il nome italiano (testi in battaglia_navale/testi.js, Tappa 43)
+function nomeNave(nave, conArticolo = false) {
+    return Lingua.t(`battaglia_navale.${conArticolo ? 'laNave' : 'nave'}.${nave.nome}`);
+}
+
 function coordinata(i) {
     return `${RIGHE[Math.floor(i / LATO)]}${(i % LATO) + 1}`;
 }
 
 function nome(indice) {
-    if (!dueGiocatori) return indice === 0 ? 'Tu' : 'Computer';
+    if (!dueGiocatori) return Lingua.t(indice === 0 ? 'giocatori.tu' : 'giocatori.computer');
     return nomi[indice];
 }
 
@@ -81,11 +86,11 @@ function disegnaGriglia(celle, flotta, mostraNavi, bersaglio) {
         cella.classList.toggle('cella-mare--affondata', Boolean(naveAffondata));
         cella.textContent = colpo === 'acqua' ? '•' : (colpo === 'colpito' ? '✕' : '');
         cella.disabled = bersaglio ? (fasePartita !== 'gioco' || inAttesa || flotta.colpi.has(i) || (!dueGiocatori && tocca !== 0)) : fasePartita !== 'disposizione';
-        let descrizione = 'mare';
-        if (colpo === 'acqua') descrizione = 'acqua';
-        else if (colpo === 'colpito') descrizione = naveAffondata ? `${nave.nome} affondata` : 'colpito';
-        else if (nave && mostraNavi) descrizione = nave.nome;
-        cella.setAttribute('aria-label', `${coordinata(i)}: ${descrizione}`);
+        let descrizione = Lingua.t('battaglia_navale.mare');
+        if (colpo === 'acqua') descrizione = Lingua.t('battaglia_navale.acqua');
+        else if (colpo === 'colpito') descrizione = naveAffondata ? Lingua.t('battaglia_navale.affondata', { nave: nomeNave(nave) }) : Lingua.t('battaglia_navale.colpito');
+        else if (nave && mostraNavi) descrizione = nomeNave(nave);
+        cella.setAttribute('aria-label', Lingua.t('battaglia_navale.cella', { casa: coordinata(i), descrizione }));
     });
 }
 
@@ -96,23 +101,21 @@ function disegna() {
     disegnaGriglia(celleNemiche, flotte[altro], fasePartita === 'fine', true);
     disposizione.hidden = fasePartita !== 'disposizione';
     campoNemico.hidden = fasePartita === 'disposizione';
-    document.querySelector('#titoloMio').textContent = dueGiocatori ? `Flotta di ${nome(io)}` : 'La tua flotta';
-    document.querySelector('#titoloNemico').textContent = dueGiocatori ? `Flotta di ${nome(altro)}` : 'Flotta nemica';
-    document.querySelector('#nomeMio').textContent = dueGiocatori ? nome(io) : 'La tua flotta';
-    document.querySelector('#nomeNemico').textContent = dueGiocatori ? nome(altro) : 'Flotta nemica';
+    document.querySelector('#titoloMio').textContent = dueGiocatori ? Lingua.t('battaglia_navale.flottaDi', { nome: nome(io) }) : Lingua.t('battaglia_navale.tuaFlotta');
+    document.querySelector('#titoloNemico').textContent = dueGiocatori ? Lingua.t('battaglia_navale.flottaDi', { nome: nome(altro) }) : Lingua.t('battaglia_navale.flottaNemica');
+    document.querySelector('#nomeMio').textContent = dueGiocatori ? nome(io) : Lingua.t('battaglia_navale.tuaFlotta');
+    document.querySelector('#nomeNemico').textContent = dueGiocatori ? nome(altro) : Lingua.t('battaglia_navale.flottaNemica');
     document.querySelector('#naviMie').textContent = naviRimaste(flotte[io]) || (fasePartita === 'disposizione' ? NAVI.length : 0);
     document.querySelector('#naviNemiche').textContent = fasePartita === 'disposizione' ? NAVI.length : naviRimaste(flotte[altro]);
     contenitore.dataset.fase = fasePartita;
     if (fasePartita === 'disposizione') {
         const prossima = NAVI[flotte[chiDispone].navi.length];
-        const chi = dueGiocatori ? `${nome(chiDispone)}: ` : '';
-        // a 1 giocatore la frase comincia con la maiuscola, a 2 giocatori dopo il nome
-        const frase = prossima
-            ? `metti la ${prossima.nome.toLowerCase()} (${prossima.lunghezza} caselle): tocca la casella di partenza.`
-            : 'flotta pronta. Premi “Conferma la flotta”.';
-        istruzioni.textContent = chi ? `${chi}${frase}` : frase.charAt(0).toUpperCase() + frase.slice(1);
+        // a 2 giocatori la frase comincia con il nome di chi dispone (chiavi ...Nome)
+        const valori = { nome: nome(chiDispone), nave: prossima && nomeNave(prossima, true), n: prossima?.lunghezza };
+        const chiave = prossima ? 'battaglia_navale.metti' : 'battaglia_navale.pronta';
+        istruzioni.textContent = Lingua.t(dueGiocatori ? `${chiave}Nome` : chiave, valori);
         pulsanteConferma.disabled = Boolean(prossima);
-        pulsanteRuota.textContent = orizzontale ? '↻ Orizzontale' : '↻ Verticale';
+        pulsanteRuota.textContent = Lingua.t(orizzontale ? 'battaglia_navale.orizzontale' : 'battaglia_navale.verticale');
     }
 }
 
@@ -123,7 +126,7 @@ function clicMia(i) {
     if (!modello) return;
     const celle = celleNave(i, modello.lunghezza, orizzontale);
     if (!posizioneValida(flotta.navi, celle)) {
-        messaggi.textContent = celle ? 'Qui la nave tocca o si sovrappone a un’altra: scegli un’altra casella.' : 'Qui la nave esce dalla griglia: scegli un’altra casella o cambia verso.';
+        messaggi.textContent = Lingua.t(celle ? 'battaglia_navale.siTocca' : 'battaglia_navale.esce');
         messaggi.className = 'messaggio--errore';
         return;
     }
@@ -141,12 +144,12 @@ async function confermaFlotta() {
         return;
     }
     if (chiDispone === 0) {
-        await passaCoperto(1, `Passa il dispositivo a ${nomi[1]}: ora dispone le sue navi.`);
+        await passaCoperto(1, Lingua.t('battaglia_navale.passaDispone', { nome: nomi[1] }));
         chiDispone = 1;
         disegna();
         return;
     }
-    await passaCoperto(0, `Flotte pronte! Passa il dispositivo a ${nomi[0]}: comincia a sparare.`);
+    await passaCoperto(0, Lingua.t('battaglia_navale.passaPronte', { nome: nomi[0] }));
     iniziaBattaglia();
 }
 
@@ -161,25 +164,25 @@ async function passaCoperto(indice, testo) {
 function iniziaBattaglia() {
     fasePartita = 'gioco';
     tocca = 0;
-    messaggi.textContent = dueGiocatori ? `Tocca a ${nome(0)}: spara nella flotta di ${nome(1)}.` : 'Tocca a te: spara nella flotta nemica.';
+    messaggi.textContent = dueGiocatori ? Lingua.t('battaglia_navale.spara', { nome: nome(0), altro: nome(1) }) : Lingua.t('battaglia_navale.sparaTu');
     messaggi.className = '';
     disegna();
 }
 
 function descriviEsito(esito, nave, i) {
-    if (esito.esito === 'acqua') return `${coordinata(i)}: acqua.`;
-    if (esito.esito === 'colpito') return `${coordinata(i)}: colpito!`;
-    return `${coordinata(i)}: colpito e affondato! (${nave.nome.toLowerCase()})`;
+    if (esito.esito === 'acqua') return Lingua.t('battaglia_navale.esitoAcqua', { casa: coordinata(i) });
+    if (esito.esito === 'colpito') return Lingua.t('battaglia_navale.esitoColpito', { casa: coordinata(i) });
+    return Lingua.t('battaglia_navale.esitoAffondato', { casa: coordinata(i), nave: nomeNave(nave) });
 }
 
 function controllaFine(chiSpara) {
     if (!tutteAffondate(flotte[1 - chiSpara])) return false;
     fasePartita = 'fine';
     if (!dueGiocatori) {
-        messaggi.textContent = chiSpara === 0 ? 'Hai affondato tutta la flotta nemica: hai vinto!' : 'Il computer ha affondato tutta la tua flotta.';
+        messaggi.textContent = Lingua.t(chiSpara === 0 ? 'battaglia_navale.haiVinto' : 'battaglia_navale.haPerso');
         messaggi.className = chiSpara === 0 ? 'messaggio--successo' : 'messaggio--errore';
     } else {
-        messaggi.textContent = `Vince ${nome(chiSpara)}: ha affondato tutta la flotta di ${nome(1 - chiSpara)}!`;
+        messaggi.textContent = Lingua.t('battaglia_navale.vince', { nome: nome(chiSpara), altro: nome(1 - chiSpara) });
         messaggi.className = 'messaggio--successo';
     }
     disegna();
@@ -202,10 +205,10 @@ function clicNemica(i) {
         timer = setTimeout(() => dopoPannello(colpoComputer), ATTESA_PC);
     } else {
         timer = setTimeout(async () => {
-            await passaCoperto(1 - chiSpara, `Passa il dispositivo a ${nome(1 - chiSpara)}: ora spara.`);
+            await passaCoperto(1 - chiSpara, Lingua.t('battaglia_navale.passaSpara', { nome: nome(1 - chiSpara) }));
             tocca = 1 - chiSpara;
             inAttesa = false;
-            messaggi.textContent = `Tocca a ${nome(tocca)}: spara nella flotta di ${nome(1 - tocca)}.`;
+            messaggi.textContent = Lingua.t('battaglia_navale.spara', { nome: nome(tocca), altro: nome(1 - tocca) });
             messaggi.className = '';
             disegna();
         }, ATTESA_CAMBIO);
@@ -219,7 +222,7 @@ function colpoComputer() {
     tocca = 0;
     const testo = descriviEsito(esito, esito.nave, i);
     if (controllaFine(1)) return;
-    messaggi.textContent = `Il computer spara in ${testo} Tocca a te.`;
+    messaggi.textContent = Lingua.t('battaglia_navale.colpoComputer', { esito: testo });
     messaggi.className = esito.esito === 'acqua' ? '' : 'messaggio--errore';
     disegna();
 }

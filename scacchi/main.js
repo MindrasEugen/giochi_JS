@@ -9,10 +9,7 @@ const pannelloPromozione = document.querySelector('#promozione');
 const elencoMosse = document.querySelector('#mosse');
 
 const COLORE_PC = 'b';
-const NOMI_COLORI = { w: 'bianco', b: 'nero' };
 const FILE_PEZZI = { K: 'king', Q: 'queen', R: 'rook', B: 'bishop', N: 'knight', P: 'pawn' };
-const NOMI_PEZZI = { K: 're', Q: 'donna', R: 'torre', B: 'alfiere', N: 'cavallo', P: 'pedone' };
-const LETTERE_ITALIANE = { K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' };
 
 let stato = statoIniziale();
 let storiaStati = [];   // stati precedenti, per "Annulla mossa"
@@ -35,10 +32,9 @@ let girata = false;
 let dueGiocatori = false;
 let nomi = Giocatori.leggiNomi();
 
+// Nome del pezzo con il colore, nella lingua scelta (testi in scacchi/testi.js, Tappa 43)
 function descrizionePezzo(pezzo) {
-    const femminile = ['Q', 'R'].includes(pezzo.toUpperCase());
-    const tinta = femminile ? (colore(pezzo) === 'w' ? 'bianca' : 'nera') : NOMI_COLORI[colore(pezzo)];
-    return `${NOMI_PEZZI[pezzo.toUpperCase()]} ${tinta}`;
+    return Lingua.t(`scacchi.pezzo.${pezzo.toUpperCase()}${colore(pezzo)}`);
 }
 
 function immaginePezzo(pezzo, decorativa = true) {
@@ -54,9 +50,12 @@ function immaginePezzo(pezzo, decorativa = true) {
     return immagine;
 }
 
-// Notazione italiana: K→R (re), Q→D (donna), R→T (torre), B→A (alfiere), N→C (cavallo)
-function inItaliano(testo) {
-    return testo.replace(/^[KQRBN]/, l => LETTERE_ITALIANE[l]).replace(/=([QRBN])/, (_, l) => `=${LETTERE_ITALIANE[l]}`);
+// Notazione nella lingua scelta: il motore scrive K Q R B N (inglese), qui diventano le lettere di 'scacchi.lettere'
+// (in italiano R D T A C, in tedesco K D T L S)
+function inLingua(testo) {
+    const lettere = Lingua.t('scacchi.lettere');
+    const lettera = l => lettere['KQRBN'.indexOf(l)];
+    return testo.replace(/^[KQRBN]/, lettera).replace(/=([QRBN])/, (_, l) => `=${lettera(l)}`);
 }
 
 // 64 caselle create una volta; "girata" cambia solo l'ordine in cui sono mostrate
@@ -77,8 +76,8 @@ function ordinaCaselle() {
 }
 
 function nome(c) {
-    if (!dueGiocatori) return c === 'w' ? 'Tu (bianco)' : 'Computer (nero)';
-    return `${c === 'w' ? nomi[0] : nomi[1]} (${NOMI_COLORI[c]})`;
+    const chi = dueGiocatori ? (c === 'w' ? nomi[0] : nomi[1]) : Lingua.t(c === 'w' ? 'giocatori.tu' : 'giocatori.computer');
+    return Lingua.t('scacchi.conColore', { nome: chi, colore: Lingua.t(c === 'w' ? 'scacchi.bianco' : 'scacchi.nero') });
 }
 
 function puoGiocareUmano() {
@@ -123,8 +122,8 @@ function disegna() {
         casella.classList.toggle('casella-scacchi--presa', Boolean(destinazione) && Boolean(destinazione.presa));
         casella.classList.toggle('casella-scacchi--ultima', ultimaMossa !== null && (ultimaMossa.da === i || ultimaMossa.a === i));
         casella.classList.toggle('casella-scacchi--scacco', scacco && i === re);
-        const descrizione = pezzo ? descrizionePezzo(pezzo) : 'vuota';
-        casella.setAttribute('aria-label', `${nomeCasa(i)}: ${descrizione}${destinazione ? ', puoi muovere qui' : ''}`);
+        const descrizione = pezzo ? descrizionePezzo(pezzo) : Lingua.t('scacchi.vuota');
+        casella.setAttribute('aria-label', Lingua.t('scacchi.casa', { casa: nomeCasa(i), descrizione: destinazione ? `${descrizione}, ${Lingua.t('tavolo.muoviQui')}` : descrizione }));
     }
     const presi = catturati();
     for (const c of ['w', 'b']) {
@@ -142,7 +141,7 @@ function disegnaMosse() {
     elencoMosse.textContent = '';
     for (let k = 0; k < mosseScritte.length; k += 2) {
         const voce = document.createElement('li');
-        voce.textContent = `${inItaliano(mosseScritte[k])}${mosseScritte[k + 1] ? '  ' + inItaliano(mosseScritte[k + 1]) : ''}`;
+        voce.textContent = `${inLingua(mosseScritte[k])}${mosseScritte[k + 1] ? '  ' + inLingua(mosseScritte[k + 1]) : ''}`;
         elencoMosse.appendChild(voce);
     }
 }
@@ -152,11 +151,11 @@ function aggiornaMessaggio() {
     if (sit.finita) {
         finita = true;
         const testi = {
-            scaccomatto: dueGiocatori ? `Scacco matto! Vince ${nome(sit.vincitore)}.` : (sit.vincitore === COLORE_PC ? 'Scacco matto: ha vinto il computer.' : 'Scacco matto: hai vinto!'),
-            stallo: 'Patta per stallo.',
-            cinquanta: 'Patta: 50 mosse senza prese né mosse di pedone.',
-            ripetizione: 'Patta: la stessa posizione si è ripetuta 3 volte.',
-            materiale: 'Patta: non c’è abbastanza materiale per dare matto.'
+            scaccomatto: dueGiocatori ? Lingua.t('scacchi.matto', { nome: nome(sit.vincitore) }) : Lingua.t(sit.vincitore === COLORE_PC ? 'scacchi.mattoComputer' : 'scacchi.mattoTu'),
+            stallo: Lingua.t('scacchi.stallo'),
+            cinquanta: Lingua.t('scacchi.cinquanta'),
+            ripetizione: Lingua.t('scacchi.ripetizione'),
+            materiale: Lingua.t('scacchi.materiale')
         };
         messaggi.textContent = testi[sit.esito];
         const persa = sit.esito === 'scaccomatto' && !dueGiocatori && sit.vincitore === COLORE_PC;
@@ -165,10 +164,10 @@ function aggiornaMessaggio() {
     }
     messaggi.className = sit.scacco ? 'messaggio--errore' : '';
     if (!dueGiocatori && stato.tocca === COLORE_PC) {
-        messaggi.textContent = 'Il computer sta pensando…';
+        messaggi.textContent = Lingua.t('tavolo.pensando');
     } else {
-        const chi = dueGiocatori ? `Tocca a ${nome(stato.tocca)}` : 'Tocca a te';
-        messaggi.textContent = sit.scacco ? `${chi}: sei sotto scacco!` : chi;
+        const chi = dueGiocatori ? Lingua.t('giocatori.toccaA', { nome: nome(stato.tocca) }) : Lingua.t('tavolo.toccaATe');
+        messaggi.textContent = sit.scacco ? Lingua.t('scacchi.sottoScacco', { chi }) : chi;
     }
 }
 

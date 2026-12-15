@@ -15,13 +15,13 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Ludo</h1>
-            <p class="sottotitolo" data-pannello>Il “Non t’arrabbiare”: porta a casa tutte e 4 le tue pedine prima degli altri.</p>
+            <h1 data-pannello data-t="ludo.titolo">Ludo</h1>
+            <p class="sottotitolo" data-pannello data-t="ludo.sottotitolo">Il “Non t’arrabbiare”: porta a casa tutte e 4 le tue pedine prima degli altri.</p>
 
             <!-- Quanti giocatori e chi è umano o computer -->
             <div class="configurazione" data-pannello>
                 <div class="configurazione__riga">
-                    <label for="numeroGiocatori">Giocatori</label>
+                    <label for="numeroGiocatori" data-t="ludo.giocatori">Giocatori</label>
                     <select id="numeroGiocatori">
                         <option value="2">2</option>
                         <option value="3">3</option>
@@ -29,56 +29,56 @@
                     </select>
                 </div>
                 <div class="configurazione__riga configurazione__riga--rosso" data-colore="rosso">
-                    <label for="tipo-rosso">Rosso</label>
-                    <select id="tipo-rosso"><option value="umano" selected>Persona</option><option value="computer">Computer</option></select>
+                    <label for="tipo-rosso" data-t="ludo.rosso">Rosso</label>
+                    <select id="tipo-rosso"><option value="umano" selected data-t="ludo.persona">Persona</option><option value="computer" data-t="ludo.computer">Computer</option></select>
                 </div>
                 <div class="configurazione__riga configurazione__riga--verde" data-colore="verde">
-                    <label for="tipo-verde">Verde</label>
-                    <select id="tipo-verde"><option value="umano">Persona</option><option value="computer" selected>Computer</option></select>
+                    <label for="tipo-verde" data-t="ludo.verde">Verde</label>
+                    <select id="tipo-verde"><option value="umano" data-t="ludo.persona">Persona</option><option value="computer" selected data-t="ludo.computer">Computer</option></select>
                 </div>
                 <div class="configurazione__riga configurazione__riga--giallo" data-colore="giallo">
-                    <label for="tipo-giallo">Giallo</label>
-                    <select id="tipo-giallo"><option value="umano">Persona</option><option value="computer" selected>Computer</option></select>
+                    <label for="tipo-giallo" data-t="ludo.giallo">Giallo</label>
+                    <select id="tipo-giallo"><option value="umano" data-t="ludo.persona">Persona</option><option value="computer" selected data-t="ludo.computer">Computer</option></select>
                 </div>
                 <div class="configurazione__riga configurazione__riga--blu" data-colore="blu">
-                    <label for="tipo-blu">Blu</label>
-                    <select id="tipo-blu"><option value="umano">Persona</option><option value="computer" selected>Computer</option></select>
+                    <label for="tipo-blu" data-t="ludo.blu">Blu</label>
+                    <select id="tipo-blu"><option value="umano" data-t="ludo.persona">Persona</option><option value="computer" selected data-t="ludo.computer">Computer</option></select>
                 </div>
             </div>
 
-            <div class="tabellone" aria-label="Pedine arrivate">
-                <div class="segnapunti segnapunti--rosso" data-colore="rosso"><span class="segnapunti__nome">Rosso</span><span class="segnapunti__punti" id="arrivate-rosso">0/4</span></div>
-                <div class="segnapunti segnapunti--verde" data-colore="verde"><span class="segnapunti__nome">Verde</span><span class="segnapunti__punti" id="arrivate-verde">0/4</span></div>
-                <div class="segnapunti segnapunti--giallo" data-colore="giallo"><span class="segnapunti__nome">Giallo</span><span class="segnapunti__punti" id="arrivate-giallo">0/4</span></div>
-                <div class="segnapunti segnapunti--blu" data-colore="blu"><span class="segnapunti__nome">Blu</span><span class="segnapunti__punti" id="arrivate-blu">0/4</span></div>
+            <div class="tabellone" aria-label="Pedine arrivate" data-t-aria-label="ludo.arrivate">
+                <div class="segnapunti segnapunti--rosso" data-colore="rosso"><span class="segnapunti__nome" data-t="ludo.rosso">Rosso</span><span class="segnapunti__punti" id="arrivate-rosso">0/4</span></div>
+                <div class="segnapunti segnapunti--verde" data-colore="verde"><span class="segnapunti__nome" data-t="ludo.verde">Verde</span><span class="segnapunti__punti" id="arrivate-verde">0/4</span></div>
+                <div class="segnapunti segnapunti--giallo" data-colore="giallo"><span class="segnapunti__nome" data-t="ludo.giallo">Giallo</span><span class="segnapunti__punti" id="arrivate-giallo">0/4</span></div>
+                <div class="segnapunti segnapunti--blu" data-colore="blu"><span class="segnapunti__nome" data-t="ludo.blu">Blu</span><span class="segnapunti__punti" id="arrivate-blu">0/4</span></div>
             </div>
 
             <!-- Tabellone 15 × 15, creato da main.js -->
-            <div class="tabellone-ludo" id="tabelloneLudo" aria-label="Tabellone del Ludo"></div>
+            <div class="tabellone-ludo" id="tabelloneLudo" aria-label="Tabellone del Ludo" data-t-aria-label="ludo.tabellone"></div>
 
             <div class="zona-dado">
-                <button type="button" class="dado" id="dado" aria-label="Lancia il dado">🎲</button>
+                <button type="button" class="dado" id="dado" aria-label="Lancia il dado" data-t-aria-label="ludo.lanciaDado">🎲</button>
                 <p id="messaggi" aria-live="polite"></p>
             </div>
 
             <div class="azioni">
-                <button type="button" id="nuovaPartita" class="pulsante">Nuova partita</button>
+                <button type="button" id="nuovaPartita" class="pulsante" data-t="tavolo.pagina.nuovaPartita">Nuova partita</button>
             </div>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole del gioco</summary>
+                <summary data-t="tavolo.pagina.regole">Regole del gioco</summary>
                 <ol>
-                    <li>Da 2 a 4 giocatori, ognuno con 4 pedine nella propria base. Ogni colore può essere giocato da una persona o dal computer.</li>
-                    <li>A turno si lancia il dado. Per far uscire una pedina dalla base serve un 6; la pedina va sulla casella di partenza del suo colore.</li>
-                    <li>Le pedine girano in senso orario per tutto il percorso e poi entrano nella colonna del proprio colore fino al centro. Per arrivare al centro serve il numero esatto.</li>
-                    <li>Chi arriva su una casella occupata da una pedina avversaria la rimanda in base. Sulle caselle sicure (partenze e stelle ★) non si può essere mangiati.</li>
-                    <li>Con un 6 si lancia di nuovo, ma al terzo 6 di fila il turno passa.</li>
-                    <li>Vince chi porta per primo al centro tutte e 4 le pedine.</li>
-                    <li>Per giocare: tocca il dado, poi la pedina da muovere tra quelle evidenziate.</li>
+                    <li data-t="ludo.regola1">Da 2 a 4 giocatori, ognuno con 4 pedine nella propria base. Ogni colore può essere giocato da una persona o dal computer.</li>
+                    <li data-t="ludo.regola2">A turno si lancia il dado. Per far uscire una pedina dalla base serve un 6; la pedina va sulla casella di partenza del suo colore.</li>
+                    <li data-t="ludo.regola3">Le pedine girano in senso orario per tutto il percorso e poi entrano nella colonna del proprio colore fino al centro. Per arrivare al centro serve il numero esatto.</li>
+                    <li data-t="ludo.regola4">Chi arriva su una casella occupata da una pedina avversaria la rimanda in base. Sulle caselle sicure (partenze e stelle ★) non si può essere mangiati.</li>
+                    <li data-t="ludo.regola5">Con un 6 si lancia di nuovo, ma al terzo 6 di fila il turno passa.</li>
+                    <li data-t="ludo.regola6">Vince chi porta per primo al centro tutte e 4 le pedine.</li>
+                    <li data-t="ludo.regola7">Per giocare: tocca il dado, poi la pedina da muovere tra quelle evidenziate.</li>
                 </ol>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>
         <script src="../js/indietro.js"></script>

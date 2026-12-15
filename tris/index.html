@@ -14,26 +14,26 @@
     <body>
         <div id="contenitore_gioco" class="contenitore">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Tris</h1>
+            <h1 data-pannello data-t="tris.titolo">Tris</h1>
             <div class="opzioni" data-pannello>
                 <div class="opzione">
-                    <label for="modalita">Modalità</label>
+                    <label for="modalita" data-t="tavolo.pagina.modalita">Modalità</label>
                     <select name="modalita" id="modalita">
-                        <option value="dueGiocatori">Due giocatori</option>
-                        <option value="controPC">Un giocatore</option>
+                        <option value="dueGiocatori" data-t="tris.dueGiocatori">Due giocatori</option>
+                        <option value="controPC" data-t="tris.unGiocatore">Un giocatore</option>
                     </select>
                 </div>
                 <div class="opzione">
-                    <label for="difficolta">Difficoltà</label>
+                    <label for="difficolta" data-t="tavolo.pagina.difficolta">Difficoltà</label>
                     <select name="difficolta" id="difficolta">
-                        <option value="facile">Facile</option>
-                        <option value="media" selected>Media</option>
-                        <option value="impossibile">Impossibile</option>
+                        <option value="facile" data-t="tavolo.pagina.facile">Facile</option>
+                        <option value="media" selected data-t="tavolo.pagina.media">Media</option>
+                        <option value="impossibile" data-t="tris.impossibile">Impossibile</option>
                     </select>
                 </div>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario opzioni__nomi">Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario opzioni__nomi" data-t="tavolo.pagina.nomi">Nomi</button>
             </div>
-            <div id="punteggio" class="tabellone" aria-label="Punteggio">
+            <div id="punteggio" class="tabellone" aria-label="Punteggio" data-t-aria-label="tris.punteggio">
                 <div class="segnapunti segnapunti--x">
                     <span class="segnapunti__simbolo" aria-hidden="true">X</span>
                     <span class="segnapunti__nome" id="nome_giocatore_X">Giocatore X</span>
@@ -58,26 +58,26 @@
             </div>
             <p id="messaggi" aria-live="polite">Comincia X</p>
             <div class="azioni">
-                <button id="nuovaPartita" type="button" class="pulsante">Nuova partita</button>
-                <button id="azzera" type="button" class="pulsante pulsante--secondario">Azzera il Punteggio</button>
+                <button id="nuovaPartita" type="button" class="pulsante" data-t="tavolo.pagina.nuovaPartita">Nuova partita</button>
+                <button id="azzera" type="button" class="pulsante pulsante--secondario" data-t="tris.azzera">Azzera il Punteggio</button>
             </div>
             <details id="regole" class="pannello" data-pannello>
-                <summary>Regole del gioco</summary>
+                <summary data-t="tavolo.pagina.regole">Regole del gioco</summary>
                 <ol>
-                    <li>Si gioca in due sulla stessa griglia di 9 caselle, oppure da soli contro il computer (modalità Un giocatore)</li>
-                    <li>Un giocatore usa il simbolo X, l'altro il simbolo O</li>
-                    <li>Contro il computer tu giochi con X e il computer con O. La difficoltà si sceglie solo in questa modalità: Facile (mosse a caso), Media (il computer chiude il suo tris e blocca il tuo) o Impossibile (il computer gioca in modo perfetto: al massimo puoi pareggiare)</li>
-                    <li>X comincia, poi i giocatori si alternano</li>
-                    <li>A ogni turno, il giocatore inserisce il proprio simbolo in una casella libera</li>
-                    <li>Una casella occupata non può essere modificata</li>
-                    <li>Vince chi allinea tre simboli uguali in orizzontale, verticale o diagonale</li>
-                    <li>Se tutte le caselle vengono occupate senza un vincitore, la partita termina in pareggio</li>
-                    <li>Quando la partita finisce, non si possono più inserire simboli</li>
-                    <li>Il pulsante “Nuova partita” svuota la griglia e fa ricominciare dal turno di X</li>
+                    <li data-t="tris.regola1">Si gioca in due sulla stessa griglia di 9 caselle, oppure da soli contro il computer (modalità Un giocatore)</li>
+                    <li data-t="tris.regola2">Un giocatore usa il simbolo X, l'altro il simbolo O</li>
+                    <li data-t="tris.regola3">Contro il computer tu giochi con X e il computer con O. La difficoltà si sceglie solo in questa modalità: Facile (mosse a caso), Media (il computer chiude il suo tris e blocca il tuo) o Impossibile (il computer gioca in modo perfetto: al massimo puoi pareggiare)</li>
+                    <li data-t="tris.regola4">X comincia, poi i giocatori si alternano</li>
+                    <li data-t="tris.regola5">A ogni turno, il giocatore inserisce il proprio simbolo in una casella libera</li>
+                    <li data-t="tris.regola6">Una casella occupata non può essere modificata</li>
+                    <li data-t="tris.regola7">Vince chi allinea tre simboli uguali in orizzontale, verticale o diagonale</li>
+                    <li data-t="tris.regola8">Se tutte le caselle vengono occupate senza un vincitore, la partita termina in pareggio</li>
+                    <li data-t="tris.regola9">Quando la partita finisce, non si possono più inserire simboli</li>
+                    <li data-t="tris.regola10">Il pulsante “Nuova partita” svuota la griglia e fa ricominciare dal turno di X</li>
                 </ol>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="../js/giocatori.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>
