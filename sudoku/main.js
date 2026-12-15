@@ -96,8 +96,10 @@ function disegna() {
         } else {
             casella.textContent = '';
         }
-        const descrizione = valori[i] !== 0 ? String(valori[i]) : (note[i].size ? `note ${[...note[i]].sort().join(' ')}` : 'vuota');
-        casella.setAttribute('aria-label', `Riga ${riga(i) + 1}, colonna ${colonna(i) + 1}: ${descrizione}${puzzle[i] ? ' (indizio)' : ''}`);
+        // Testi nella lingua scelta (sudoku/testi.js, Tappa 38)
+        const contenuto = valori[i] !== 0 ? String(valori[i])
+            : (note[i].size ? Lingua.t('sudoku.conNote', { numeri: [...note[i]].sort().join(' ') }) : Lingua.t('sudoku.vuota'));
+        casella.setAttribute('aria-label', Lingua.t(puzzle[i] ? 'sudoku.casellaIndizio' : 'sudoku.casella', { riga: riga(i) + 1, colonna: colonna(i) + 1, contenuto }));
     }
     document.querySelector('#rimaste').textContent = valori.filter(n => n === 0).length;
     document.querySelector('#tempo').textContent = formattaTempo(secondi);
@@ -167,7 +169,7 @@ function controllaSoluzione() {
     if (finita) return;
     sbagliateMostrate = new Set();
     valori.forEach((n, i) => { if (n !== 0 && n !== soluzione[i]) sbagliateMostrate.add(i); });
-    messaggi.textContent = sbagliateMostrate.size === 0 ? 'Per ora nessun errore.' : `Caselle sbagliate: ${sbagliateMostrate.size}.`;
+    messaggi.textContent = sbagliateMostrate.size === 0 ? Lingua.t('sudoku.nessunErrore') : Lingua.t('sudoku.sbagliate', { n: sbagliateMostrate.size });
     messaggi.className = sbagliateMostrate.size === 0 ? 'messaggio--successo' : 'messaggio--errore';
     disegna();
 }
@@ -197,7 +199,7 @@ function fine() {
     const nuovoRecord = salvaRecord(secondi);
     selezionata = null;
     disegna();
-    messaggi.textContent = `Sudoku completato in ${formattaTempo(secondi)}${nuovoRecord ? ': nuovo record!' : '!'}`;
+    messaggi.textContent = Lingua.t(nuovoRecord ? 'sudoku.completatoRecord' : 'sudoku.completato', { tempo: formattaTempo(secondi) });
     messaggi.className = 'messaggio--successo';
 }
 

@@ -12,26 +12,26 @@
 <body>
     <div class="contenitore" id="contenitore_gioco">
         <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-        <h1 data-pannello>Carta, forbici e sasso</h1>
-        <p class="sottotitolo" data-pannello>Vince la partita chi arriva per primo a 5 punti.</p>
+        <h1 data-pannello data-t="sasso_carta_forbici.titolo">Carta, forbici e sasso</h1>
+        <p class="sottotitolo" data-pannello data-t="sasso_carta_forbici.sottotitolo">Vince la partita chi arriva per primo a 5 punti.</p>
         <div class="barra-modalita" data-pannello>
-            <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+            <label for="modalitaGioco" class="nascosto-visivamente" data-t="sasso_carta_forbici.modalita">Modalità</label>
             <select id="modalitaGioco">
-                <option value="uno">1 giocatore</option>
-                <option value="due">2 giocatori</option>
+                <option value="uno" data-t="sasso_carta_forbici.unGiocatore">1 giocatore</option>
+                <option value="due" data-t="sasso_carta_forbici.dueGiocatori">2 giocatori</option>
             </select>
-            <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+            <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="sasso_carta_forbici.nomi">Nomi</button>
         </div>
         <p class="turno-due" id="turnoDue" hidden></p>
 
-        <div class="tabellone" aria-label="Punteggio">
+        <div class="tabellone" aria-label="Punteggio" data-t-aria-label="sasso_carta_forbici.punteggio">
             <div class="segnapunti segnapunti--tu">
-                <span class="segnapunti__nome" id="nomeGiocatore">Tu</span>
+                <span class="segnapunti__nome" id="nomeGiocatore" data-t="sasso_carta_forbici.tu">Tu</span>
                 <span class="segnapunti__punti" id="puntiGiocatore">0</span>
             </div>
             <span class="tabellone__vs" aria-hidden="true">VS</span>
             <div class="segnapunti segnapunti--pc">
-                <span class="segnapunti__nome" id="nomeComputer">PC</span>
+                <span class="segnapunti__nome" id="nomeComputer" data-t="sasso_carta_forbici.pc">PC</span>
                 <span class="segnapunti__punti" id="puntiComputer">0</span>
             </div>
         </div>
@@ -41,30 +41,30 @@
             <span class="mano mano--pc" id="manoComputer">❔</span>
         </div>
         <p class="sceltaPc nascosto-visivamente"></p>
-        <p class="risultato" aria-live="polite">Buona fortuna!</p>
+        <p class="risultato" aria-live="polite" data-t="sasso_carta_forbici.buonaFortuna">Buona fortuna!</p>
 
         <div class="sceltaGiocatore">
-            <button id="carta" type="button" class="scelta"><span class="scelta__icona" aria-hidden="true">✋</span>Carta</button>
-            <button id="forbici" type="button" class="scelta"><span class="scelta__icona" aria-hidden="true">✌️</span>Forbici</button>
-            <button id="sasso" type="button" class="scelta"><span class="scelta__icona" aria-hidden="true">✊</span>Sasso</button>
+            <button id="carta" type="button" class="scelta" data-t-html="sasso_carta_forbici.pulsanteCarta"><span class="scelta__icona" aria-hidden="true">✋</span>Carta</button>
+            <button id="forbici" type="button" class="scelta" data-t-html="sasso_carta_forbici.pulsanteForbici"><span class="scelta__icona" aria-hidden="true">✌️</span>Forbici</button>
+            <button id="sasso" type="button" class="scelta" data-t-html="sasso_carta_forbici.pulsanteSasso"><span class="scelta__icona" aria-hidden="true">✊</span>Sasso</button>
         </div>
 
-        <button id="nuovaPartita" type="button" class="pulsante pulsante--secondario">Nuova partita</button>
+        <button id="nuovaPartita" type="button" class="pulsante pulsante--secondario" data-t="sasso_carta_forbici.nuovaPartita">Nuova partita</button>
 
         <details class="pannello regole" data-pannello>
-            <summary>Regole del gioco</summary>
+            <summary data-t="sasso_carta_forbici.regoleTitolo">Regole del gioco</summary>
             <ol>
-                <li>Il giocatore sceglie sasso, carta o forbici.</li>
-                <li>Il computer sceglie casualmente una delle tre opzioni.</li>
-                <li>Sasso batte forbici, forbici battono carta, carta batte sasso.</li>
-                <li>Se le scelte sono uguali, è pareggio.</li>
-                <li>Chi vince il turno guadagna 1 punto; in caso di pareggio nessuno guadagna punti.</li>
-                <li>Vince la partita chi arriva per primo a 5 punti.</li>
-                <li>“Nuova partita” azzera i punteggi e permette di ricominciare.</li>
+                <li data-t="sasso_carta_forbici.regola1">Il giocatore sceglie sasso, carta o forbici.</li>
+                <li data-t="sasso_carta_forbici.regola2">Il computer sceglie a caso una delle tre opzioni; in due, si sceglie a turno senza vedere la scelta dell’altro.</li>
+                <li data-t="sasso_carta_forbici.regola3">Sasso batte forbici, forbici battono carta, carta batte sasso.</li>
+                <li data-t="sasso_carta_forbici.regola4">Se le scelte sono uguali, è pareggio.</li>
+                <li data-t="sasso_carta_forbici.regola5">Chi vince il turno guadagna 1 punto; in caso di pareggio nessuno guadagna punti.</li>
+                <li data-t="sasso_carta_forbici.sottotitolo">Vince la partita chi arriva per primo a 5 punti.</li>
+                <li data-t="sasso_carta_forbici.regola7">“Nuova partita” azzera i punteggi e permette di ricominciare.</li>
             </ol>
         </details>
     </div>
-    <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+    <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
     <script src="../js/giocatori.js"></script>
     <script src="./main.js"></script>
     <script src="../js/indietro.js"></script>

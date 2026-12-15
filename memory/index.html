@@ -14,36 +14,36 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Memory</h1>
-            <p class="sottotitolo" data-pannello>Gira due carte alla volta e trova tutte le coppie.</p>
+            <h1 data-pannello data-t="memory.titolo">Memory</h1>
+            <p class="sottotitolo" data-pannello data-t="memory.sottotitolo">Gira due carte alla volta e trova tutte le coppie.</p>
 
             <div class="barra-modalita" data-pannello>
-                <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+                <label for="modalitaGioco" class="nascosto-visivamente" data-t="memory.modalita">Modalità</label>
                 <select id="modalitaGioco">
-                    <option value="uno">1 giocatore</option>
-                    <option value="due">2 giocatori</option>
+                    <option value="uno" data-t="memory.unGiocatore">1 giocatore</option>
+                    <option value="due" data-t="memory.dueGiocatori">2 giocatori</option>
                 </select>
-                <label for="formato" class="nascosto-visivamente">Dimensione della griglia</label>
+                <label for="formato" class="nascosto-visivamente" data-t="memory.dimensione">Dimensione della griglia</label>
                 <select id="formato">
-                    <option value="piccola">Piccola (6 coppie)</option>
-                    <option value="media" selected>Media (8 coppie)</option>
-                    <option value="grande">Grande (12 coppie)</option>
+                    <option value="piccola" data-t="memory.piccola">Piccola (6 coppie)</option>
+                    <option value="media" selected data-t="memory.media">Media (8 coppie)</option>
+                    <option value="grande" data-t="memory.grande">Grande (12 coppie)</option>
                 </select>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="memory.nomi">Nomi</button>
             </div>
 
             <!-- 1 giocatore: mosse, tempo e record -->
             <div class="tabellone" id="tabelloneUno">
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Mosse</span>
+                    <span class="segnapunti__nome" data-t="memory.mosse">Mosse</span>
                     <span class="segnapunti__punti" id="mosse">0</span>
                 </div>
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Tempo</span>
+                    <span class="segnapunti__nome" data-t="memory.tempo">Tempo</span>
                     <span class="segnapunti__punti" id="tempo">0:00</span>
                 </div>
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Record</span>
+                    <span class="segnapunti__nome" data-t="memory.record">Record</span>
                     <span class="segnapunti__punti" id="record">–</span>
                 </div>
             </div>
@@ -56,22 +56,22 @@
             <p class="turno-due" id="turnoDue" hidden></p>
 
             <!-- Carte, create da main.js -->
-            <div class="tavolo-memory" id="tavolo" role="group" aria-label="Carte del Memory"></div>
+            <div class="tavolo-memory" id="tavolo" role="group" aria-label="Carte del Memory" data-t-aria-label="memory.carte"></div>
 
             <p id="messaggi" aria-live="polite"></p>
-            <button type="button" id="nuovaPartita" class="pulsante">Nuova partita</button>
+            <button type="button" id="nuovaPartita" class="pulsante" data-t="memory.nuovaPartita">Nuova partita</button>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole del gioco</summary>
+                <summary data-t="memory.regoleTitolo">Regole del gioco</summary>
                 <ol>
-                    <li>Le carte sono coperte e ogni simbolo compare due volte.</li>
-                    <li>A ogni mossa giri due carte: se sono uguali restano scoperte, altrimenti si coprono di nuovo.</li>
-                    <li>Da soli: trova tutte le coppie con meno mosse possibili. Il record è il numero di mosse più basso, salvato per ogni dimensione.</li>
-                    <li>In due: si gioca a turno; chi trova una coppia guadagna un punto e gioca ancora. Vince chi trova più coppie.</li>
+                    <li data-t="memory.regola1">Le carte sono coperte e ogni simbolo compare due volte.</li>
+                    <li data-t="memory.regola2">A ogni mossa giri due carte: se sono uguali restano scoperte, altrimenti si coprono di nuovo.</li>
+                    <li data-t="memory.regola3">Da soli: trova tutte le coppie con meno mosse possibili. Il record è il numero di mosse più basso, salvato per ogni dimensione.</li>
+                    <li data-t="memory.regola4">In due: si gioca a turno; chi trova una coppia guadagna un punto e gioca ancora. Vince chi trova più coppie.</li>
                 </ol>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="../js/giocatori.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>

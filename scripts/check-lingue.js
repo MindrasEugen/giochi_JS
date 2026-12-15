@@ -65,9 +65,12 @@ for (const { codice } of Lingua.LINGUE.filter(l => l.codice !== 'it')) {
             if (forma === 'many' || forma === 'zero' || forma === 'two') continue;
             if (!(forma in testo)) problemi.push(`${dove}: manca la forma "${forma}" in "${codice}" per ${chiave}`);
         }
-        const attesi = segnaposto(Object.values(testoIt)[0]);
+        // Nei plurali {n} si può omettere («al primo tentativo»): Lingua.plurale lo fornisce sempre.
+        // Gli altri segnaposto devono essere gli stessi dell'italiano in ogni forma.
+        const senzaN = valore => segnaposto(valore).split(',').filter(x => x && x !== 'n').join(',');
+        const attesi = senzaN(Object.values(testoIt)[0]);
         for (const [forma, valore] of Object.entries(testo)) {
-            if (segnaposto(valore) !== attesi) problemi.push(`${dove}: segnaposto diversi in "${codice}" (${forma}) per ${chiave}`);
+            if (senzaN(valore) !== attesi) problemi.push(`${dove}: segnaposto diversi in "${codice}" (${forma}) per ${chiave}`);
         }
     }
     for (const chiave of Object.keys(altra)) {

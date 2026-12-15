@@ -14,25 +14,25 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Forza 4</h1>
-            <p class="sottotitolo" data-pannello>Fai scendere le pedine: vince chi ne allinea 4 in orizzontale, in verticale o in diagonale.</p>
+            <h1 data-pannello data-t="forza_4.titolo">Forza 4</h1>
+            <p class="sottotitolo" data-pannello data-t="forza_4.sottotitolo">Fai scendere le pedine: vince chi ne allinea 4 in orizzontale, in verticale o in diagonale.</p>
 
             <div class="barra-modalita" data-pannello>
-                <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+                <label for="modalitaGioco" class="nascosto-visivamente" data-t="forza_4.modalita">Modalità</label>
                 <select id="modalitaGioco">
-                    <option value="uno">Contro il computer</option>
-                    <option value="due">2 giocatori</option>
+                    <option value="uno" data-t="forza_4.controPc">Contro il computer</option>
+                    <option value="due" data-t="forza_4.dueGiocatori">2 giocatori</option>
                 </select>
-                <label for="difficolta" class="nascosto-visivamente">Difficoltà</label>
+                <label for="difficolta" class="nascosto-visivamente" data-t="forza_4.difficolta">Difficoltà</label>
                 <select id="difficolta">
-                    <option value="facile">Facile</option>
-                    <option value="media" selected>Media</option>
-                    <option value="difficile">Difficile</option>
+                    <option value="facile" data-t="forza_4.facile">Facile</option>
+                    <option value="media" selected data-t="forza_4.media">Media</option>
+                    <option value="difficile" data-t="forza_4.difficile">Difficile</option>
                 </select>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="forza_4.nomi">Nomi</button>
             </div>
 
-            <div class="tabellone" aria-label="Punteggio">
+            <div class="tabellone" aria-label="Punteggio" data-t-aria-label="forza_4.punteggio">
                 <div class="segnapunti segnapunti--R">
                     <span class="pedina-icona pedina-icona--R" aria-hidden="true"></span>
                     <span class="segnapunti__nome" id="nomeR">Tu</span>
@@ -46,29 +46,29 @@
             </div>
 
             <!-- 7 colonne, create da main.js: ogni colonna è un pulsante con 6 caselle -->
-            <div class="griglia" id="griglia" role="group" aria-label="Griglia di Forza 4: scegli una colonna (tasti da 1 a 7)"></div>
+            <div class="griglia" id="griglia" role="group" aria-label="Griglia di Forza 4: scegli una colonna (tasti da 1 a 7)" data-t-aria-label="forza_4.griglia"></div>
 
             <p id="messaggi" aria-live="polite"></p>
 
             <div class="azioni">
-                <button type="button" id="nuovaPartita" class="pulsante">Nuova partita</button>
-                <button type="button" id="azzera" class="pulsante pulsante--secondario">Azzera il punteggio</button>
+                <button type="button" id="nuovaPartita" class="pulsante" data-t="forza_4.nuovaPartita">Nuova partita</button>
+                <button type="button" id="azzera" class="pulsante pulsante--secondario" data-t="forza_4.azzera">Azzera il punteggio</button>
             </div>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole del gioco</summary>
+                <summary data-t="forza_4.regoleTitolo">Regole del gioco</summary>
                 <ol>
-                    <li>Si gioca su una griglia verticale di 7 colonne e 6 righe.</li>
-                    <li>A turno ogni giocatore sceglie una colonna: la pedina cade nella casella libera più in basso.</li>
-                    <li>Vince chi allinea 4 pedine del proprio colore in orizzontale, in verticale o in diagonale.</li>
-                    <li>Se la griglia si riempie senza 4 pedine in fila, è pareggio.</li>
-                    <li>A ogni nuova partita comincia l’altro giocatore.</li>
-                    <li>Contro il computer tu giochi con il rosso. Difficoltà: Facile (mosse a caso), Media (vince se può e blocca le tue vittorie immediate), Difficile (prevede 6 mosse in anticipo).</li>
-                    <li>Puoi scegliere la colonna anche con i tasti da 1 a 7.</li>
+                    <li data-t="forza_4.regola1">Si gioca su una griglia verticale di 7 colonne e 6 righe.</li>
+                    <li data-t="forza_4.regola2">A turno ogni giocatore sceglie una colonna: la pedina cade nella casella libera più in basso.</li>
+                    <li data-t="forza_4.regola3">Vince chi allinea 4 pedine del proprio colore in orizzontale, in verticale o in diagonale.</li>
+                    <li data-t="forza_4.regola4">Se la griglia si riempie senza 4 pedine in fila, è pareggio.</li>
+                    <li data-t="forza_4.regola5">A ogni nuova partita comincia l’altro giocatore.</li>
+                    <li data-t="forza_4.regola6">Contro il computer tu giochi con il rosso. Difficoltà: Facile (mosse a caso), Media (vince se può e blocca le tue vittorie immediate), Difficile (prevede 6 mosse in anticipo).</li>
+                    <li data-t="forza_4.regola7">Puoi scegliere la colonna anche con i tasti da 1 a 7.</li>
                 </ol>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="../js/giocatori.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>

@@ -69,7 +69,7 @@ function aggiornaTabellone() {
 function aggiornaTurno() {
     contenitore.dataset.turno = dueGiocatori && !finita(stato) ? String(turno + 1) : '';
     if (dueGiocatori && !finita(stato)) {
-        turnoDue.textContent = `Tocca a ${nomi[turno]}`;
+        turnoDue.textContent = Lingua.t('memory.toccaA', { nome: nomi[turno] });
     }
 }
 
@@ -116,7 +116,7 @@ function disegna() {
         pulsante.classList.toggle('carta-memory--girata', carta.scoperta);
         pulsante.classList.toggle('carta-memory--trovata', carta.trovata);
         pulsante.disabled = carta.trovata;
-        pulsante.setAttribute('aria-label', carta.scoperta ? `Carta ${i + 1}: ${carta.simbolo}` : `Carta ${i + 1}, coperta`);
+        pulsante.setAttribute('aria-label', carta.scoperta ? Lingua.t('memory.cartaScoperta', { n: i + 1, simbolo: carta.simbolo }) : Lingua.t('memory.cartaCoperta', { n: i + 1 }));
     });
 }
 
@@ -137,7 +137,7 @@ function giraCarta(i) {
         if (finita(stato)) {
             fineVittoria();
         } else if (dueGiocatori) {
-            turnoDue.textContent = `Coppia per ${nomi[turno]}: gioca ancora`;
+            turnoDue.textContent = Lingua.t('memory.coppiaPer', { nome: nomi[turno] });
         }
     } else if (esito === 'diversa') {
         aggiornaTabellone();
@@ -158,18 +158,18 @@ function fineVittoria() {
     if (!dueGiocatori) {
         const nuovoRecord = salvaRecord(stato.mosse);
         aggiornaTabellone();
-        messaggi.textContent = `Hai trovato tutte le coppie in ${stato.mosse} mosse e ${formattaTempo(secondi)}${nuovoRecord ? ': nuovo record!' : '.'}`;
+        messaggi.textContent = Lingua.plurale(stato.mosse, nuovoRecord ? 'memory.finitoRecord' : 'memory.finito', { tempo: formattaTempo(secondi) });
         messaggi.className = 'messaggio--successo';
         return;
     }
     if (punti[0] === punti[1]) {
-        messaggi.textContent = `Pareggio: ${punti[0]} coppie a testa.`;
+        messaggi.textContent = Lingua.plurale(punti[0], 'memory.pareggio');
     } else {
         const vincitore = punti[0] > punti[1] ? 0 : 1;
-        messaggi.textContent = `Vince ${nomi[vincitore]} con ${punti[vincitore]} coppie!`;
+        messaggi.textContent = Lingua.plurale(punti[vincitore], 'memory.vince', { nome: nomi[vincitore] });
     }
     messaggi.className = 'messaggio--successo';
-    turnoDue.textContent = 'Partita finita';
+    turnoDue.textContent = Lingua.t('memory.partitaFinita');
 }
 
 function iniziaPartita() {

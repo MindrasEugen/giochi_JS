@@ -9,7 +9,9 @@ const nuovaPartita = document.querySelector('#nuovaPartita');
 const azzera = document.querySelector('#azzera');
 
 const PEDINA_PC = 'G';
-const NOMI_COLORI = { R: 'rosso', G: 'giallo' };
+// Testi nella lingua scelta (forza_4/testi.js, Tappa 38)
+const t = (chiave, valori) => Lingua.t(`forza_4.${chiave}`, valori);
+const NOMI_COLORI = { R: t('rosso'), G: t('giallo') };
 
 // Stato della partita: la pagina viene ridisegnata a partire da qui
 let caselle = grigliaVuota();
@@ -48,7 +50,7 @@ for (let c = 0; c < COLONNE; c++) {
 
 function nome(pedina) {
     if (!dueGiocatori) {
-        return pedina === 'R' ? 'Tu' : 'Computer';
+        return Lingua.t(pedina === 'R' ? 'giocatori.tu' : 'giocatori.computer');
     }
     return pedina === 'R' ? nomi[0] : nomi[1];
 }
@@ -86,7 +88,7 @@ function disegna(nuova = -1) {
         }
         const bloccata = finita || pcPensa || libere === 0 || (!dueGiocatori && tocca === PEDINA_PC);
         colonne[c].disabled = bloccata;
-        colonne[c].setAttribute('aria-label', `Colonna ${c + 1}${libere === 0 ? ', piena' : ''}`);
+        colonne[c].setAttribute('aria-label', t(libere === 0 ? 'colonnaPiena' : 'colonna', { n: c + 1 }));
     }
 }
 
@@ -97,9 +99,9 @@ function aggiornaTurno() {
         return;
     }
     if (!dueGiocatori) {
-        messaggi.textContent = tocca === PEDINA_PC ? 'Il computer sta pensando…' : 'Tocca a te';
+        messaggi.textContent = tocca === PEDINA_PC ? t('pcPensa') : t('toccaATe');
     } else {
-        messaggi.textContent = `Tocca a ${nome(tocca)} (${NOMI_COLORI[tocca]})`;
+        messaggi.textContent = t('toccaA', { nome: nome(tocca), colore: NOMI_COLORI[tocca] });
     }
     messaggi.className = '';
 }
@@ -115,15 +117,15 @@ function gioca(colonna) {
         punti[quattro.vincitore]++;
         aggiornaPunteggi();
         if (!dueGiocatori) {
-            messaggi.textContent = quattro.vincitore === PEDINA_PC ? 'Ha vinto il computer' : 'Hai vinto!';
+            messaggi.textContent = quattro.vincitore === PEDINA_PC ? t('vintoPc') : t('vinto');
             messaggi.className = quattro.vincitore === PEDINA_PC ? 'messaggio--errore' : 'messaggio--successo';
         } else {
-            messaggi.textContent = `Vince ${nome(quattro.vincitore)}!`;
+            messaggi.textContent = t('vince', { nome: nome(quattro.vincitore) });
             messaggi.className = 'messaggio--successo';
         }
     } else if (piena(caselle)) {
         finita = true;
-        messaggi.textContent = 'Pareggio';
+        messaggi.textContent = t('pareggio');
         messaggi.className = '';
     } else {
         tocca = avversario(tocca);

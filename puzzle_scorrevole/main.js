@@ -65,7 +65,7 @@ function disegna() {
         tassello.classList.toggle('tassello--mobile', mobili.includes(posizione));
         tassello.classList.toggle('tassello--suggerito', numero === suggerito);
         if (numero !== vuoto) {
-            tassello.setAttribute('aria-label', `Tassello ${numero + 1}, riga ${r + 1}, colonna ${c + 1}${mobili.includes(posizione) ? ', si può muovere' : ''}`);
+            tassello.setAttribute('aria-label', Lingua.t(mobili.includes(posizione) ? 'puzzle_scorrevole.tasselloMobile' : 'puzzle_scorrevole.tassello', { numero: numero + 1, riga: r + 1, colonna: c + 1 }));
         } else {
             tassello.setAttribute('aria-hidden', finita ? 'false' : 'true');
         }
@@ -74,7 +74,7 @@ function disegna() {
     document.querySelector('#mosse').textContent = mosse;
     document.querySelector('#tempo').textContent = Puzzle.formattaTempo(secondi);
     const rimasti = Puzzle.MAX_SUGGERIMENTI - suggerimentiUsati;
-    pulsanteSuggerimento.textContent = `💡 Suggerimento (${rimasti})`;
+    pulsanteSuggerimento.textContent = Lingua.t('puzzle_scorrevole.suggerimento', { n: rimasti });
     pulsanteSuggerimento.disabled = finita || rimasti === 0;
 }
 
@@ -101,7 +101,7 @@ function chiediSuggerimento() {
     if (posizione === null) return;
     suggerimentiUsati++;
     suggerito = griglia[posizione];
-    messaggi.textContent = 'Muovi il tassello illuminato.'; // quanti ne restano lo dice il pulsante
+    messaggi.textContent = Lingua.t('puzzle_scorrevole.muovi'); // quanti ne restano lo dice il pulsante
     messaggi.className = '';
     disegna();
 }
@@ -129,11 +129,11 @@ function fine() {
     finita = true;
     fermaTempo();
     suggerito = null;
-    messaggi.textContent = 'Puzzle completato!';
+    messaggi.textContent = Lingua.t('puzzle_scorrevole.completato');
     messaggi.className = 'messaggio--successo';
     document.querySelector('#riepilogo_mosse').textContent = mosse;
     document.querySelector('#riepilogo_tempo').textContent = Puzzle.formattaTempo(secondi);
-    document.querySelector('#riepilogo_suggerimenti').textContent = `${suggerimentiUsati} su ${Puzzle.MAX_SUGGERIMENTI}`;
+    document.querySelector('#riepilogo_suggerimenti').textContent = Lingua.t('puzzle_scorrevole.suggerimentiUsati', { usati: suggerimentiUsati, totale: Puzzle.MAX_SUGGERIMENTI });
     // il riepilogo prende il posto dei pulsanti Suggerimento e Anteprima: la griglia non cambia misura
     mostraAnteprima(false);
     azioni.hidden = true;
@@ -166,8 +166,11 @@ function iniziaPartita() {
     azioni.hidden = false;
     const img = document.querySelector('#anteprima_img');
     img.src = percorsoImmagine();
-    img.alt = `Anteprima: ${immagine.nome}`;
-    document.querySelector('#anteprima_nome').textContent = immagine.nome;
+    // Nome tradotto se c'è la chiave (puzzle_scorrevole/testi.js); un'immagine nuova mostra il nome del suo SVG
+    const chiaveNome = `puzzle_scorrevole.immagine.${immagine.file}`;
+    const nome = chiaveNome in Lingua.testi.it ? Lingua.t(chiaveNome) : immagine.nome;
+    img.alt = Lingua.t('puzzle_scorrevole.anteprimaAlt', { nome });
+    document.querySelector('#anteprima_nome').textContent = nome;
     mostraAnteprima(false);
     creaTasselli();
     disegna();

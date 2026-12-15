@@ -65,7 +65,7 @@ function disegna(nuova = -1, unite = []) {
             // oltre 2048 tutte le tessere hanno lo stesso colore
             casella.dataset.valore = valore > OBIETTIVO ? 'oltre' : valore;
         }
-        casella.setAttribute('aria-label', valore === 0 ? 'vuota' : String(valore));
+        casella.setAttribute('aria-label', valore === 0 ? Lingua.t('raddoppia.vuota') : String(valore));
         casella.classList.remove('casella-raddoppia--nuova', 'casella-raddoppia--unita');
         if (i === nuova || unite.includes(i)) {
             void casella.offsetWidth; // fa ripartire l'animazione
@@ -82,7 +82,7 @@ function aggiornaPunteggiDue() {
     document.querySelector('#nomeG2').textContent = nomi[1];
     document.querySelector('#puntiG1').textContent = punteggiSfida[0] ?? '–';
     document.querySelector('#puntiG2').textContent = punteggiSfida[1] ?? '–';
-    document.querySelector('#etichettaRecord').textContent = dueGiocatori ? 'Tessera più alta' : 'Record';
+    document.querySelector('#etichettaRecord').textContent = Lingua.t(dueGiocatori ? 'raddoppia.tesseraAlta' : 'raddoppia.record');
 }
 
 function avviaGriglia() {
@@ -111,7 +111,7 @@ function mossa(direzione) {
     disegna(nuova, esito.unite);
     if (!obiettivoAnnunciato && haObiettivo(griglia)) {
         obiettivoAnnunciato = true;
-        messaggi.textContent = 'Hai fatto 2048! Puoi continuare per fare più punti.';
+        messaggi.textContent = Lingua.t('raddoppia.fatto2048');
         messaggi.className = 'messaggio--successo';
     }
     if (!puoMuovere(griglia)) {
@@ -124,29 +124,29 @@ function fineGriglia() {
     if (!dueGiocatori) {
         const nuovoRecord = salvaRecord(punti);
         disegna();
-        messaggi.textContent = `Nessuna mossa possibile: hai fatto ${punti} punti${nuovoRecord ? ', nuovo record!' : '.'}`;
+        messaggi.textContent = Lingua.plurale(punti, nuovoRecord ? 'raddoppia.nessunaMossaRecord' : 'raddoppia.nessunaMossa');
         messaggi.className = nuovoRecord ? 'messaggio--successo' : '';
         return;
     }
     punteggiSfida[turno] = punti;
     aggiornaPunteggiDue();
     if (turno === 0) {
-        messaggi.textContent = `${nomi[0]} ha fatto ${punti} punti.`;
+        messaggi.textContent = Lingua.plurale(punti, 'raddoppia.haFatto', { nome: nomi[0] });
         messaggi.className = '';
-        turnoDue.textContent = `Ora tocca a ${nomi[1]}, con le stesse tessere.`;
-        pulsanteNuova.textContent = `Gioca ${nomi[1]}`;
+        turnoDue.textContent = Lingua.t('raddoppia.oraTocca', { nome: nomi[1] });
+        pulsanteNuova.textContent = Lingua.t('raddoppia.gioca', { nome: nomi[1] });
         return;
     }
     const [a, b] = punteggiSfida;
     if (a === b) {
-        messaggi.textContent = `Pareggio: ${a} punti a testa!`;
+        messaggi.textContent = Lingua.plurale(a, 'raddoppia.pareggio');
     } else {
         const vincitore = a > b ? 0 : 1;
-        messaggi.textContent = `Vince ${nomi[vincitore]} con ${Math.max(a, b)} punti!`;
+        messaggi.textContent = Lingua.plurale(Math.max(a, b), 'raddoppia.vince', { nome: nomi[vincitore] });
     }
     messaggi.className = 'messaggio--successo';
-    turnoDue.textContent = 'Sfida finita';
-    pulsanteNuova.textContent = 'Nuova sfida';
+    turnoDue.textContent = Lingua.t('raddoppia.sfidaFinita');
+    pulsanteNuova.textContent = Lingua.t('raddoppia.nuovaSfida');
 }
 
 async function nuovaPartitaClic() {
@@ -158,7 +158,7 @@ async function nuovaPartitaClic() {
     if (turno === 0 && punteggiSfida[0] !== null && punteggiSfida[1] === null) {
         // tocca al secondo giocatore, con lo stesso seme del primo
         turno = 1;
-        await Giocatori.passaDispositivo(nomi[1], `Passa il dispositivo a ${nomi[1]}: avrà le stesse tessere di ${nomi[0]}.`);
+        await Giocatori.passaDispositivo(nomi[1], Lingua.t('raddoppia.passa', { secondo: nomi[1], primo: nomi[0] }));
         iniziaTurnoDue();
         return;
     }
@@ -167,8 +167,8 @@ async function nuovaPartitaClic() {
 
 function iniziaTurnoDue() {
     casuale = generatore(seme);
-    turnoDue.textContent = `Gioca ${nomi[turno]}`;
-    pulsanteNuova.textContent = 'Ricomincia il turno';
+    turnoDue.textContent = Lingua.t('raddoppia.gioca', { nome: nomi[turno] });
+    pulsanteNuova.textContent = Lingua.t('raddoppia.ricominciaTurno');
     avviaGriglia();
 }
 
@@ -239,7 +239,7 @@ document.querySelectorAll('.comando').forEach(pulsante => {
 // Sul telefono si gioca scorrendo il dito: le frecce sullo schermo si nascondono (CSS) e un'opzione del pannello
 // (js/tavola.js) le fa ricomparire con la classe mostra-pulsanti, come negli arcade
 if (typeof Tavola !== 'undefined') {
-    Tavola.opzione({ chiave: 'giochi_js_mostra_pulsanti', etichetta: 'Mostra i pulsanti sullo schermo',
+    Tavola.opzione({ chiave: 'giochi_js_mostra_pulsanti', etichetta: Lingua.t('arcade.mostraPulsanti'),
         suCambio: v => document.body.classList.toggle('mostra-pulsanti', v) });
 }
 
@@ -250,7 +250,7 @@ Giocatori.collegaBarra({
         dueGiocatori = due;
         punteggiDue.hidden = !due;
         turnoDue.hidden = !due;
-        pulsanteNuova.textContent = 'Nuova partita';
+        pulsanteNuova.textContent = Lingua.t('raddoppia.nuovaPartita');
         aggiornaPunteggiDue();
         if (due) {
             nuovaSfida();

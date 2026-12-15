@@ -14,15 +14,15 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Indovina il numero</h1>
-            <p class="sottotitolo" data-pannello>Il computer ha pensato un numero da 1 a 100. Riesci a trovarlo?</p>
+            <h1 data-pannello data-t="indovina_il_numero.titolo">Indovina il numero</h1>
+            <p class="sottotitolo" data-pannello data-t="indovina_il_numero.sottotitolo">Il computer ha pensato un numero da 1 a 100. Riesci a trovarlo?</p>
             <div class="barra-modalita" data-pannello>
-                <label for="modalitaGioco" class="nascosto-visivamente">Modalità</label>
+                <label for="modalitaGioco" class="nascosto-visivamente" data-t="indovina_il_numero.modalita">Modalità</label>
                 <select id="modalitaGioco">
-                    <option value="uno">1 giocatore</option>
-                    <option value="due">2 giocatori</option>
+                    <option value="uno" data-t="indovina_il_numero.unGiocatore">1 giocatore</option>
+                    <option value="due" data-t="indovina_il_numero.dueGiocatori">2 giocatori</option>
                 </select>
-                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden>Nomi</button>
+                <button type="button" id="nomiGiocatori" class="pulsante pulsante--secondario" hidden data-t="indovina_il_numero.nomi">Nomi</button>
             </div>
             <div class="punteggi-due" id="punteggiDue" hidden>
                 <span class="punteggi-due__giocatore"><span class="punteggi-due__nome" id="nomeG1">Giocatore 1</span> <span class="punteggi-due__punti" id="puntiG1">0</span></span>
@@ -32,15 +32,15 @@
 
             <div class="tabellone">
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Tentativi</span>
+                    <span class="segnapunti__nome" data-t="indovina_il_numero.tentativi">Tentativi</span>
                     <span class="segnapunti__punti" id="fatti">0</span>
                 </div>
                 <div class="segnapunti segnapunti--intervallo">
-                    <span class="segnapunti__nome">È tra</span>
+                    <span class="segnapunti__nome" data-t="indovina_il_numero.traIl">È tra</span>
                     <span class="segnapunti__punti" id="intervallo">1 – 100</span>
                 </div>
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Rimasti</span>
+                    <span class="segnapunti__nome" data-t="indovina_il_numero.rimasti">Rimasti</span>
                     <span class="segnapunti__punti" id="rimanenti">10</span>
                 </div>
             </div>
@@ -48,34 +48,32 @@
 
             <form id="form">
                 <div class="campo campo--difficolta" data-pannello>
-                    <label for="difficolta">Difficoltà</label>
+                    <label for="difficolta" data-t="indovina_il_numero.difficolta">Difficoltà</label>
                     <select name="difficolta" id="difficolta">
-                        <option value="10">Facile (10 tentativi)</option>
-                        <option value="7">Media (7 tentativi)</option>
-                        <option value="5">Difficile (5 tentativi)</option>
+                        <option value="10" data-t="indovina_il_numero.facile">Facile (10 tentativi)</option>
+                        <option value="7" data-t="indovina_il_numero.media">Media (7 tentativi)</option>
+                        <option value="5" data-t="indovina_il_numero.difficile">Difficile (5 tentativi)</option>
                     </select>
                 </div>
                 <div class="campo">
-                    <label for="input">Il tuo numero</label>
+                    <label for="input" data-t="indovina_il_numero.tuoNumero">Il tuo numero</label>
                     <input id="input" name="numero" type="number" min="1" max="100" required autofocus>
                 </div>
                 <div class="azioni">
-                    <button id="button" type="submit" class="pulsante">Prova</button>
-                    <button id="reset" type="button" class="pulsante pulsante--secondario">Nuova partita</button>
+                    <button id="button" type="submit" class="pulsante" data-t="indovina_il_numero.prova">Prova</button>
+                    <button id="reset" type="button" class="pulsante pulsante--secondario" data-t="indovina_il_numero.nuovaPartita">Nuova partita</button>
                 </div>
             </form>
 
             <p id="messaggi" aria-live="polite"></p>
-            <ul class="storico" id="storico" aria-label="Tentativi fatti"></ul>
+            <ul class="storico" id="storico" aria-label="Tentativi fatti" data-t-aria-label="indovina_il_numero.tentativiFatti"></ul>
 
             <details class="pannello regole" data-pannello>
-                <summary>Istruzioni</summary>
-                <p>Il computer pensa a un numero intero da 1 a 100. L'utente lo scrive in un campo di testo e preme un
-                    bottone. La pagina risponde con "Troppo alto", "Troppo basso" oppure "Indovinato in X tentativi!"
-                </p>
+                <summary data-t="indovina_il_numero.istruzioni">Istruzioni</summary>
+                <p data-t="indovina_il_numero.regole">Il computer pensa a un numero intero da 1 a 100: scrivilo e premi «Prova». Ti dirà se è troppo alto o troppo basso, e il riquadro «È tra» mostra dove può ancora essere. I tentativi sono 10, 7 o 5 secondo la difficoltà. In due: a turno uno sceglie il numero di nascosto e l’altro lo indovina; vince la sfida chi lo trova con meno tentativi.</p>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="../js/giocatori.js"></script>
         <script src="./main.js"></script>
         <script src="../js/indietro.js"></script>

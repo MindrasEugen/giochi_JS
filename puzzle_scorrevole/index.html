@@ -14,35 +14,35 @@
     <body>
         <div class="contenitore" id="contenitore_gioco">
             <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
-            <h1 data-pannello>Puzzle scorrevole</h1>
-            <p class="sottotitolo" data-pannello>Fai scorrere i tasselli nello spazio vuoto finché l'immagine torna intera.</p>
+            <h1 data-pannello data-t="puzzle_scorrevole.titolo">Puzzle scorrevole</h1>
+            <p class="sottotitolo" data-pannello data-t="puzzle_scorrevole.sottotitolo">Fai scorrere i tasselli nello spazio vuoto finché l'immagine torna intera.</p>
 
             <div class="barra-modalita" data-pannello>
-                <label for="livello" class="nascosto-visivamente">Livello</label>
+                <label for="livello" class="nascosto-visivamente" data-t="puzzle_scorrevole.livello">Livello</label>
                 <select id="livello">
-                    <option value="facile" selected>Facile · 3×3</option>
-                    <option value="medio">Medio · 4×4</option>
-                    <option value="difficile">Difficile · 5×5</option>
+                    <option value="facile" selected data-t="puzzle_scorrevole.facile">Facile · 3×3</option>
+                    <option value="medio" data-t="puzzle_scorrevole.medio">Medio · 4×4</option>
+                    <option value="difficile" data-t="puzzle_scorrevole.difficile">Difficile · 5×5</option>
                 </select>
             </div>
 
             <div class="tabellone">
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Mosse</span>
+                    <span class="segnapunti__nome" data-t="puzzle_scorrevole.mosse">Mosse</span>
                     <span class="segnapunti__punti" id="mosse">0</span>
                 </div>
                 <div class="segnapunti">
-                    <span class="segnapunti__nome">Tempo</span>
+                    <span class="segnapunti__nome" data-t="puzzle_scorrevole.tempo">Tempo</span>
                     <span class="segnapunti__punti" id="tempo">0:00</span>
                 </div>
             </div>
 
             <!-- tasselli creati da main.js; ogni tassello ha le variabili --riga e --colonna -->
-            <div class="griglia-puzzle" id="griglia" role="group" aria-label="Puzzle"></div>
+            <div class="griglia-puzzle" id="griglia" role="group" aria-label="Puzzle" data-t-aria-label="puzzle_scorrevole.puzzle"></div>
 
             <div class="azioni-puzzle" id="azioni">
                 <button type="button" id="suggerimento" class="pulsante pulsante--secondario">💡 Suggerimento (3)</button>
-                <button type="button" id="anteprima" class="pulsante pulsante--secondario" aria-expanded="false" aria-controls="anteprima_box">🖼️ Anteprima</button>
+                <button type="button" id="anteprima" class="pulsante pulsante--secondario" aria-expanded="false" aria-controls="anteprima_box" data-t="puzzle_scorrevole.anteprima">🖼️ Anteprima</button>
             </div>
 
             <figure class="anteprima-puzzle" id="anteprima_box" hidden>
@@ -53,26 +53,26 @@
             <p id="messaggi" aria-live="polite"></p>
 
             <div class="riepilogo-puzzle" id="riepilogo" hidden>
-                <div><span>Mosse</span><strong id="riepilogo_mosse">0</strong></div>
-                <div><span>Tempo</span><strong id="riepilogo_tempo">0:00</strong></div>
-                <div><span>Suggerimenti</span><strong id="riepilogo_suggerimenti">0</strong></div>
+                <div><span data-t="puzzle_scorrevole.mosse">Mosse</span><strong id="riepilogo_mosse">0</strong></div>
+                <div><span data-t="puzzle_scorrevole.tempo">Tempo</span><strong id="riepilogo_tempo">0:00</strong></div>
+                <div><span data-t="puzzle_scorrevole.suggerimenti">Suggerimenti</span><strong id="riepilogo_suggerimenti">0</strong></div>
             </div>
 
-            <button type="button" id="nuovaPartita" class="pulsante">Nuova partita</button>
+            <button type="button" id="nuovaPartita" class="pulsante" data-t="puzzle_scorrevole.nuovaPartita">Nuova partita</button>
 
             <details class="pannello regole" data-pannello>
-                <summary>Regole e comandi</summary>
+                <summary data-t="puzzle_scorrevole.regoleTitolo">Regole e comandi</summary>
                 <ol>
-                    <li>L'immagine è divisa in tasselli e ne manca uno: rimettila in ordine.</li>
-                    <li>Tocca o clicca un tassello vicino allo spazio vuoto per farlo scivolare dentro. Con la tastiera, le frecce muovono un tassello verso lo spazio vuoto.</li>
-                    <li>Livelli: 3×3, 4×4 o 5×5. A ogni partita arriva un'immagine diversa; il puzzle è sempre risolvibile.</li>
-                    <li>Il tempo parte alla prima mossa.</li>
-                    <li>“Suggerimento” illumina il tassello da muovere per avvicinarti alla soluzione: tre per partita.</li>
-                    <li>“Anteprima” mostra in piccolo l'immagine da ricomporre.</li>
+                    <li data-t="puzzle_scorrevole.regola1">L'immagine è divisa in tasselli e ne manca uno: rimettila in ordine.</li>
+                    <li data-t="puzzle_scorrevole.regola2">Tocca o clicca un tassello vicino allo spazio vuoto per farlo scivolare dentro. Con la tastiera, le frecce muovono un tassello verso lo spazio vuoto.</li>
+                    <li data-t="puzzle_scorrevole.regola3">Livelli: 3×3, 4×4 o 5×5. A ogni partita arriva un'immagine diversa; il puzzle è sempre risolvibile.</li>
+                    <li data-t="puzzle_scorrevole.regola4">Il tempo parte alla prima mossa.</li>
+                    <li data-t="puzzle_scorrevole.regola5">“Suggerimento” illumina il tassello da muovere per avvicinarti alla soluzione: tre per partita.</li>
+                    <li data-t="puzzle_scorrevole.regola6">“Anteprima” mostra in piccolo l'immagine da ricomporre.</li>
                 </ol>
             </details>
         </div>
-        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="../js/tavola.js"></script>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
         <script src="./immagini.js"></script>
         <script src="./funzioni.js"></script>
         <script src="./main.js"></script>

@@ -241,6 +241,13 @@ const Giocatori = (() => {
         function aggiornaPulsante() {
             pulsanteNomi.hidden = !dueGiocatori();
         }
+        // Nomi scritti nell'HTML come segnaposto («Giocatore 1» in #nomeG1/#nomeG2): subito quelli veri,
+        // nella lingua scelta, anche prima che il gioco passi alla modalità a due (Tappa 38)
+        const nomiAttuali = leggiNomi();
+        ['#nomeG1', '#nomeG2'].forEach((id, i) => {
+            const el = typeof document.querySelector === 'function' ? document.querySelector(id) : null;
+            if (el && /^Giocatore \d$/.test(el.textContent.trim())) el.textContent = nomiAttuali[i];
+        });
         select.addEventListener('change', () => {
             aggiornaPulsante();
             if (suCambioModalita) {

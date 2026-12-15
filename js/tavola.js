@@ -169,6 +169,11 @@ const Tavola = (() => {
             Lingua.avvia();
             // Cambiare lingua ricarica la pagina: si chiede conferma (finestra del browser, uguale in tutti i giochi)
             Lingua.primaDiCambiare = () => typeof window.confirm !== 'function' || window.confirm(Lingua.t('lingua.conferma'));
+            // Titolo della scheda nella lingua scelta, dal nome del gioco (chiave gioco.<cartella> in js/testi-comuni.js)
+            const cartella = typeof location !== 'undefined' ? location.pathname.split('/').slice(-2)[0] : '';
+            if (cartella && `gioco.${cartella}` in Lingua.testi.it) {
+                document.title = Lingua.t('pagina.titolo', { gioco: Lingua.t(`gioco.${cartella}`) });
+            }
         }
         const titolo = (document.title.split('|')[0] || '').trim() || t('tavola.gioco');
         document.body.classList.add('con-tavola');

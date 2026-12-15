@@ -17,6 +17,9 @@ const punteggiDue = document.querySelector('#punteggiDue');
 const turnoDue = document.querySelector('#turnoDue');
 const sottotitolo = document.querySelector('.sottotitolo');
 
+// Testi nella lingua scelta (indovina_il_numero/testi.js, Tappa 38)
+const t = (chiave, valori) => Lingua.t(`indovina_il_numero.${chiave}`, valori);
+
 let numeroSegreto = Math.floor((Math.random() * 100) + 1);
 
 let numeroTentativi = 0;
@@ -41,7 +44,7 @@ function aggiornaTabellone() {
     fatti.textContent = numeroTentativi;
     rimanenti.textContent = tentativiRimanenti;
     intervallo.textContent = `${minimo} – ${massimo}`;
-    contatore.textContent = `Tentativi fatti: ${numeroTentativi} - Tentativi rimanenti: ${tentativiRimanenti} `;
+    contatore.textContent = t('contatore', { fatti: numeroTentativi, rimasti: tentativiRimanenti });
 }
 
 // Aggiunge il tentativo allo storico, con una freccia che indica dove cercare
@@ -59,7 +62,7 @@ form.addEventListener('submit', (event) => {
     numeroTentativi++;
     if (tentativo === numeroSegreto) {
         messaggi.className = 'messaggio--successo';
-        messaggi.textContent = `Hai indovinato in ${numeroTentativi} tentativi!`;
+        messaggi.textContent = Lingua.plurale(numeroTentativi, 'indovina_il_numero.indovinato');
         aggiungiAlloStorico(tentativo, 'giusto');
         minimo = numeroSegreto;
         massimo = numeroSegreto;
@@ -79,14 +82,14 @@ form.addEventListener('submit', (event) => {
             button.disabled = true;
             input.disabled = true;
             messaggi.className = 'messaggio--errore';
-            messaggi.textContent = `Hai finito i tentativi... Il numero segreto era: ${numeroSegreto}`
+            messaggi.textContent = t('finiti', { numero: numeroSegreto });
             fineTentativi(false);
         } else if (tentativo > numeroSegreto) {
             messaggi.className = 'messaggio--avviso';
-            messaggi.textContent = 'Troppo alto';
+            messaggi.textContent = t('troppoAlto');
         } else {
             messaggi.className = 'messaggio--avviso';
-            messaggi.textContent = 'Troppo basso';
+            messaggi.textContent = t('troppoBasso');
         };
 
         // campo vuoto e pronto per il prossimo numero
@@ -135,7 +138,7 @@ function preparaTentativi(numero) {
 
 function controllaNumero(testo) {
     const numero = Number(testo);
-    return Number.isInteger(numero) && numero >= 1 && numero <= 100 ? '' : 'Scrivi un numero intero da 1 a 100.';
+    return Number.isInteger(numero) && numero >= 1 && numero <= 100 ? '' : t('numeroValido');
 }
 
 function aggiornaPunteggi() {
@@ -151,18 +154,18 @@ async function avviaTurnoDue() {
     const indovina = 1 - sceglie;
     button.disabled = true;
     input.disabled = true;
-    turnoDue.textContent = `${nomi[sceglie]} sceglie il numero…`;
+    turnoDue.textContent = t('sceglie', { nome: nomi[sceglie] });
     const numero = await Giocatori.chiediSegreto({
-        titolo: `${nomi[sceglie]}, scegli il numero`,
-        testo: `${nomi[indovina]} non deve guardare lo schermo.`,
-        etichetta: 'Numero segreto (da 1 a 100)',
+        titolo: t('scegliTitolo', { nome: nomi[sceglie] }),
+        testo: t('nonGuardare', { nome: nomi[indovina] }),
+        etichetta: t('numeroSegreto'),
         numerico: true,
         controlla: controllaNumero
     });
-    await Giocatori.passaDispositivo(nomi[indovina], `Passa il dispositivo a ${nomi[indovina]}: deve indovinare il numero scelto da ${nomi[sceglie]}.`);
-    turnoDue.textContent = `Indovina: ${nomi[indovina]} · Numero scelto da: ${nomi[sceglie]}`;
-    sottotitolo.textContent = `${nomi[sceglie]} ha pensato un numero da 1 a 100. ${nomi[indovina]}, riesci a trovarlo?`;
-    reset.textContent = 'Ricomincia il turno';
+    await Giocatori.passaDispositivo(nomi[indovina], t('passa', { indovina: nomi[indovina], sceglie: nomi[sceglie] }));
+    turnoDue.textContent = t('turno', { indovina: nomi[indovina], sceglie: nomi[sceglie] });
+    sottotitolo.textContent = t('sottotitoloDue', { sceglie: nomi[sceglie], indovina: nomi[indovina] });
+    reset.textContent = t('ricominciaTurno');
     preparaTentativi(Number(numero));
 }
 
@@ -175,8 +178,8 @@ function fineTentativi(indovinato) {
     tentativiSfida[indovina] = indovinato ? numeroTentativi : limiteTentativi + 1;
     if (turnoSfida === 0) {
         turnoSfida = 1;
-        turnoDue.textContent = `Ora tocca a ${nomi[1]} scegliere il numero e a ${nomi[0]} indovinarlo.`;
-        reset.textContent = 'Turno successivo';
+        turnoDue.textContent = t('oraTocca', { sceglie: nomi[1], indovina: nomi[0] });
+        reset.textContent = t('turnoSuccessivo');
         return;
     }
     // Secondo turno finito: confronto dei tentativi
@@ -184,16 +187,16 @@ function fineTentativi(indovinato) {
     const [a, b] = tentativiSfida;
     let esito;
     if (a === b) {
-        esito = 'Pareggio!';
+        esito = t('pareggio');
     } else {
         const vincitore = a < b ? 0 : 1;
         punti[vincitore]++;
-        esito = `Vince ${nomi[vincitore]}!`;
+        esito = t('vince', { nome: nomi[vincitore] });
     }
     aggiornaPunteggi();
-    const descrivi = i => tentativiSfida[i] > limiteTentativi ? 'non ha indovinato' : `${tentativiSfida[i]} tentativi`;
+    const descrivi = i => tentativiSfida[i] > limiteTentativi ? t('nonIndovinato') : Lingua.plurale(tentativiSfida[i], 'indovina_il_numero.tentativiN');
     turnoDue.textContent = `${esito} ${nomi[0]}: ${descrivi(0)} · ${nomi[1]}: ${descrivi(1)}`;
-    reset.textContent = 'Nuova sfida';
+    reset.textContent = t('nuovaSfida');
 }
 
 function impostaModalita(due) {
@@ -201,9 +204,9 @@ function impostaModalita(due) {
     punti = [0, 0];
     punteggiDue.hidden = !due;
     turnoDue.hidden = !due;
-    reset.textContent = 'Nuova partita';
+    reset.textContent = t('nuovaPartita');
     if (!due) {
-        sottotitolo.textContent = 'Il computer ha pensato un numero da 1 a 100. Riesci a trovarlo?';
+        sottotitolo.textContent = t('sottotitolo');
     }
     aggiornaPunteggi();
     nuovaPartita();

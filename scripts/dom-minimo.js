@@ -65,7 +65,18 @@ function ambiente(opzioni = {}) {
         }
     });
     const esegui = codice => vm.runInContext(codice, contesto);
-    const carica = file => esegui(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
+    const caricati = new Set();
+    const carica = file => {
+        // I testi di un gioco (<gioco>/testi.js, Tappe 38-44) si caricano da soli prima del suo codice, come nella pagina
+        const cartella = path.dirname(file), testiGioco = path.join(cartella, 'testi.js');
+        if (cartella !== 'js' && cartella !== '.' && !file.endsWith('testi.js') && !caricati.has(testiGioco)
+            && fs.existsSync(path.join(__dirname, '..', testiGioco))) {
+            caricati.add(testiGioco);
+            esegui(fs.readFileSync(path.join(__dirname, '..', testiGioco), 'utf8'));
+        }
+        caricati.add(file);
+        return esegui(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
+    };
     // Lingue (Tappa 37): come in ogni pagina, prima il meccanismo e i testi comuni e delle carte.
     // La lingua è quella salvata in dati.get('lingua') al momento del caricamento: per provarne un'altra
     // si usa ambiente({ lingua: 'en' }).

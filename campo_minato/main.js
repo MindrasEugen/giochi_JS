@@ -113,11 +113,13 @@ function creaCampo() {
 function descrizione(cella, i) {
     const riga = Math.floor(i / stato.colonne) + 1;
     const colonna = (i % stato.colonne) + 1;
-    let contenuto = 'chiusa';
-    if (cella.bandiera) contenuto = 'bandiera';
-    if (cella.aperta) contenuto = cella.mina ? 'mina' : (cella.vicine === 0 ? 'vuota' : `${cella.vicine}`);
-    if (stato.finita && cella.mina && !cella.aperta && !cella.bandiera) contenuto = 'mina';
-    return `Riga ${riga}, colonna ${colonna}: ${contenuto}`;
+    // Testi nella lingua scelta (campo_minato/testi.js, Tappa 38)
+    const t = chiave => Lingua.t(`campo_minato.${chiave}`);
+    let contenuto = t('chiusa');
+    if (cella.bandiera) contenuto = t('conBandiera');
+    if (cella.aperta) contenuto = cella.mina ? t('mina') : (cella.vicine === 0 ? t('vuota') : `${cella.vicine}`);
+    if (stato.finita && cella.mina && !cella.aperta && !cella.bandiera) contenuto = t('mina');
+    return Lingua.t('campo_minato.casella', { riga, colonna, contenuto });
 }
 
 function disegna() {
@@ -167,10 +169,10 @@ function fineVittoria() {
     fermaTempo();
     if (stato.vinta) {
         const nuovoRecord = salvaRecord(secondi);
-        messaggi.textContent = `Hai vinto in ${formattaTempo(secondi)}${nuovoRecord ? ': nuovo record!' : '!'}`;
+        messaggi.textContent = Lingua.t(nuovoRecord ? 'campo_minato.vintoRecord' : 'campo_minato.vinto', { tempo: formattaTempo(secondi) });
         messaggi.className = 'messaggio--successo';
     } else {
-        messaggi.textContent = 'Boom! Hai aperto una mina.';
+        messaggi.textContent = Lingua.t('campo_minato.perso');
         messaggi.className = 'messaggio--errore';
     }
 }
