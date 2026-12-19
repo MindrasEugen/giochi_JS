@@ -10,7 +10,7 @@ Mettere online la pagina della privacy su GitHub Pages, sotto l'organizzazione `
 
 - [ ] **Da fare dall'utente:**
   - [x] creare su GitHub l'organizzazione `metgiochi` (piano Free): fatto il 2026-12-19;
-  - dentro l'organizzazione, creare il repository pubblico `metgiochi.github.io`.
+  - [x] dentro l'organizzazione, creare il repository pubblico `metgiochi.github.io`: fatto il 2026-12-19, vuoto.
 - [ ] **Pagina della privacy** (`privacy.html`, 5 lingue): l'app non raccoglie dati.
   - Niente account, pubblicità, statistiche o internet; lingua, livelli e record restano solo sul telefono.
   - Nella pagina va l'email di contatto creata apposta: `m.e.t.dev2026@gmail.com`.
