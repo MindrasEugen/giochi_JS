@@ -13,7 +13,7 @@ Mettere online la pagina della privacy su GitHub Pages, sotto l'organizzazione `
   - dentro l'organizzazione, creare il repository pubblico `metgiochi.github.io`.
 - [ ] **Pagina della privacy** (`privacy.html`, 5 lingue): l'app non raccoglie dati.
   - Niente account, pubblicità, statistiche o internet; lingua, livelli e record restano solo sul telefono.
-  - Nella pagina va un'email di contatto: un indirizzo creato apposta, scelto dall'utente.
+  - Nella pagina va l'email di contatto creata apposta: `m.e.t.dev2026@gmail.com`.
   - Stile pulito come l'app. Il CSS lo fa Codex.
 - [ ] **Commit del nuovo repository senza nome:** nel solo repository `metgiochi.github.io`, autore «M.E.T.» con l'email anonima che GitHub offre (`noreply`).
   - Claude prepara i file in una cartella separata dal progetto.

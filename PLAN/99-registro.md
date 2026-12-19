@@ -119,3 +119,4 @@ Ultima modifica: 2026-12-19
 - 2026-12-19 - Prova sul telefono di Gemme (Tappe 48, 48.2, 48.3) andata bene: tappe completate.
 - 2026-12-19 - Play Store: firma M.E.T. e organizzazione GitHub `metgiochi` confermate dall'utente; scritte le Tappe 49 (app pronta), 50 (privacy e scheda) e 51 (test chiuso).
 - 2026-12-19 - Fine sessione: l'utente creerà un'email apposta per M.E.T. (contatto dell'organizzazione GitHub, privacy, Play).
+- 2026-12-19 - Email di contatto per M.E.T. creata dall'utente: m.e.t.dev2026@gmail.com.
