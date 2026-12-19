@@ -17,6 +17,7 @@ Ultima modifica: 2026-12-19
 - **Tappe del Play Store scritte (2026-12-19):** [Tappa 49](71-tappa-49-play-app-pronta.md) (app pronta e `.aab`), [Tappa 50](72-tappa-50-play-privacy-scheda.md) (pagina della privacy su `metgiochi.github.io` e scheda dello store) e [Tappa 51](73-tappa-51-play-test-chiuso.md) (test chiuso e pubblicazione). La proposta iniziale ne prevedeva due: la preparazione è stata divisa in due tappe più piccole.
 - **Cosa serve dall'utente:**
   - il via per la Tappa 49;
+  - creare un indirizzo email apposta per M.E.T. (per esempio una nuova casella Gmail), da usare come contatto dell'organizzazione GitHub, nella pagina della privacy e su Play;
   - creare l'organizzazione GitHub `metgiochi` prima della Tappa 50;
   - creare l'account Play prima della Tappa 51.
 - **Stato:** Tappa 21 nel commit locale `a09ad34`; Tappe 19 e 20 in `d8b5604`; Serpente e Tappe 15–18 in `ef38270`; Tappa 18 in `57bc737`; correzioni del controllo del 2026-11-04 nel commit `b25a80e`. Tappe 16 e 17 nel commit locale `0df7b0d`; Tappa 15 in `fe8bc4d`. I push vengono eseguiti dall'utente.
