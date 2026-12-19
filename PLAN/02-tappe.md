@@ -1,6 +1,6 @@
 # Tappe
 
-Ultima modifica: 2026-12-15
+Ultima modifica: 2026-12-19
 
 | # | Tappa | Stato |
 |---|---|---|
@@ -61,5 +61,6 @@ Ultima modifica: 2026-12-15
 | 45 | [Lingue: controllo finale e APK](63-tappa-45-lingue-controllo-finale.md) | ☑ completata |
 | 46 | [Correzioni della code review](65-tappa-46-correzioni-code-review.md) | ☑ completata |
 | 47 | [Lingue: ritocchi dall'audit finale](66-tappa-47-lingue-ritocchi-audit.md) | ☑ completata |
+| 48 | [Gemme: nuovo gioco di logica a combinazioni](67-tappa-48-gemme.md) | ◐ in corso |
 
 Legenda: ☐ da fare · ◐ in corso · ☑ completata · ✗ annullata

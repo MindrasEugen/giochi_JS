@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/comune.css">
+        <link rel="stylesheet" href="../css/giocatori.css">
+        <link rel="stylesheet" href="../css/tavola.css">
+        <link rel="stylesheet" href="./style.css">
+        <title>Gemme</title>
+    </head>
+
+    <body>
+        <!-- Disegni delle gemme (viewBox 100×100), usati da main.js con <use href="#...">.
+             Il colore di ogni gemma lo dà il CSS (color, usato da fill="currentColor"); la forma cambia con il colore,
+             così le gemme si distinguono anche senza vedere bene i colori. -->
+        <svg class="disegni-gemme" aria-hidden="true" focusable="false" width="0" height="0">
+            <defs>
+                <linearGradient id="prisma-colori" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" class="prisma-stop-1" />
+                    <stop offset="0.5" class="prisma-stop-2" />
+                    <stop offset="1" class="prisma-stop-3" />
+                </linearGradient>
+            </defs>
+            <symbol id="gemma-rosso" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="currentColor" />
+                <ellipse class="gemma-luce" cx="38" cy="34" rx="13" ry="8" />
+            </symbol>
+            <symbol id="gemma-blu" viewBox="0 0 100 100">
+                <path d="M50 8 C62 26 84 46 84 63 A34 34 0 0 1 16 63 C16 46 38 26 50 8 Z" fill="currentColor" />
+                <ellipse class="gemma-luce" cx="38" cy="56" rx="8" ry="12" />
+            </symbol>
+            <symbol id="gemma-verde" viewBox="0 0 100 100">
+                <rect x="14" y="14" width="72" height="72" rx="12" fill="currentColor" />
+                <rect class="gemma-luce" x="24" y="24" width="24" height="12" rx="6" />
+            </symbol>
+            <symbol id="gemma-giallo" viewBox="0 0 100 100">
+                <polygon points="50,6 61,37 94,38 68,58 77,91 50,72 23,91 32,58 6,38 39,37" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+                <ellipse class="gemma-luce" cx="44" cy="42" rx="8" ry="5" />
+            </symbol>
+            <symbol id="gemma-viola" viewBox="0 0 100 100">
+                <polygon points="50,7 88,29 88,71 50,93 12,71 12,29" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+                <ellipse class="gemma-luce" cx="36" cy="34" rx="11" ry="7" />
+            </symbol>
+            <symbol id="gemma-arancio" viewBox="0 0 100 100">
+                <polygon points="50,9 92,86 8,86" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round" />
+                <ellipse class="gemma-luce" cx="42" cy="50" rx="7" ry="11" />
+            </symbol>
+            <symbol id="gemma-prisma" viewBox="0 0 100 100">
+                <polygon points="50,4 94,50 50,96 6,50" fill="url(#prisma-colori)" />
+                <polygon class="gemma-luce" points="50,16 70,50 50,50 30,50" />
+            </symbol>
+            <!-- segni delle gemme speciali, disegnati sopra la gemma -->
+            <symbol id="segno-riga" viewBox="0 0 100 100">
+                <rect x="10" y="38" width="80" height="7" rx="3" />
+                <rect x="10" y="55" width="80" height="7" rx="3" />
+            </symbol>
+            <symbol id="segno-colonna" viewBox="0 0 100 100">
+                <rect x="38" y="10" width="7" height="80" rx="3" />
+                <rect x="55" y="10" width="7" height="80" rx="3" />
+            </symbol>
+            <symbol id="segno-bomba" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="17" />
+                <path d="M50 12 V24 M50 76 V88 M12 50 H24 M76 50 H88 M23 23 L31 31 M69 69 L77 77 M77 23 L69 31 M23 77 L31 69" stroke-width="6" stroke-linecap="round" />
+            </symbol>
+            <symbol id="disegno-pietra" viewBox="0 0 100 100">
+                <path d="M22 18 L64 10 L90 36 L84 80 L44 92 L12 70 L8 38 Z" fill="currentColor" />
+                <path class="pietra-crepa" d="M40 30 L52 48 L46 62 L60 76" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </symbol>
+        </svg>
+
+        <div class="contenitore" id="contenitore_gioco">
+            <a class="link-home" data-pannello data-t="pagina.tuttiGiochi" href="../index.html">← Tutti i giochi</a><div data-selettore-lingua data-pannello></div>
+            <h1 data-pannello data-t="gemme.titolo">Gemme</h1>
+            <p class="sottotitolo" data-pannello data-t="gemme.sottotitolo">Scambia due gemme vicine e allineane tre o più dello stesso colore.</p>
+
+            <!-- scelta del livello, tra 1 e il livello più alto raggiunto -->
+            <div class="barra-modalita barra-livello" data-pannello>
+                <button type="button" id="livelloPrima" class="pulsante pulsante--secondario" aria-label="Livello precedente" data-t-aria-label="gemme.livelloPrima">◀</button>
+                <span id="livelloScelto" aria-live="polite">Livello 1</span>
+                <button type="button" id="livelloDopo" class="pulsante pulsante--secondario" aria-label="Livello successivo" data-t-aria-label="gemme.livelloDopo">▶</button>
+            </div>
+
+            <div class="tabellone">
+                <div class="segnapunti">
+                    <span class="segnapunti__nome" data-t="gemme.livello">Livello</span>
+                    <span class="segnapunti__punti" id="livello">1</span>
+                </div>
+                <div class="segnapunti">
+                    <span class="segnapunti__nome" data-t="gemme.mosse">Mosse</span>
+                    <span class="segnapunti__punti" id="mosse">0</span>
+                </div>
+                <div class="segnapunti">
+                    <span class="segnapunti__nome" data-t="gemme.punti">Punti</span>
+                    <span class="segnapunti__punti" id="punti">0</span>
+                </div>
+            </div>
+
+            <!-- obiettivi del livello, creati da main.js: un elemento .obiettivo per obiettivo -->
+            <ul class="obiettivi-gemme" id="obiettivi" aria-label="Obiettivi" data-t-aria-label="gemme.obiettivi"></ul>
+
+            <!-- caselle create da main.js: <button class="casella"> con dentro <span class="gemma gemma--colore"> -->
+            <div class="griglia-gemme" id="griglia" role="group" aria-label="Griglia delle gemme" data-t-aria-label="gemme.griglia"></div>
+
+            <div class="azioni-gemme" id="azioni">
+                <button type="button" id="suggerimento" class="pulsante pulsante--secondario" data-t="gemme.suggerimento">💡 Suggerimento</button>
+                <button type="button" id="ricomincia" class="pulsante pulsante--secondario" data-t="gemme.ricomincia">↺ Ricomincia</button>
+            </div>
+
+            <p id="messaggi" aria-live="polite"></p>
+
+            <!-- fine del livello: prende il posto dei pulsanti -->
+            <div class="riepilogo-gemme" id="riepilogo" hidden>
+                <p class="riepilogo-gemme__titolo" id="riepilogo_titolo" aria-live="polite"></p>
+                <div><span data-t="gemme.punti">Punti</span><strong id="riepilogo_punti">0</strong></div>
+                <div><span data-t="gemme.bonus">Bonus mosse</span><strong id="riepilogo_bonus">0</strong></div>
+                <div><span data-t="gemme.record">Record del livello</span><strong id="riepilogo_record">0</strong></div>
+                <button type="button" id="continua" class="pulsante"></button>
+            </div>
+
+            <details class="pannello regole" data-pannello>
+                <summary data-t="gemme.regoleTitolo">Regole e comandi</summary>
+                <ol>
+                    <li data-t="gemme.regola1">Scambia due gemme vicine, in orizzontale o in verticale, per allinearne almeno tre dello stesso colore. Se lo scambio non fa nessuna fila, le gemme tornano al loro posto e la mossa non conta.</li>
+                    <li data-t="gemme.regola2">Tocca una gemma e poi quella vicina, oppure trascina il dito da una gemma verso quella vicina. Con la tastiera: frecce per spostarti, Invio per scegliere la gemma, poi una freccia per scambiarla.</li>
+                    <li data-t="gemme.regola3">4 in fila: gemma a strisce, che toglie la sua riga o la sua colonna. Forma a L o a T: gemma esplosiva, che toglie le gemme intorno. 5 in fila: gemma prisma, che scambiata con una gemma toglie tutte quelle del suo colore.</li>
+                    <li data-t="gemme.regola4">Scambiando due gemme speciali si attivano tutte e due; due gemme prisma svuotano la griglia.</li>
+                    <li data-t="gemme.regola5">Le gemme sopra scendono e ne arrivano di nuove: le file che si formano da sole valgono il doppio, poi il triplo…</li>
+                    <li data-t="gemme.regola6">Ogni livello ha un numero di mosse e uno o due obiettivi: punti, gemme di un colore, ghiaccio o pietre da rompere. Le mosse avanzate diventano punti.</li>
+                    <li data-t="gemme.regola7">Il ghiaccio si rompe con una fila sopra la gemma che copre. Le pietre non si muovono: si rompono con una fila vicina o con una gemma speciale; alcune resistono a due colpi. Le gemme cadono scavalcando le pietre.</li>
+                    <li data-t="gemme.regola8">I livelli non finiscono mai. Il livello raggiunto resta salvato: con le frecce in alto puoi rigiocare quelli già superati.</li>
+                </ol>
+            </details>
+        </div>
+        <script src="../js/lingua.js"></script><script src="../js/testi-comuni.js"></script><script src="./testi.js"></script><script src="../js/tavola.js"></script>
+        <script src="./funzioni.js"></script>
+        <script src="./main.js"></script>
+        <script src="../js/indietro.js"></script>
+    </body>
+
+</html>

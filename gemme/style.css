@@ -1,0 +1,585 @@
+/* Pagina e colori delle gemme */
+:root {
+  --gemma-rosso: #ff7582;
+  --gemma-blu: #75caff;
+  --gemma-verde: #8de58b;
+  --gemma-giallo: #ffe078;
+  --gemma-viola: #d3a6ff;
+  --gemma-arancio: #ffad70;
+  --colore-ghiaccio: #b6eaff;
+  --colore-pietra: #a7aaa2;
+}
+
+.disegni-gemme {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.contenitore {
+  width: 100%;
+  margin-block: var(--spazio-3);
+  border-radius: var(--raggio-xl);
+  background: var(--colore-superficie);
+  box-shadow: var(--ombra-forte);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin-bottom: var(--spazio-1);
+}
+
+.sottotitolo {
+  margin-top: 0;
+  color: var(--colore-testo-tenue);
+}
+
+/* Scelta del livello e punteggio */
+.barra-livello {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spazio-2);
+  margin-block: var(--spazio-3);
+}
+
+.barra-livello .pulsante {
+  width: var(--area-minima);
+  min-width: var(--area-minima);
+  height: var(--area-minima);
+  padding: 0;
+}
+
+#livelloScelto {
+  min-width: calc(var(--area-minima) * 2);
+  font-weight: var(--peso-semibold);
+}
+
+.tabellone:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spazio-1);
+  margin: 0 0 var(--spazio-3);
+  padding: var(--spazio-2);
+  border-radius: var(--raggio-l);
+  background: linear-gradient(135deg, var(--colore-primario), var(--colore-primario-chiaro));
+  color: var(--colore-superficie);
+}
+
+.segnapunti {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.segnapunti__nome {
+  font-size: var(--testo-s);
+}
+
+.segnapunti__punti {
+  color: var(--colore-accento);
+  font-size: var(--testo-l);
+  font-weight: var(--peso-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Obiettivi del livello */
+.obiettivi-gemme {
+  display: flex;
+  justify-content: center;
+  gap: var(--spazio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obiettivo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spazio-1);
+  min-width: 0;
+  padding: var(--spazio-1) var(--spazio-2);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio-xl);
+  background: var(--colore-sfondo);
+  font-weight: var(--peso-semibold);
+}
+
+.obiettivo__icona {
+  display: grid;
+  place-items: center;
+  width: var(--spazio-4);
+  height: var(--spazio-4);
+  flex: none;
+  line-height: 1;
+}
+
+.obiettivo__icona svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.obiettivo--punti .obiettivo__icona {
+  color: var(--colore-accento);
+  font-size: var(--testo-l);
+}
+
+.obiettivo__conto {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.obiettivo--fatto {
+  border-color: var(--colore-successo);
+  color: var(--colore-successo);
+}
+
+.obiettivo--fatto::after {
+  content: "✓";
+}
+
+/* Griglia e caselle */
+.griglia-gemme {
+  --spazio-caselle: calc(var(--spazio-1) / 2);
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  gap: var(--spazio-caselle);
+  width: min(100%, 60svh);
+  aspect-ratio: 1;
+  margin: var(--spazio-3) auto;
+  padding: var(--spazio-1);
+  overflow: hidden;
+  border-radius: var(--raggio-m);
+  background: var(--colore-testo);
+  box-shadow: var(--ombra-media);
+  touch-action: none;
+  user-select: none;
+}
+
+.casella {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--raggio-s);
+  background: var(--colore-primario);
+  cursor: pointer;
+}
+
+.casella:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--colore-accento);
+  outline-offset: -3px;
+}
+
+.casella--selezionata {
+  z-index: 2;
+  box-shadow: inset 0 0 0 3px var(--colore-superficie), 0 0 var(--spazio-2) var(--colore-accento);
+  animation: none;
+}
+
+.casella--selezionata > .gemma svg {
+  transform: scale(1.1);
+}
+
+.casella--suggerita {
+  z-index: 1;
+  animation: suggerimento-gemme 2s ease-in-out infinite;
+}
+
+.casella--selezionata.casella--suggerita {
+  z-index: 2;
+  animation: none;
+}
+
+@keyframes suggerimento-gemme {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px var(--colore-accento), 0 0 var(--spazio-1) var(--colore-accento);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px var(--colore-accento), 0 0 var(--spazio-3) var(--colore-accento);
+  }
+}
+
+/* Ghiaccio e pietre */
+.casella--ghiaccio::after,
+.obiettivo__ghiaccio {
+  border: 1px solid var(--colore-ghiaccio);
+  border-radius: var(--raggio-s);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--colore-superficie) 55%, transparent),
+    color-mix(in srgb, var(--colore-ghiaccio) 45%, transparent)
+  );
+}
+
+.casella--ghiaccio::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.casella--pietra {
+  cursor: default;
+}
+
+.casella--pietra-dura .pietra {
+  color: color-mix(in srgb, var(--colore-pietra) 70%, var(--colore-testo));
+}
+
+.pietra-crepa {
+  stroke: transparent;
+}
+
+.casella--pietra-dura .pietra-crepa {
+  stroke: var(--colore-testo);
+}
+
+.casella--colpita {
+  animation: colpo-gemme 230ms ease-in-out;
+}
+
+.casella--ghiaccio-rotto::after {
+  animation: rottura-ghiaccio 230ms ease-out forwards;
+}
+
+@keyframes colpo-gemme {
+  25%, 75% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+}
+
+@keyframes rottura-ghiaccio {
+  50% {
+    background: var(--colore-superficie);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Simboli delle gemme e delle speciali */
+.casella .gemma,
+.casella .pietra {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.casella .gemma svg,
+.casella .pietra svg {
+  display: block;
+  width: 84%;
+  height: 84%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--colore-testo) 65%, transparent));
+}
+
+.gemma--rosso {
+  color: var(--gemma-rosso);
+}
+
+.gemma--blu {
+  color: var(--gemma-blu);
+}
+
+.gemma--verde {
+  color: var(--gemma-verde);
+}
+
+.gemma--giallo {
+  color: var(--gemma-giallo);
+}
+
+.gemma--viola {
+  color: var(--gemma-viola);
+}
+
+.gemma--arancio {
+  color: var(--gemma-arancio);
+}
+
+.gemma-luce {
+  fill: var(--colore-superficie);
+  opacity: 0.55;
+}
+
+.prisma-stop-1 {
+  stop-color: var(--gemma-rosso);
+}
+
+.prisma-stop-2 {
+  stop-color: var(--gemma-giallo);
+}
+
+.prisma-stop-3 {
+  stop-color: var(--gemma-blu);
+}
+
+.gemma--prisma svg,
+.gemma--riga svg,
+.gemma--colonna svg,
+.gemma--bomba svg {
+  filter: drop-shadow(0 0 var(--spazio-1) var(--colore-accento));
+}
+
+.gemma-segno {
+  fill: var(--colore-superficie);
+  stroke: var(--colore-superficie);
+  filter: drop-shadow(0 1px 2px var(--colore-testo));
+}
+
+.gemma--vuota {
+  visibility: hidden;
+}
+
+.pietra {
+  color: var(--colore-pietra);
+}
+
+/* Animazioni dei passi di gioco */
+.gemma--scambio {
+  z-index: 2;
+  animation: scambio-gemme var(--durata-scambio, 170ms) ease-in-out forwards;
+}
+
+.gemma--rimbalzo {
+  z-index: 2;
+  animation: rimbalzo-gemme calc(var(--durata-scambio, 170ms) * 2) ease-in-out;
+}
+
+.gemma--via {
+  animation: via-gemme var(--durata-via, 230ms) ease-in forwards;
+}
+
+.gemma--cade {
+  z-index: 2;
+  animation: caduta-gemme var(--durata-caduta, 280ms) var(--molla) both;
+}
+
+.gemma--nata {
+  animation: nascita-gemme var(--durata-nascita, 220ms) var(--molla) both;
+}
+
+.griglia-gemme--rimescola {
+  animation: rimescola-gemme 400ms ease-in-out;
+}
+
+@keyframes scambio-gemme {
+  to {
+    transform: translate(
+      calc(var(--dx) * (100% + var(--spazio-caselle))),
+      calc(var(--dy) * (100% + var(--spazio-caselle)))
+    );
+  }
+}
+
+@keyframes rimbalzo-gemme {
+  50% {
+    transform: translate(
+      calc(var(--dx) * (100% + var(--spazio-caselle)) / 2),
+      calc(var(--dy) * (100% + var(--spazio-caselle)) / 2)
+    );
+  }
+}
+
+@keyframes via-gemme {
+  to {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes caduta-gemme {
+  from {
+    transform: translateY(calc(var(--caduta) * -1 * (100% + var(--spazio-caselle))));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nascita-gemme {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rimescola-gemme {
+  50% {
+    opacity: 0.5;
+    transform: rotate(2deg) scale(0.97);
+  }
+}
+
+/* Comandi, messaggi e riepilogo */
+.azioni-gemme {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spazio-2);
+  margin-block: var(--spazio-2);
+}
+
+.azioni-gemme .pulsante {
+  min-width: 0;
+  min-height: var(--area-minima);
+  padding: var(--spazio-1);
+  font-size: var(--testo-s);
+}
+
+#messaggi {
+  min-height: calc(var(--testo-s) * var(--interlinea) + var(--spazio-2));
+  margin: 0;
+  font-size: var(--testo-s);
+}
+
+.riepilogo-gemme {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spazio-1);
+  margin-block: var(--spazio-2);
+}
+
+.riepilogo-gemme__titolo {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: var(--peso-bold);
+}
+
+.riepilogo-gemme--vinto .riepilogo-gemme__titolo {
+  color: var(--colore-successo);
+}
+
+.riepilogo-gemme > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--raggio-s);
+  background: var(--colore-sfondo);
+  font-size: var(--testo-s);
+  line-height: 1.2;
+}
+
+.riepilogo-gemme strong {
+  font-variant-numeric: tabular-nums;
+}
+
+#continua {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: var(--area-minima);
+}
+
+.regole {
+  margin-top: var(--spazio-4);
+}
+
+/* Tavola compatta sul telefono */
+body.con-tavola .tabellone:not([hidden]) {
+  margin: 0;
+  padding: var(--spazio-1) var(--spazio-2);
+}
+
+body.con-tavola .segnapunti {
+  flex-direction: column;
+}
+
+body.con-tavola .griglia-gemme {
+  flex: none;
+  width: min(100%, calc(100svh - var(--spazio-5) * 8));
+  margin-block: 0;
+}
+
+body.con-tavola .contenitore:has(.riepilogo-gemme:not([hidden])) .griglia-gemme {
+  width: min(100%, calc(100svh - var(--spazio-5) * 8 - 50px));
+}
+
+body.con-tavola .azioni-gemme,
+body.con-tavola .riepilogo-gemme {
+  margin-block: 0;
+}
+
+body.con-tavola .riepilogo-gemme {
+  gap: 0;
+}
+
+body.con-tavola .riepilogo-gemme__titolo {
+  font-size: var(--testo-s);
+  line-height: 1.2;
+}
+
+body.con-tavola #messaggi {
+  flex: none;
+  margin: 0;
+}
+
+/* Schermi piu larghi */
+@media (min-width: 600px) {
+  .contenitore {
+    max-width: 660px;
+    margin-block: var(--spazio-4);
+  }
+
+  .griglia-gemme,
+  body.con-tavola .griglia-gemme,
+  body.con-tavola .contenitore:has(.riepilogo-gemme:not([hidden])) .griglia-gemme {
+    width: min(100%, 60svh);
+    max-width: 500px;
+    margin-block: var(--spazio-3);
+  }
+
+  body.con-tavola .tabellone:not([hidden]) {
+    margin-bottom: var(--spazio-3);
+    padding: var(--spazio-3) var(--spazio-2);
+  }
+
+  .segnapunti__punti,
+  body.con-tavola .segnapunti__punti {
+    font-size: var(--testo-xl);
+  }
+
+  body.con-tavola .azioni-gemme,
+  body.con-tavola .riepilogo-gemme {
+    margin-block: var(--spazio-2);
+  }
+
+  body.con-tavola .riepilogo-gemme {
+    gap: var(--spazio-1);
+  }
+
+  body.con-tavola .riepilogo-gemme__titolo {
+    font-size: var(--testo-m);
+    line-height: var(--interlinea);
+  }
+}
+
+@media (min-width: 900px) {
+  .contenitore {
+    margin-block: var(--spazio-5);
+  }
+}

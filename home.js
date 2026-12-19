@@ -60,6 +60,7 @@ const GIOCHI = [
     { cartella: 'raddoppia', categoria: 'logica', emoji: '➕', dueGiocatori: true },
     { cartella: 'sudoku', categoria: 'logica', emoji: '🧩', dueGiocatori: false },
     { cartella: 'puzzle_scorrevole', categoria: 'logica', emoji: '🖼️', dueGiocatori: false },
+    { cartella: 'gemme', categoria: 'logica', emoji: '💎', dueGiocatori: false },
     { cartella: 'tris', categoria: 'tavolo', emoji: '⭕', dueGiocatori: true },
     { cartella: 'dama', categoria: 'tavolo', emoji: '⚪', dueGiocatori: true },
     { cartella: 'filetto', categoria: 'tavolo', emoji: '🔵', dueGiocatori: true },

@@ -1,7 +1,7 @@
 // Testi della home nelle 5 lingue (Tappa 36). I nomi dei giochi sono in js/testi-comuni.js.
 // Nel francese   è lo spazio che non va a capo, prima di : ; ? ! e dentro « ».
 {
-// Aggiunge un prefisso alle chiavi, così le 52 descrizioni si scrivono senza ripeterlo
+// Aggiunge un prefisso alle chiavi, così le 53 descrizioni si scrivono senza ripeterlo
 const conPrefisso = (prefisso, voci) => Object.fromEntries(Object.entries(voci).map(([k, v]) => [prefisso + k, v]));
 
 Lingua.aggiungi({
@@ -97,6 +97,7 @@ Lingua.aggiungi({
             raddoppia: 'Fai scorrere le tessere e unisci quelle uguali fino a 2048. In due: sfida con le stesse tessere.',
             sudoku: 'Il classico rompicapo dei numeri, con tre difficoltà, note a matita e soluzione sempre unica.',
             puzzle_scorrevole: 'Fai scorrere i tasselli e ricomponi l’immagine: tre griglie, mosse, tempo e tre suggerimenti.',
+            gemme: 'Scambia le gemme e allineane tre o più: gemme speciali, ghiaccio, pietre e livelli infiniti.',
             tris: 'Allinea tre simboli: in due giocatori oppure contro il computer.',
             dama: 'La dama italiana con presa obbligatoria: contro un amico o contro il computer in tre livelli.',
             filetto: 'Il mulino a 9 pedine: fai tre in fila per togliere una pedina all’avversario.',
@@ -198,6 +199,7 @@ Lingua.aggiungi({
             raddoppia: 'Slide the tiles and merge matching ones up to 2048. With two players: a duel with the same tiles.',
             sudoku: 'The classic number puzzle, with three difficulty levels, pencil notes and always a single solution.',
             puzzle_scorrevole: 'Slide the tiles and put the picture back together: three grids, moves, time and three hints.',
+            gemme: 'Swap the gems and line up three or more: special gems, ice, stones and endless levels.',
             tris: 'Line up three symbols: with two players or against the computer.',
             dama: 'Italian checkers with mandatory captures: against a friend or the computer at three levels.',
             filetto: 'Nine Men’s Morris: make three in a row to remove one of your opponent’s pieces.',
@@ -299,6 +301,7 @@ Lingua.aggiungi({
             raddoppia: 'Fais glisser les tuiles et fusionne les identiques jusqu’à 2048. À deux : un duel avec les mêmes tuiles.',
             sudoku: 'Le casse-tête de chiffres classique, avec trois difficultés, notes au crayon et une solution toujours unique.',
             puzzle_scorrevole: 'Fais glisser les pièces et reconstitue l’image : trois grilles, coups, temps et trois indices.',
+            gemme: 'Échange les gemmes et aligne-en trois ou plus : gemmes spéciales, glace, pierres et niveaux infinis.',
             tris: 'Aligne trois symboles : à deux joueurs ou contre l’ordinateur.',
             dama: 'Les dames italiennes avec prise obligatoire : contre un ami ou contre l’ordinateur en trois niveaux.',
             filetto: 'Le jeu du moulin à 9 pions : aligne-en trois pour retirer un pion à l’adversaire.',
@@ -408,6 +411,7 @@ Lingua.aggiungi({
             raddoppia: 'Glisează plăcuțele și unește-le pe cele egale până la 2048. În doi: un duel cu aceleași plăcuțe.',
             sudoku: 'Clasicul joc de logică cu numere, cu trei dificultăți, notițe cu creionul și o singură soluție.',
             puzzle_scorrevole: 'Glisează piesele și refă imaginea: trei grile, mutări, timp și trei indicii.',
+            gemme: 'Schimbă nestematele și aliniază trei sau mai multe: nestemate speciale, gheață, pietre și niveluri fără sfârșit.',
             tris: 'Aliniază trei simboluri: în doi jucători sau contra calculatorului.',
             dama: 'Dama italiană cu captură obligatorie: contra unui prieten sau a calculatorului, pe trei niveluri.',
             filetto: 'Moara cu 9 piese: fă trei în linie ca să iei o piesă adversarului.',
@@ -509,6 +513,7 @@ Lingua.aggiungi({
             raddoppia: 'Schiebe die Kacheln und verbinde gleiche bis 2048. Zu zweit: ein Duell mit denselben Kacheln.',
             sudoku: 'Das klassische Zahlenrätsel mit drei Schwierigkeitsstufen, Bleistiftnotizen und immer eindeutiger Lösung.',
             puzzle_scorrevole: 'Schiebe die Teile und setze das Bild wieder zusammen: drei Raster, Züge, Zeit und drei Tipps.',
+            gemme: 'Tausche Edelsteine und bilde Reihen aus drei oder mehr: Spezialsteine, Eis, Steine und endlose Level.',
             tris: 'Bring drei Zeichen in eine Reihe: zu zweit oder gegen den Computer.',
             dama: 'Italienische Dame mit Schlagzwang: gegen einen Freund oder den Computer in drei Stufen.',
             filetto: 'Mühle mit 9 Steinen: Bilde eine Dreierreihe, um dem Gegner einen Stein wegzunehmen.',

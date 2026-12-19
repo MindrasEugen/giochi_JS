@@ -1,6 +1,6 @@
 # Registro
 
-Ultima modifica: 2026-12-15
+Ultima modifica: 2026-12-19
 
 - 2026-11-03 — Audit iniziale del progetto, creati `PLAN/` (6 tappe), `ADR/` (0001–0005) e `audit/`. In attesa del via dell'utente.
 - 2026-11-03 — Piano approvato dall'utente. Tappa 1 completata: `git init` sul ramo `main`, `.gitignore`, primo commit.
@@ -110,3 +110,5 @@ Ultima modifica: 2026-12-15
 - 2026-12-15 - Tappa 46: corretti i punti della code review (APK solo con i file conosciuti da git, ADR 0020; arcade senza disegni in pausa; Tavola.dopoPannello e Tavola.pausaCronometro al posto delle copie; ricerca della home leggibile); campo password della parola segreta lasciato per scelta; nuovo APK.
 - 2026-12-15 - Tappa 47: punti 3, 4 e 7 dell'audit finale delle lingue (35 frasi italiane e 40 testi negli HTML con l'apostrofo tipografico; messaggio in 5 lingue e nessuna ricarica quando il browser non salva la lingua; noscript della home in italiano e inglese); nuovo APK.
 - 2026-12-15 - Nuovo obiettivo: pubblicazione sul Google Play Store. In 91-prossimo-passo le 4 domande per l'utente e le Tappe 48-49 proposte, da confermare nella prossima sessione.
+- 2026-12-19 - Proposta la Tappa 48: Gemme, nuovo gioco di logica a combinazioni (match-3 originale, livelli infiniti, ostacoli); le tappe per il Play Store diventano 49 e 50. In attesa del via.
+- 2026-12-19 - Tappa 48: Gemme (match-3 originale 9×9, gemme speciali, ghiaccio, pietre, livelli infiniti tarati con un giocatore automatico, progressi salvati; ADR 0021); CSS di Codex in tre giri; 53 giochi; nuovo APK. Manca la prova sul telefono.
