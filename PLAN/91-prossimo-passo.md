@@ -12,8 +12,8 @@ Ultima modifica: 2026-12-19
 - **Risposte dell'utente (2026-12-19):**
   1. Le immagini sono state generate con un'AI apposta per il progetto. Da controllare che le condizioni del servizio usato permettano l'uso commerciale.
   2. Account sviluppatore personale, ancora da creare: vale la regola del test chiuso.
-  3. Codice dell'app: l'utente non vuole il proprio nome, al massimo la sua firma. Restano due possibilità: il codice attuale `it.giochijs.app` oppure un codice con la firma. In attesa del nome della firma.
-  4. Privacy: GitHub Pages va bene (2026-12-19). Attenzione: i commit del repository riportano nome e cognome e l'email dell'utente, e l'indirizzo `mindraseugen.github.io` contiene il nome. Proposta di Claude: un'organizzazione GitHub gratuita con il nome della firma e un repository pubblico separato, che contiene solo la pagina della privacy (ed eventualmente la versione web). Il repository principale resta privato. In attesa del nome della firma.
+  3. Codice dell'app: l'utente non vuole il proprio nome, al massimo la sua firma. Restano due possibilità: il codice attuale `it.giochijs.app` oppure un codice con la firma. Firma scelta (2026-12-19): **M.E.T.** Proposta di Claude: `io.github.metgiochi.giochidiunavolta`. In attesa della conferma.
+  4. Privacy: GitHub Pages va bene (2026-12-19). Attenzione: i commit del repository riportano nome e cognome e l'email dell'utente, e l'indirizzo `mindraseugen.github.io` contiene il nome. Proposta di Claude: un'organizzazione GitHub gratuita con il nome della firma e un repository pubblico separato, che contiene solo la pagina della privacy (ed eventualmente la versione web). Il repository principale resta privato. Firma M.E.T.: `met` e `metgames` sono già presi su GitHub, mentre `metgiochi` risultava libero il 2026-12-19. Proposta: organizzazione `metgiochi`, con la pagina su `metgiochi.github.io`. In attesa della conferma.
 - **Tappe proposte, da confermare dopo le risposte:**
   - **Tappa 49, preparazione:**
     - link SNAI di Asso piglia tutto sostituito con una fonte neutra;
