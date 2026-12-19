@@ -12,8 +12,8 @@ Ultima modifica: 2026-12-19
 - **Risposte dell'utente (2026-12-19):**
   1. Le immagini sono state generate con un'AI apposta per il progetto. Da controllare che le condizioni del servizio usato permettano l'uso commerciale.
   2. Account sviluppatore personale, ancora da creare: vale la regola del test chiuso.
-  3. Codice dell'app: l'utente ha chiesto a cosa serve. Proposta di Claude: `io.github.mindraseugen.giochidiunavolta`, legato a un indirizzo che l'utente controlla davvero. In attesa della scelta.
-  4. Privacy: l'utente aspetta suggerimenti. Proposta di Claude: GitHub Pages dello stesso repository, con una pagina `privacy.html` in 5 lingue. In attesa della conferma.
+  3. Codice dell'app: l'utente non vuole il proprio nome, al massimo la sua firma. Restano due possibilità: il codice attuale `it.giochijs.app` oppure un codice con la firma. In attesa del nome della firma.
+  4. Privacy: GitHub Pages va bene (2026-12-19). Attenzione: i commit del repository riportano nome e cognome e l'email dell'utente, e l'indirizzo `mindraseugen.github.io` contiene il nome. Proposta di Claude: un'organizzazione GitHub gratuita con il nome della firma e un repository pubblico separato, che contiene solo la pagina della privacy (ed eventualmente la versione web). Il repository principale resta privato. In attesa del nome della firma.
 - **Tappe proposte, da confermare dopo le risposte:**
   - **Tappa 49, preparazione:**
     - link SNAI di Asso piglia tutto sostituito con una fonte neutra;
