@@ -46,6 +46,8 @@ let finito = false;
 let puntiMostrati = 0;
 let generazione = 0;                // cambia a ogni nuovo livello: le attese del livello vecchio non fanno nulla
 let trascinamento = null;           // { indice, x, y } dal pointerdown
+let ultimoTocco = { indice: null, quando: 0 };   // per riconoscere il doppio tocco su una gemma speciale
+const DOPPIO_TOCCO = 450;           // ms massimi tra i due tocchi
 let ignoraClic = false;             // dopo uno scorrimento del dito il clic che segue non conta
 
 // --- Progressi salvati (livello raggiunto e record per livello) ---
@@ -267,6 +269,25 @@ function prova(a, b) {
     });
 }
 
+// Doppio tocco su una gemma speciale: si attiva sul posto e conta come una mossa
+function attivaSpeciale(indice) {
+    fermaSuggerimento();
+    selezionata = null;
+    ultimoTocco = { indice: null, quando: 0 };
+    const prima = Gemme.copia(stato.griglia);
+    const ghiaccioPrima = [...stato.ghiaccio];
+    const esito = Gemme.attiva(stato, indice, caso);
+    if (!esito) {
+        disegna();
+        return;
+    }
+    occupato = true;
+    annuncia('');
+    aggiornaBarra();
+    disegna(prima, ghiaccioPrima);
+    mostraPasso(esito, 0);
+}
+
 // Un passo della catena: le gemme tolte spariscono, poi le altre cadono; poi il passo successivo
 function mostraPasso(esito, k) {
     if (k >= esito.passi.length) {
@@ -386,10 +407,19 @@ function iniziaLivello() {
 // --- Comandi ---
 
 // Tocco o clic (anche Invio e spazio sulla casella): sceglie una gemma, o la scambia con quella già scelta
-function tocca(indice) {
+// daTastiera: Invio o spazio sulla gemma speciale già scelta la attivano subito, senza limite di tempo
+function tocca(indice, daTastiera = false) {
     if (occupato || finito) return;
     fuoco = indice;
     const casella = stato.griglia[indice];
+    const adesso = Date.now();
+    const doppio = selezionata === indice && (daTastiera
+        || (ultimoTocco.indice === indice && adesso - ultimoTocco.quando <= DOPPIO_TOCCO));
+    ultimoTocco = { indice, quando: adesso };
+    if (doppio && Gemme.eGemma(casella) && casella.speciale !== null) {
+        attivaSpeciale(indice);
+        return;
+    }
     if (selezionata === null) selezionata = Gemme.eGemma(casella) ? indice : null;
     else if (selezionata === indice) selezionata = null;
     else if (Gemme.vicine(selezionata, indice)) {
@@ -416,7 +446,8 @@ grigliaEl.addEventListener('click', evento => {
         ignoraClic = false;
         return;
     }
-    tocca(Number(casella.dataset.indice));
+    // un clic senza puntatore (detail 0) viene da Invio o spazio sulla casella
+    tocca(Number(casella.dataset.indice), evento.detail === 0);
 });
 
 // Scorrimento del dito (o del mouse tenuto premuto): basta superare 4 decimi di casella in una direzione

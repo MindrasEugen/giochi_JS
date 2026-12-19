@@ -393,9 +393,25 @@ function mossa(stato, a, b, caso) {
         return null;
     }
     stato.mosseRimaste--;
+    return giocaCatena(stato, { preferite: [b, a], forzate, giaAttivate }, caso);
+}
+
+// Doppio tocco su una gemma speciale (Tappa 48.3): si attiva dove si trova e conta come una mossa.
+// Il prisma attivato da solo toglie le gemme del colore più presente, come quando lo attiva un'altra speciale.
+function attiva(stato, indice, caso) {
+    if (stato.mosseRimaste <= 0 || vinto(stato)) return null;
+    const gemma = stato.griglia[indice];
+    if (!eGemma(gemma) || gemma.speciale === null) return null;
+    stato.mosseRimaste--;
+    return giocaCatena(stato, { forzate: [indice] }, caso);
+}
+
+// Primo passo con le opzioni date, poi cadute e file nuove finché ce ne sono; rimescola se non restano mosse
+function giocaCatena(stato, primo, caso) {
+    const { griglia } = stato;
     const passi = [];
     let moltiplicatore = 1;
-    let esito = passo(stato, { preferite: [b, a], forzate, giaAttivate, moltiplicatore });
+    let esito = passo(stato, { ...primo, moltiplicatore });
     // Il limite protegge da un generatore difettoso che desse sempre lo stesso colore (catena senza fine)
     while (esito && passi.length < 100) {
         const dopoRimozione = copia(griglia);
@@ -500,7 +516,7 @@ const Gemme = {
     LATO, COLORI, TETTO, PUNTI, ATTESA_SUGGERIMENTO,
     generatore, riga, colonna, indiceDi, vicine, eGemma, ePietra, copia,
     trovaFile, raggruppa, specialeDelGruppo, casellaDiNascita, areaDellaSpeciale, colorePiuPresente,
-    nuovoStato, mossePossibili, suggerimento, passo, cadi, rimescola, mossa,
+    nuovoStato, mossePossibili, suggerimento, passo, cadi, rimescola, mossa, attiva,
     avanzamento, vinto, perso, bonusFinale, livello
 };
 

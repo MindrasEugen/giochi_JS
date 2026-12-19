@@ -439,5 +439,60 @@ controlla('dal livello 10: 6 colori', G.livello(9).colori === 5 && G.livello(10)
         && c.$('#livelloScelto').textContent === 'Level 1');
 }
 
+// --- Doppio tocco su una gemma speciale (Tappa 48.3) ---
+{
+    const s = statoProva();
+    s.griglia[i(4, 4)] = gemma(1, 'riga');
+    const primoPasso = G.attiva(s, i(4, 4), G.generatore(5));
+    const tolte = primoPasso && primoPasso.passi[0].rimosse;
+    controlla('attiva: la gemma a strisce toglie la sua riga e consuma una mossa', s.mosseRimaste === 19
+        && tolte.length === L && tolte.every(k => G.riga(k) === 4));
+}
+{
+    const s = statoProva();
+    s.griglia[i(4, 4)] = gemma(1, 'bomba');
+    const esito = G.attiva(s, i(4, 4), G.generatore(6));
+    controlla('attiva: la gemma esplosiva toglie le 9 caselle intorno', esito && esito.passi[0].rimosse.length === 9);
+}
+{
+    const s = statoProva();
+    s.griglia[i(4, 4)] = gemma(-1, 'prisma');
+    const conti = [0, 0, 0, 0, 0];
+    s.griglia.forEach(g => { if (g.tipo >= 0) conti[g.tipo]++; });
+    const tipo = conti.indexOf(Math.max(...conti));
+    const esito = G.attiva(s, i(4, 4), G.generatore(7));
+    controlla('attiva: il prisma da solo toglie il colore più presente', esito && esito.passi[0].rimosse.length === conti[tipo] + 1);
+}
+{
+    const s = statoProva();
+    controlla('attiva: una gemma normale non si attiva e la mossa non si consuma', G.attiva(s, i(4, 4), Math.random) === null && s.mosseRimaste === 20);
+    s.griglia[i(4, 4)] = gemma(1, 'colonna');
+    s.mosseRimaste = 0;
+    controlla('attiva: senza mosse non si attiva', G.attiva(s, i(4, 4), Math.random) === null);
+}
+{
+    // Pagina: doppio tocco (due clic ravvicinati) e Invio due volte da tastiera
+    const a = ambiente();
+    a.carica('gemme/funzioni.js');
+    a.carica('gemme/main.js');
+    const mosse = a.valore('stato.mosseRimaste');
+    a.esegui("stato.griglia[40] = { tipo: stato.griglia[40].tipo, speciale: 'bomba' }; disegna()");
+    a.esegui('tocca(40)');
+    controlla('pagina: il primo tocco sulla speciale la sceglie soltanto', a.valore('selezionata') === 40 && a.valore('stato.mosseRimaste') === mosse);
+    a.esegui('tocca(40)');
+    a.svuotaTimer();
+    controlla('pagina: il secondo tocco ravvicinato la attiva e conta come una mossa', a.valore('stato.mosseRimaste') === mosse - 1
+        && a.valore('selezionata') === null && a.valore('stato.griglia[40].speciale') !== 'bomba');
+    a.esegui("stato.griglia[40] = { tipo: stato.griglia[40].tipo, speciale: 'riga' }; disegna()");
+    a.esegui('tocca(40, true); ultimoTocco.quando -= 5000; tocca(40, true)');
+    a.svuotaTimer();
+    controlla('pagina: con la tastiera Invio due volte la attiva anche senza fretta', a.valore('stato.mosseRimaste') === mosse - 2);
+    a.esegui("stato.griglia[40] = { tipo: stato.griglia[40].tipo, speciale: 'colonna' }; disegna()");
+    a.esegui('tocca(40); ultimoTocco.quando -= 5000; tocca(40)');
+    controlla('pagina: due tocchi lenti tolgono solo la scelta', a.valore('selezionata') === null && a.valore('stato.mosseRimaste') === mosse - 2);
+    a.esegui('stato.griglia[41] = { tipo: 0, speciale: null }; disegna(); tocca(41); tocca(41)');
+    controlla('pagina: il doppio tocco su una gemma normale non fa nulla', a.valore('stato.mosseRimaste') === mosse - 2);
+}
+
 console.log(falliti ? `${falliti} controlli falliti` : 'Tutti i controlli superati');
 process.exitCode = falliti ? 1 : 0;

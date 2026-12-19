@@ -64,5 +64,6 @@ Ultima modifica: 2026-12-19
 | 48 | [Gemme: nuovo gioco di logica a combinazioni](67-tappa-48-gemme.md) | ◐ in corso |
 | 48.1 | [Selettore delle lingue con i codici](68-tappa-48-1-codici-lingue.md) | ☑ completata |
 | 48.2 | [Gemme: avviso di livello superato e passaggio automatico](69-tappa-48-2-gemme-avviso-livello.md) | ◐ manca la prova sul telefono |
+| 48.3 | [Gemme: doppio tocco sulle gemme speciali](70-tappa-48-3-gemme-doppio-tocco.md) | ◐ manca la prova sul telefono |
 
 Legenda: ☐ da fare · ◐ in corso · ☑ completata · ✗ annullata
