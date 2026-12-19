@@ -21,7 +21,7 @@ Richiesta dell'utente (2026-12-19), dopo la [Tappa 48](67-tappa-48-gemme.md): qu
   - un livello perso mostra il riepilogo con «Riprova», senza passaggio automatico.
 - [x] **Stile** (`gemme/style.css`): delegato a codex-worker. Scheda centrata in primo piano, barra che si svuota in 2,5 secondi, entrata animata, riepilogo a due righe.
 - [x] Prova nel browser (telefono e schermo largo) e nuovo APK.
-- [ ] Prova sul telefono (utente), insieme alla Tappa 48.
+- [x] Prova sul telefono (utente), insieme alla Tappa 48: andata bene.
 
 ## Come verificare
 
@@ -56,4 +56,4 @@ Richiesta dell'utente (2026-12-19), dopo la [Tappa 48](67-tappa-48-gemme.md): qu
 
 ## Problemi aperti
 
-- Manca la prova sul telefono da parte dell'utente.
+- Nessuno. Prova sul telefono fatta dall'utente il 2026-12-19: andata bene.

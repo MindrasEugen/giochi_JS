@@ -50,7 +50,7 @@ Richiesta dell'utente (2026-12-19): aggiungere alla raccolta un puzzle in cui si
 - [x] **Test** (`gemme/test-gemme.js`): griglia iniziale senza combinazioni e con almeno una mossa; scambio non valido annullato senza contare la mossa; riconoscimento di file da 3/4/5, L e T; nascita della gemma speciale giusta; effetti delle speciali e delle coppie di speciali; caduta senza buchi; catena e punti; ghiaccio e pietre (anche a due colpi); rimescolamento quando non ci sono mosse; stesso livello con lo stesso numero; difficoltà che cresce e si ferma al tetto; prova automatica di molti livelli che restano superabili; salvataggio del livello raggiunto.
 - [x] **[ADR 0021](../ADR/0021-gemme-livelli-infiniti-e-progressi.md):** livelli infiniti generati dal numero con un seme, tetto della difficoltà e salvataggio dei progressi con `localStorage`.
 - [x] Prova nel browser (375×667, 375×600, 360×640, 412×880, 768×1024, 1280×900; 5 lingue) e nuovo APK.
-- [ ] Prova sul telefono (utente).
+- [x] Prova sul telefono (utente): andata bene, 2026-12-19.
 
 ## Come verificare
 
@@ -130,5 +130,5 @@ Richiesta dell'utente (2026-12-19): aggiungere alla raccolta un puzzle in cui si
 
 ## Problemi aperti
 
-- Manca la prova sul telefono da parte dell'utente: scorrimento del dito, fluidità delle animazioni, gemme ben distinguibili.
+- Nessuno. Prova sul telefono fatta dall'utente il 2026-12-19: andata bene. Durante la prova l'utente ha chiesto tre aggiunte, fatte nelle [Tappe 48.1](68-tappa-48-1-codici-lingue.md), [48.2](69-tappa-48-2-gemme-avviso-livello.md) e [48.3](70-tappa-48-3-gemme-doppio-tocco.md).
 - Il giocatore automatico è semplice: se un livello risulta troppo duro per una persona, si ritarano le formule di `Gemme.livello()` (ADR 0021).

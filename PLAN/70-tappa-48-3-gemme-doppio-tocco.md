@@ -43,4 +43,4 @@ Richiesta dell'utente (2026-12-19), dopo aver giocato 20 livelli sul telefono: c
 
 ## Problemi aperti
 
-- Manca la prova sul telefono da parte dell'utente.
+- Nessuno. Prova sul telefono fatta dall'utente il 2026-12-19: andata bene.

@@ -116,3 +116,4 @@ Ultima modifica: 2026-12-19
 - 2026-12-19 - Tappa 48.1 ritoccata: codici delle lingue in maiuscolo (IT, EN, FR, RO, DE).
 - 2026-12-19 - Tappa 48.2: Gemme, avviso di livello superato in primo piano e passaggio automatico al livello successivo dopo 2,5 secondi (o subito con «Continua»); CSS di Codex in un giro; nuovo APK.
 - 2026-12-19 - Tappa 48.3: Gemme, doppio tocco (o Invio due volte) su una gemma speciale la attiva sul posto e conta come una mossa; regola 4 aggiornata in 5 lingue; nuovo APK.
+- 2026-12-19 - Prova sul telefono di Gemme (Tappe 48, 48.2, 48.3) andata bene: tappe completate.
