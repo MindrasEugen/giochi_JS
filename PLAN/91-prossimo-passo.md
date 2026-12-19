@@ -9,6 +9,11 @@ Ultima modifica: 2026-12-19
   2. L'account sviluppatore Google Play è personale o di un'organizzazione, e c'è già? Un account personale nuovo deve fare un test chiuso con almeno 12 tester per 14 giorni di fila prima della pubblicazione (regola da ricontrollare in Play Console).
   3. Il codice dell'app `it.giochijs.app` va bene? Dopo la prima pubblicazione non si cambia più.
   4. Dove mettere online la pagina con l'informativa sulla privacy (per esempio GitHub Pages)?
+- **Risposte dell'utente (2026-12-19):**
+  1. Le immagini sono state generate con un'AI apposta per il progetto. Da controllare che le condizioni del servizio usato permettano l'uso commerciale.
+  2. Account sviluppatore personale, ancora da creare: vale la regola del test chiuso.
+  3. Codice dell'app: l'utente ha chiesto a cosa serve. Proposta di Claude: `io.github.mindraseugen.giochidiunavolta`, legato a un indirizzo che l'utente controlla davvero. In attesa della scelta.
+  4. Privacy: l'utente aspetta suggerimenti. Proposta di Claude: GitHub Pages dello stesso repository, con una pagina `privacy.html` in 5 lingue. In attesa della conferma.
 - **Tappe proposte, da confermare dopo le risposte:**
   - **Tappa 49, preparazione:**
     - link SNAI di Asso piglia tutto sostituito con una fonte neutra;
