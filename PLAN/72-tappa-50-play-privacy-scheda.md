@@ -9,7 +9,7 @@ Mettere online la pagina della privacy su GitHub Pages, sotto l'organizzazione `
 ## Attività
 
 - [ ] **Da fare dall'utente:**
-  - creare su GitHub l'organizzazione `metgiochi` (piano Free);
+  - [x] creare su GitHub l'organizzazione `metgiochi` (piano Free): fatto il 2026-12-19;
   - dentro l'organizzazione, creare il repository pubblico `metgiochi.github.io`.
 - [ ] **Pagina della privacy** (`privacy.html`, 5 lingue): l'app non raccoglie dati.
   - Niente account, pubblicità, statistiche o internet; lingua, livelli e record restano solo sul telefono.
