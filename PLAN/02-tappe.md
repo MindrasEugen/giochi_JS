@@ -62,5 +62,6 @@ Ultima modifica: 2026-12-19
 | 46 | [Correzioni della code review](65-tappa-46-correzioni-code-review.md) | ☑ completata |
 | 47 | [Lingue: ritocchi dall'audit finale](66-tappa-47-lingue-ritocchi-audit.md) | ☑ completata |
 | 48 | [Gemme: nuovo gioco di logica a combinazioni](67-tappa-48-gemme.md) | ◐ in corso |
+| 48.1 | [Selettore delle lingue con i codici](68-tappa-48-1-codici-lingue.md) | ☑ completata |
 
 Legenda: ☐ da fare · ◐ in corso · ☑ completata · ✗ annullata

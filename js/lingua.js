@@ -184,7 +184,10 @@ const Lingua = (() => {
         for (const lingua of LINGUE) {
             const opzione = document.createElement('option');
             opzione.value = lingua.codice;
-            opzione.textContent = lingua.nome;
+            // Nel menu si vede il codice (it, en…); il nome intero resta per i lettori di schermo e al passaggio del mouse
+            opzione.textContent = lingua.codice;
+            opzione.setAttribute('aria-label', lingua.nome);
+            opzione.title = lingua.nome;
             opzione.setAttribute('lang', lingua.codice);
             menu.appendChild(opzione);
         }
