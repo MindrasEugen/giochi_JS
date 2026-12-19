@@ -13,6 +13,9 @@ const riepilogo = document.querySelector('#riepilogo');
 const azioni = document.querySelector('#azioni');
 const pulsanteSuggerimento = document.querySelector('#suggerimento');
 const pulsanteContinua = document.querySelector('#continua');
+const avviso = document.querySelector('#avviso');
+const pulsanteAvviso = document.querySelector('#avviso_continua');
+const pulsanteRicomincia = document.querySelector('#ricomincia');
 const pulsantePrima = document.querySelector('#livelloPrima');
 const pulsanteDopo = document.querySelector('#livelloDopo');
 
@@ -23,6 +26,8 @@ const DURATA = riduciMovimento
     ? { scambio: 0, via: 80, caduta: 0, nascita: 0 }
     : { scambio: 170, via: 230, caduta: 280, nascita: 220 };
 for (const [nome, ms] of Object.entries(DURATA)) grigliaEl.style.setProperty(`--durata-${nome}`, `${ms}ms`);
+const DURATA_AVVISO = 2500;   // quanto resta a schermo l'avviso «Livello superato» prima del livello successivo
+avviso.style.setProperty('--durata-avviso', `${DURATA_AVVISO}ms`);   // per la barra che si svuota nel CSS
 
 const caso = () => Math.random();
 
@@ -38,7 +43,6 @@ let suggerite = [];
 let timerSuggerimento = null;
 let occupato = false;               // animazione in corso
 let finito = false;
-let vintoUltimo = false;
 let puntiMostrati = 0;
 let generazione = 0;                // cambia a ogni nuovo livello: le attese del livello vecchio non fanno nulla
 let trascinamento = null;           // { indice, x, y } dal pointerdown
@@ -182,6 +186,8 @@ function aggiornaBarra() {
     document.querySelector('#mosse').textContent = stato.mosseRimaste;
     document.querySelector('#punti').textContent = Lingua.numero(puntiMostrati);
     pulsanteSuggerimento.disabled = finito;
+    // durante l'avviso di livello superato «Ricomincia» rigiocherebbe il livello appena vinto
+    pulsanteRicomincia.disabled = finito && !avviso.hidden;
 }
 
 function aggiornaLivelli() {
@@ -306,7 +312,6 @@ function concludiMossa(esito) {
 
 function fineLivello(vinto) {
     finito = true;
-    vintoUltimo = vinto;
     fermaSuggerimento();
     selezionata = null;
     const bonus = Gemme.bonusFinale(stato);
@@ -317,20 +322,44 @@ function fineLivello(vinto) {
     if (vinto) progressi.raggiunto = Math.max(progressi.raggiunto, numero + 1);
     if (nuovoRecord) progressi.record[numero] = stato.punti;
     salvaProgressi();
-    const titolo = vinto ? Lingua.t('gemme.vinto', { n: numero }) : Lingua.t('gemme.perso');
-    document.querySelector('#riepilogo_titolo').textContent = titolo;
-    document.querySelector('#riepilogo_punti').textContent = Lingua.numero(stato.punti);
-    document.querySelector('#riepilogo_bonus').textContent = Lingua.numero(bonus);
-    document.querySelector('#riepilogo_record').textContent = Lingua.numero(Math.max(recordPrima, vinto ? stato.punti : 0));
-    pulsanteContinua.textContent = Lingua.t(vinto ? 'gemme.prossimo' : 'gemme.riprova');
-    riepilogo.classList.toggle('riepilogo-gemme--vinto', vinto);
-    // il titolo lo legge già il riepilogo (aria-live): il messaggio sotto la griglia dice solo il record
-    annuncia(nuovoRecord ? Lingua.t('gemme.nuovoRecord') : '', 'messaggio--successo');
-    azioni.hidden = true;
-    riepilogo.hidden = false;
     disegna();
     aggiornaBarra();
     aggiornaLivelli();
+    if (vinto) mostraAvviso(bonus, nuovoRecord);
+    else mostraRiepilogo(recordPrima);
+}
+
+// Livello superato: avviso sopra la griglia, poi il livello successivo parte da solo (o subito con «Continua»)
+function mostraAvviso(bonus, nuovoRecord) {
+    document.querySelector('#avviso_titolo').textContent = Lingua.t('gemme.vinto', { n: numero });
+    document.querySelector('#avviso_punti').textContent = Lingua.plurale(stato.punti, 'gemme.puntiFatti');
+    const bonusEl = document.querySelector('#avviso_bonus');
+    bonusEl.textContent = Lingua.t('gemme.bonusMosse', { bonus: Lingua.numero(bonus), mosse: stato.mosseRimaste });
+    bonusEl.hidden = bonus === 0;
+    document.querySelector('#avviso_record').hidden = !nuovoRecord;
+    document.querySelector('#avviso_prossimo').textContent = Lingua.t('gemme.prossimoN', { n: numero + 1 });
+    annuncia('');
+    avviso.hidden = false;
+    aggiornaBarra();
+    pulsanteAvviso.focus();
+    aspetta(DURATA_AVVISO, prossimoLivello);
+}
+
+function prossimoLivello() {
+    if (avviso.hidden) return;
+    numero++;
+    iniziaLivello();
+    caselle[fuoco].focus();
+}
+
+// Mosse finite: riepilogo al posto dei pulsanti, con «Riprova»
+function mostraRiepilogo(recordPrima) {
+    document.querySelector('#riepilogo_titolo').textContent = Lingua.t('gemme.perso');
+    document.querySelector('#riepilogo_punti').textContent = Lingua.numero(stato.punti);
+    document.querySelector('#riepilogo_record').textContent = Lingua.numero(recordPrima);
+    annuncia('');
+    azioni.hidden = true;
+    riepilogo.hidden = false;
     pulsanteContinua.focus();
 }
 
@@ -344,6 +373,7 @@ function iniziaLivello() {
     puntiMostrati = 0;
     annuncia('');
     riepilogo.hidden = true;
+    avviso.hidden = true;
     azioni.hidden = false;
     grigliaEl.classList.remove('griglia-gemme--rimescola');
     disegna();
@@ -441,12 +471,12 @@ grigliaEl.addEventListener('keydown', evento => {
 });
 
 pulsanteSuggerimento.addEventListener('click', () => mostraSuggerimento(true));
-document.querySelector('#ricomincia').addEventListener('click', iniziaLivello);
+pulsanteRicomincia.addEventListener('click', iniziaLivello);
 pulsanteContinua.addEventListener('click', () => {
-    if (vintoUltimo) numero++;
     iniziaLivello();
     caselle[fuoco].focus();
 });
+pulsanteAvviso.addEventListener('click', prossimoLivello);
 pulsantePrima.addEventListener('click', () => {
     if (numero <= 1) return;
     numero--;

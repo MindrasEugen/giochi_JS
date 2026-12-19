@@ -113,3 +113,5 @@ Ultima modifica: 2026-12-19
 - 2026-12-19 - Proposta la Tappa 48: Gemme, nuovo gioco di logica a combinazioni (match-3 originale, livelli infiniti, ostacoli); le tappe per il Play Store diventano 49 e 50. In attesa del via.
 - 2026-12-19 - Tappa 48: Gemme (match-3 originale 9×9, gemme speciali, ghiaccio, pietre, livelli infiniti tarati con un giocatore automatico, progressi salvati; ADR 0021); CSS di Codex in tre giri; 53 giochi; nuovo APK. Manca la prova sul telefono.
 - 2026-12-19 - Tappa 48.1: il selettore delle lingue mostra i codici (it, en, fr, ro, de); nome intero per i lettori di schermo e al passaggio del mouse.
+- 2026-12-19 - Tappa 48.1 ritoccata: codici delle lingue in maiuscolo (IT, EN, FR, RO, DE).
+- 2026-12-19 - Tappa 48.2: Gemme, avviso di livello superato in primo piano e passaggio automatico al livello successivo dopo 2,5 secondi (o subito con «Continua»); CSS di Codex in un giro; nuovo APK.

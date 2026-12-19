@@ -125,7 +125,7 @@ console.log('OK lingua: salvataggio impossibile, nessuna ricarica e messaggio');
     const { ambiente } = require('../scripts/dom-minimo.js');
     const a = ambiente({ lingua: 'fr' });
     const menu = a.esegui("Lingua.creaSelettore(document.createElement('div'))");
-    assert.deepEqual(menu.children.map(o => o.textContent), ['it', 'en', 'fr', 'ro', 'de'], 'nel menu solo i codici');
+    assert.deepEqual(menu.children.map(o => o.textContent), ['IT', 'EN', 'FR', 'RO', 'DE'], 'nel menu solo i codici, in maiuscolo');
     assert.deepEqual(menu.children.map(o => o.getAttribute('aria-label')), ['Italiano', 'English', 'Français', 'Română', 'Deutsch'],
         'il nome intero resta per i lettori di schermo');
     assert.equal(menu.value, 'fr', 'scelta la lingua attuale');

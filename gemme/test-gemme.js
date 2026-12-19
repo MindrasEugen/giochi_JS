@@ -372,29 +372,44 @@ controlla('dal livello 10: 6 colori', G.livello(9).colori === 5 && G.livello(10)
     controlla('pagina: a mossa finita punti mostrati, obiettivo aggiornato, si gioca di nuovo', !a.valore('occupato')
         && a.$('#punti').textContent !== '0' && a.valore('puntiMostrati') === a.valore('stato.punti')
         && a.$('#obiettivi').children[0].getAttribute('aria-label').startsWith('Punti: '));
-    // Vittoria: obiettivo piccolo, poi una mossa
-    a.esegui('stato.livello.obiettivi = [{ tipo: "punti", quanti: stato.punti + 1 }]');
-    const m = a.valore('Gemme.suggerimento(stato)');
-    a.esegui(`prova(${m.a}, ${m.b})`);
-    a.svuotaTimer();
-    controlla('pagina: livello superato, riepilogo al posto dei pulsanti', a.valore('finito') && !a.$('#riepilogo').hidden && a.$('#azioni').hidden
-        && a.$('#riepilogo_titolo').textContent === 'Livello 1 superato!' && a.$('#continua').textContent === 'Livello successivo');
+    // Vittoria: obiettivo piccolo, poi una mossa. I timer si eseguono uno alla volta fino alla fine del livello,
+    // così si vede l'avviso prima che parta da solo il livello successivo.
+    const finoAllaFine = () => { for (let k = 0; k < 300 && !a.valore('finito'); k++) a.svuotaTimer(1); };
+    const vinciConUnaMossa = () => {
+        a.esegui('stato.livello.obiettivi = [{ tipo: "punti", quanti: stato.punti + 1 }]');
+        const m = a.valore('Gemme.suggerimento(stato)');
+        a.esegui(`prova(${m.a}, ${m.b})`);
+        finoAllaFine();
+    };
+    vinciConUnaMossa();
+    controlla('pagina: livello superato, avviso sopra la griglia con titolo, punti e prossimo livello', a.valore('finito') && !a.$('#avviso').hidden
+        && a.$('#riepilogo').hidden && a.$('#avviso_titolo').textContent === 'Livello 1 superato!'
+        && a.$('#avviso_punti').textContent === `${a.valore('Lingua.numero(stato.punti)')} punti` && a.$('#avviso_prossimo').textContent === 'Prossimo: livello 2'
+        && !a.$('#avviso_record').hidden && a.$('#avviso_bonus').textContent.startsWith('+') && a.$('#ricomincia').disabled);
     const salvati = JSON.parse(a.dati.get('gemme.progressi'));
     controlla('pagina: livello raggiunto e record salvati', salvati.raggiunto === 2 && salvati.record['1'] === a.valore('stato.punti'));
     a.esegui('tocca(0)');
-    controlla('pagina: a livello finito le gemme non si toccano', a.valore('selezionata') === null);
-    a.esegui('pulsanteContinua.listeners.click()');
-    controlla('pagina: «Livello successivo» porta al livello 2', a.valore('numero') === 2 && a.$('#riepilogo').hidden && !a.valore('finito')
-        && a.$('#livelloScelto').textContent === 'Livello 2' && !a.$('#livelloPrima').disabled && a.$('#livelloDopo').disabled);
+    controlla('pagina: durante l\'avviso le gemme non si toccano', a.valore('selezionata') === null);
+    a.svuotaTimer();
+    controlla('pagina: dopo l\'avviso il livello 2 parte da solo', a.valore('numero') === 2 && a.$('#avviso').hidden && !a.valore('finito')
+        && a.$('#livelloScelto').textContent === 'Livello 2' && !a.$('#livelloPrima').disabled && a.$('#livelloDopo').disabled
+        && !a.$('#ricomincia').disabled);
+    vinciConUnaMossa();
+    a.esegui('pulsanteAvviso.listeners.click()');
+    a.svuotaTimer();
+    controlla('pagina: «Continua» passa subito al livello 3, e l\'attesa dell\'avviso non fa saltare un altro livello', a.valore('numero') === 3
+        && a.$('#avviso').hidden);
     // Sconfitta: ultima mossa senza raggiungere l'obiettivo
     a.esegui('stato.mosseRimaste = 1; stato.livello.obiettivi = [{ tipo: "punti", quanti: 1e9 }]');
     const n = a.valore('Gemme.suggerimento(stato)');
     a.esegui(`prova(${n.a}, ${n.b})`);
     a.svuotaTimer();
-    controlla('pagina: mosse finite, «Riprova» e livello raggiunto invariato', a.valore('finito') && a.$('#continua').textContent === 'Riprova'
-        && a.$('#riepilogo_bonus').textContent === '0' && JSON.parse(a.dati.get('gemme.progressi')).raggiunto === 2);
+    controlla('pagina: mosse finite, riepilogo con «Riprova», nessun avviso, nessun passaggio automatico', a.valore('finito') && a.valore('numero') === 3
+        && !a.$('#riepilogo').hidden && a.$('#avviso').hidden && a.$('#riepilogo_titolo').textContent.startsWith('Mosse finite')
+        && JSON.parse(a.dati.get('gemme.progressi')).raggiunto === 3);
     a.esegui('pulsanteContinua.listeners.click()');
-    controlla('pagina: «Riprova» ricomincia lo stesso livello', a.valore('numero') === 2 && a.$('#mosse').textContent === String(a.valore('Gemme.livello(2).mosse')));
+    controlla('pagina: «Riprova» ricomincia lo stesso livello', a.valore('numero') === 3 && a.$('#mosse').textContent === String(a.valore('Gemme.livello(3).mosse')));
+    a.esegui('pulsantePrima.listeners.click(); pulsantePrima.listeners.click()');
     a.esegui('pulsantePrima.listeners.click()');
     controlla('pagina: si può tornare a un livello già superato', a.valore('numero') === 1);
     // Tastiera: Invio sceglie (clic), una freccia scambia

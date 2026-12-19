@@ -4,7 +4,7 @@ Ultima modifica: 2026-12-19
 
 ## Obiettivo
 
-Richiesta dell'utente (2026-12-19): nel selettore delle lingue, al posto dei nomi (Italiano, English…) mostrare i codici (it, en, fr, ro, de).
+Richiesta dell'utente (2026-12-19): nel selettore delle lingue, al posto dei nomi (Italiano, English…) mostrare i codici (it, en, fr, ro, de). Poi, sempre il 2026-12-19, l'utente li ha chiesti in maiuscolo: IT, EN, FR, RO, DE.
 
 ## Attività
 
@@ -15,13 +15,13 @@ Richiesta dell'utente (2026-12-19): nel selettore delle lingue, al posto dei nom
 ## Come verificare
 
 - `node scripts/check.js`: 0 controlli falliti.
-- Nel browser: il selettore mostra «🌐 it ▾» e il menu aperto elenca it, en, fr, ro, de.
+- Nel browser: il selettore mostra «🌐 IT ▾» e il menu aperto elenca IT, EN, FR, RO, DE.
 
 ## Esito
 
 - **Modificati:** `js/lingua.js` (una riga cambiata, due aggiunte) e `js/test-lingua.js` (nuovo controllo).
 - **Misure:** il selettore è largo 54 px e alto 44 px, la sua area tattile. Nessun ritocco CSS necessario, perché la larghezza è già `auto`.
-- **Codici in minuscolo**, come nella richiesta.
+- **Codici in maiuscolo** (`toUpperCase()`), su seconda richiesta dell'utente; nel primo commit erano in minuscolo.
 
 ## Decisioni prese
 

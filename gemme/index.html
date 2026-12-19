@@ -110,13 +110,22 @@
 
             <p id="messaggi" aria-live="polite"></p>
 
-            <!-- fine del livello: prende il posto dei pulsanti -->
+            <!-- livello superato: avviso in primo piano sopra la griglia; dopo 2,5 secondi parte il livello successivo -->
+            <div class="avviso-livello" id="avviso" role="status" hidden>
+                <p class="avviso-livello__titolo" id="avviso_titolo"></p>
+                <p class="avviso-livello__punti" id="avviso_punti"></p>
+                <p class="avviso-livello__bonus" id="avviso_bonus"></p>
+                <p class="avviso-livello__record" id="avviso_record" data-t="gemme.nuovoRecord" hidden>Nuovo record!</p>
+                <p class="avviso-livello__prossimo" id="avviso_prossimo"></p>
+                <button type="button" id="avviso_continua" class="pulsante" data-t="gemme.continua">Continua ▶</button>
+            </div>
+
+            <!-- mosse finite: prende il posto dei pulsanti -->
             <div class="riepilogo-gemme" id="riepilogo" hidden>
                 <p class="riepilogo-gemme__titolo" id="riepilogo_titolo" aria-live="polite"></p>
                 <div><span data-t="gemme.punti">Punti</span><strong id="riepilogo_punti">0</strong></div>
-                <div><span data-t="gemme.bonus">Bonus mosse</span><strong id="riepilogo_bonus">0</strong></div>
                 <div><span data-t="gemme.record">Record del livello</span><strong id="riepilogo_record">0</strong></div>
-                <button type="button" id="continua" class="pulsante"></button>
+                <button type="button" id="continua" class="pulsante" data-t="gemme.riprova">Riprova</button>
             </div>
 
             <details class="pannello regole" data-pannello>
@@ -129,7 +138,7 @@
                     <li data-t="gemme.regola5">Le gemme sopra scendono e ne arrivano di nuove: le file che si formano da sole valgono il doppio, poi il triplo…</li>
                     <li data-t="gemme.regola6">Ogni livello ha un numero di mosse e uno o due obiettivi: punti, gemme di un colore, ghiaccio o pietre da rompere. Le mosse avanzate diventano punti.</li>
                     <li data-t="gemme.regola7">Il ghiaccio si rompe con una fila sopra la gemma che copre. Le pietre non si muovono: si rompono con una fila vicina o con una gemma speciale; alcune resistono a due colpi. Le gemme cadono scavalcando le pietre.</li>
-                    <li data-t="gemme.regola8">I livelli non finiscono mai. Il livello raggiunto resta salvato: con le frecce in alto puoi rigiocare quelli già superati.</li>
+                    <li data-t="gemme.regola8">I livelli non finiscono mai: quando ne superi uno, dopo un avviso parte da solo il successivo. Il livello raggiunto resta salvato: con le frecce in alto puoi rigiocare quelli già superati.</li>
                 </ol>
             </details>
         </div>
