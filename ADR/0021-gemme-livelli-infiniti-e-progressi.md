@@ -2,7 +2,7 @@
 
 - **Stato:** accettata
 - **Data:** 2026-12-19
-- **Commit:** — (Tappa 48)
+- **Commit:** `803e698` (Tappa 48)
 
 ## Contesto
 

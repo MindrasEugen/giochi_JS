@@ -24,7 +24,7 @@ Le decisioni prese nel progetto Giochi JS. Ogni file descrive una decisione: **c
 | [0018](0018-frasi-con-tu-come-soggetto.md) | Frasi con «Tu» come soggetto: variante `.tu` scelta da Lingua | 2026-12-15 | Tappa 39 |
 | [0019](0019-liste-di-parole-per-lingua.md) | Liste di parole per lingua, caricate solo per la lingua scelta | 2026-12-15 | Tappa 44 |
 | [0020](0020-app-solo-file-conosciuti-da-git.md) | Nell'app solo i file che git conosce, mai quelli nascosti | 2026-12-15 | Tappa 46 |
-| [0021](0021-gemme-livelli-infiniti-e-progressi.md) | Gemme: livelli infiniti generati dal loro numero, tetto della difficoltà e progressi salvati | 2026-12-19 | Tappa 48 |
+| [0021](0021-gemme-livelli-infiniti-e-progressi.md) | Gemme: livelli infiniti generati dal loro numero, tetto della difficoltà e progressi salvati | 2026-12-19 | `803e698` |
 
 ## Decisioni sostituite
 
